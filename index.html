@@ -268,8 +268,8 @@
   <div id="patternLayer" class="pattern-overlay pattern-polka"></div>
   <div id="decoLayer" class="floating-deco-layer"></div>
 
-  <!-- App Shell -->
-  <div class="relative z-10 flex min-h-screen">
+  <!-- App Shell (locked/hidden until logged in or demo mode chosen) -->
+  <div id="appShell" class="relative z-10 hidden min-h-screen">
 
     <!-- Desktop Sidebar -->
     <aside id="sidebar" class="hidden lg:flex lg:flex-col w-64 shrink-0 p-4 gap-4 sticky top-0 h-screen">
@@ -343,6 +343,9 @@
               <div id="sidebarProfileName" class="text-xs font-bold truncate">เมล (AG01)</div>
               <div id="sidebarProfileRole" class="text-[11px] text-muted truncate">ตัวแทนแมวดำ</div>
             </div>
+            <button id="sidebarLogoutBtn" type="button" class="w-7 h-7 rounded-xl hover:bg-rose-500/15 text-muted hover:text-rose-600 flex items-center justify-center shrink-0 transition" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            </button>
           </div>
           <button id="sidebarApiStatusBtn" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-slate-400/10 transition text-xs text-muted text-left">
             <span id="sidebarDbLabel" class="truncate">ฐานข้อมูล: โหมดทดลอง</span>
@@ -1111,17 +1114,20 @@
     </div>
   </div>
 
-  <!-- ==================== AGENT LOGIN & API MODAL ==================== -->
-  <div id="loginModalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="theme-card w-full max-w-md p-5 sm:p-6 space-y-4 shadow-2xl">
+  <!-- ==================== AGENT LOGIN GATE & API MODAL ==================== -->
+  <div id="loginModalOverlay" class="fixed inset-0 bg-slate-900/35 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="theme-card w-full max-w-md p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-bold text-base flex items-center gap-2">
-            <i data-lucide="shield-check" class="w-5 h-5 text-accent"></i> เข้าสู่ระบบตัวแทน &amp; เชื่อมต่อชีต
-          </h3>
-          <p class="text-[11px] text-muted mt-0.5">ตรวจสอบบัญชีจากแท็บ Agents ในชีต “เครือ Memphis”</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl btn-accent flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base leading-tight">Memphis Group • เข้าสู่ระบบ</h3>
+            <p class="text-[11px] text-muted mt-0.5">ตรวจสอบบัญชีจากแท็บ Agents ในชีต “เครือ Memphis”</p>
+          </div>
         </div>
-        <button id="closeLoginModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด">
+        <button id="closeLoginModalBtn" class="hidden w-8 h-8 rounded-xl btn-soft items-center justify-center" aria-label="ปิด">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1139,20 +1145,21 @@
       <div id="loginAgentChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
 
       <form id="agentLoginForm" class="space-y-3 text-xs sm:text-sm">
-        <div>
-          <label class="block text-xs font-medium text-muted mb-1">Web App URL (Google Apps Script)</label>
-          <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="custom-input w-full px-3 py-2 rounded-xl text-xs" />
-        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-medium text-muted mb-1">รหัสตัวแทน หรือ ชื่อเล่น</label>
-            <input id="loginIdInput" type="text" placeholder="เช่น AG01 หรือ เมล" class="custom-input w-full px-3 py-2 rounded-xl" />
+            <input id="loginIdInput" type="text" placeholder="เช่น AG01 หรือ เมล" autocomplete="username" class="custom-input w-full px-3 py-2 rounded-xl" />
           </div>
           <div>
             <label class="block text-xs font-medium text-muted mb-1">รหัสผ่าน (Login)</label>
-            <input id="loginPwInput" type="password" placeholder="รหัสผ่านในแท็บ Agents" class="custom-input w-full px-3 py-2 rounded-xl" />
+            <input id="loginPwInput" type="password" placeholder="รหัสผ่านในแท็บ Agents" autocomplete="current-password" class="custom-input w-full px-3 py-2 rounded-xl" />
           </div>
         </div>
+
+        <label class="flex items-center gap-2 text-xs text-muted cursor-pointer select-none pt-0.5">
+          <input id="rememberLoginCheck" type="checkbox" checked class="rounded accent-emerald-600 w-3.5 h-3.5" />
+          <span>จำการเข้าสู่ระบบบนเครื่องนี้ (ไม่ต้องล็อกอินใหม่ทุกครั้ง)</span>
+        </label>
 
         <div id="loginErrorBox" class="hidden p-2.5 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-medium"></div>
 
@@ -1171,11 +1178,24 @@
 
         <div class="flex flex-col sm:flex-row gap-2 pt-1">
           <button id="loginSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl text-xs font-semibold btn-accent flex items-center justify-center gap-1.5">
-            <i data-lucide="log-in" class="w-4 h-4"></i> เข้าสู่ระบบ &amp; ซิงก์ชีตจริง
+            <i data-lucide="log-in" class="w-4 h-4"></i> เข้าสู่ระบบ
           </button>
           <button type="button" id="useDemoModeBtn" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold custom-input">
             ใช้โหมดทดลอง
           </button>
+        </div>
+
+        <!-- Hidden by default: Admin-only API URL override (only needed if DEFAULT_API_URL is blank) -->
+        <div class="pt-1 border-t border-slate-400/15">
+          <button type="button" id="toggleApiConfigBtn" class="w-full text-[11px] text-muted hover:text-accent flex items-center justify-center gap-1 py-1 transition">
+            <i data-lucide="settings-2" class="w-3 h-3"></i>
+            <span id="toggleApiConfigLabel">ตั้งค่าลิงก์หลังบ้าน (สำหรับแอดมิน)</span>
+            <span id="apiUrlPresetBadge" class="hidden ml-1 text-[10px] font-semibold text-emerald-600">✓ ผูกลิงก์แล้ว</span>
+          </button>
+          <div id="apiUrlGroup" class="hidden mt-2 space-y-1">
+            <input id="apiUrlInput" type="url" placeholder="วาง Web App URL (https://script.google.com/macros/s/.../exec)" class="custom-input w-full px-3 py-2 rounded-xl text-xs" />
+            <p class="text-[10px] text-muted">แอดมินวางลิงก์นี้ในโค้ดตรงตัวแปร <code>DEFAULT_API_URL</code> ครั้งเดียว ตัวแทนจะไม่ต้องกรอกอีกเลย</p>
+          </div>
         </div>
       </form>
     </div>
@@ -1313,12 +1333,54 @@
     const apiState = {
       url: DEFAULT_API_URL,
       connected: false,
+      demoUnlocked: false,
       loading: false,
-      agent: null,       // { code, nickname, target, status, note }
+      agent: null,       // { code, nickname, target, status, note, avatarUrl }
       password: '',      // เก็บเฉพาะในหน่วยความจำหน้าเว็บเพื่อยืนยันตอนบันทึกยอดขาย
       selectedMonth: 'ทั้งหมด',
       months: ['ทั้งหมด', '2026-01']
     };
+
+    const SESSION_KEY = 'memphis_agent_session_v1';
+    function saveAgentSession(url, identifier, password) {
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ url, identifier, password }));
+      } catch (e) {}
+    }
+    function loadAgentSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+    function clearAgentSession() {
+      try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    }
+
+    function unlockAppShell() {
+      const shell = document.getElementById('appShell');
+      if (shell) { shell.classList.remove('hidden'); shell.classList.add('flex'); }
+      const closeBtn = document.getElementById('closeLoginModalBtn');
+      if (closeBtn) { closeBtn.classList.remove('hidden'); closeBtn.classList.add('flex'); }
+      closeLoginModal();
+      renderHome();
+      renderActiveView();
+    }
+
+    function lockToLoginGate() {
+      apiState.connected = false;
+      apiState.demoUnlocked = false;
+      apiState.agent = null;
+      apiState.password = '';
+      clearAgentSession();
+      const shell = document.getElementById('appShell');
+      if (shell) { shell.classList.add('hidden'); shell.classList.remove('flex'); }
+      const closeBtn = document.getElementById('closeLoginModalBtn');
+      if (closeBtn) { closeBtn.classList.add('hidden'); closeBtn.classList.remove('flex'); }
+      const pwEl = document.getElementById('loginPwInput');
+      if (pwEl) pwEl.value = '';
+      openLoginModal();
+    }
 
     const state = {
       currentView: 'home',
@@ -2921,36 +2983,58 @@
       document.getElementById('sidebarApiStatusBtn').addEventListener('click', openLoginModal);
       document.getElementById('closeLoginModalBtn').addEventListener('click', closeLoginModal);
       document.getElementById('loginModalOverlay').addEventListener('click', e => {
-        if (e.target.id === 'loginModalOverlay') closeLoginModal();
+        if (e.target.id === 'loginModalOverlay' && (apiState.connected || apiState.demoUnlocked)) {
+          closeLoginModal();
+        }
       });
       document.getElementById('useDemoModeBtn').addEventListener('click', () => {
         apiState.connected = false;
+        apiState.demoUnlocked = true;
         apiState.agent = null;
         apiState.password = '';
         updateConnectionUI();
-        closeLoginModal();
-        showToast('สลับเป็นโหมดทดลอง (ข้อมูลตัวอย่าง) แล้ว');
+        unlockAppShell();
+        showToast('เข้าสู่โหมดทดลอง (ข้อมูลตัวอย่าง) แล้ว');
       });
       document.getElementById('logoutAgentBtn').addEventListener('click', () => {
-        apiState.connected = false;
-        apiState.agent = null;
-        apiState.password = '';
-        updateConnectionUI();
-        closeLoginModal();
+        lockToLoginGate();
         showToast('ออกจากระบบเรียบร้อยแล้ว');
       });
+      const sideLogout = document.getElementById('sidebarLogoutBtn');
+      if (sideLogout) {
+        sideLogout.addEventListener('click', () => {
+          lockToLoginGate();
+          showToast('ออกจากระบบเรียบร้อยแล้ว');
+        });
+      }
+
+      const toggleApiBtn = document.getElementById('toggleApiConfigBtn');
+      if (toggleApiBtn) {
+        toggleApiBtn.addEventListener('click', () => {
+          const grp = document.getElementById('apiUrlGroup');
+          if (grp) grp.classList.toggle('hidden');
+        });
+      }
 
       document.getElementById('agentLoginForm').addEventListener('submit', async e => {
         e.preventDefault();
-        const url = document.getElementById('apiUrlInput').value.trim();
+        const inputUrl = (document.getElementById('apiUrlInput').value || '').trim();
+        const url = inputUrl || DEFAULT_API_URL || apiState.url || '';
         const identifier = document.getElementById('loginIdInput').value.trim();
         const password = document.getElementById('loginPwInput').value.trim();
         const errBox = document.getElementById('loginErrorBox');
         const submitBtn = document.getElementById('loginSubmitBtn');
 
         errBox.classList.add('hidden');
-        if (!url || !identifier || !password) {
-          errBox.textContent = 'กรุณากรอก Web App URL, รหัสตัวแทน/ชื่อเล่น และรหัสผ่านให้ครบถ้วน';
+        if (!identifier || !password) {
+          errBox.textContent = 'กรุณากรอกรหัสตัวแทน (หรือชื่อเล่น) และรหัสผ่านให้ครบถ้วน';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!url) {
+          const grp = document.getElementById('apiUrlGroup');
+          if (grp) grp.classList.remove('hidden');
+          errBox.textContent = 'ยังไม่ได้ผูกลิงก์หลังบ้านของร้าน กรุณาวาง Web App URL ในช่องด้านล่าง (หรือใส่ใน DEFAULT_API_URL ของไฟล์ HTML)';
           errBox.classList.remove('hidden');
           return;
         }
@@ -2966,15 +3050,22 @@
             month: apiState.selectedMonth
           });
           apiState.connected = true;
+          apiState.demoUnlocked = false;
           apiState.agent = res.agent;
           apiState.password = password;
           saveApiConfig(url, identifier);
+          const rememberEl = document.getElementById('rememberLoginCheck');
+          if (rememberEl && rememberEl.checked) {
+            saveAgentSession(url, identifier, password);
+          } else {
+            clearAgentSession();
+          }
           if (res.agent && res.agent.theme) {
             applyThemeSnapshot(res.agent.theme);
             applyTheme();
           }
           applyLivePayload(res.data, res.agent);
-          closeLoginModal();
+          unlockAppShell();
           const themeMsg = (res.agent && res.agent.theme) ? ' + โหลดธีมประจำบัญชีแล้ว' : '';
           showToast(`ยินดีต้อนรับ ${res.agent.nickname} (${res.agent.code})${themeMsg}`);
         } catch (err) {
@@ -2982,7 +3073,7 @@
           errBox.classList.remove('hidden');
         } finally {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i> เข้าสู่ระบบ &amp; ซิงก์ชีตจริง';
+          submitBtn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i> เข้าสู่ระบบ';
           if (window.lucide) lucide.createIcons();
         }
       });
@@ -3228,15 +3319,74 @@
       });
     }
 
-    // Boot
-    loadSavedThemes();
-    loadSavedApiConfig();
-    renderPresets();
-    renderSavedThemes();
-    initEvents();
-    applyTheme();
-    renderHome();
-    if (window.lucide) lucide.createIcons();
+    // Boot: Require Login on new devices (auto-login if Remember Me session is saved)
+    async function bootPortal() {
+      loadSavedThemes();
+      loadSavedApiConfig();
+      renderPresets();
+      renderSavedThemes();
+      initEvents();
+      applyTheme();
+
+      if (DEFAULT_API_URL) {
+        const badge = document.getElementById('apiUrlPresetBadge');
+        if (badge) badge.classList.remove('hidden');
+      }
+
+      const savedSession = loadAgentSession();
+      const targetUrl = (savedSession && savedSession.url) || DEFAULT_API_URL || apiState.url;
+
+      if (savedSession && targetUrl && savedSession.identifier && savedSession.password) {
+        apiState.url = targetUrl;
+        const urlEl = document.getElementById('apiUrlInput');
+        const idEl = document.getElementById('loginIdInput');
+        if (urlEl) urlEl.value = targetUrl;
+        if (idEl) idEl.value = savedSession.identifier;
+        openLoginModal();
+        const submitBtn = document.getElementById('loginSubmitBtn');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'กำลังเข้าสู่ระบบอัตโนมัติ...';
+        }
+        try {
+          const res = await callAppsScriptPost({
+            action: 'login',
+            identifier: savedSession.identifier,
+            password: savedSession.password,
+            month: apiState.selectedMonth
+          });
+          apiState.connected = true;
+          apiState.agent = res.agent;
+          apiState.password = savedSession.password;
+          if (res.agent && res.agent.theme) {
+            applyThemeSnapshot(res.agent.theme);
+            applyTheme();
+          }
+          applyLivePayload(res.data, res.agent);
+          unlockAppShell();
+          showToast(`ยินดีต้อนรับกลับมา ${res.agent.nickname} (${res.agent.code})`);
+          return;
+        } catch (err) {
+          clearAgentSession();
+          const errBox = document.getElementById('loginErrorBox');
+          if (errBox) {
+            errBox.textContent = 'เซสชันเดิมหมดอายุหรือไม่สามารถเชื่อมต่อได้ กรุณาเข้าสู่ระบบใหม่อีกครั้ง';
+            errBox.classList.remove('hidden');
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i> เข้าสู่ระบบ';
+          }
+        }
+      } else {
+        // เครื่องใหม่หรือยังไม่ได้ล็อกอิน -> บังคับแสดงหน้า Login Gate ทันที
+        openLoginModal();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    bootPortal();
   </script>
 </body>
 </html>
