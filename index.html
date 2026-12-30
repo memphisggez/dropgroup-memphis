@@ -1,569 +1,2356 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memphis Group - Full Dashboard</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-main: #151521; --bg-card: #1e1e2d; --bg-sidebar: #1e1e2d;   
-            --primary-color: #8950fc; --primary-light: rgba(137, 80, 252, 0.15); --primary-hover: #733ee6; 
-            --success-color: #1bc5bd; --success-light: rgba(27, 197, 189, 0.15);
-            --info-color: #3699ff; --info-light: rgba(54, 153, 255, 0.15);
-            --warning-color: #ffa800; --warning-light: rgba(255, 168, 0, 0.15);
-            --danger-color: #f64e60; --danger-light: rgba(246, 78, 96, 0.15);
-            --text-light: #ffffff; --text-muted: #a1a5b7; --border-color: #2b2b40;  
-            --sidebar-width: 280px; 
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memphis Group — แดชบอร์ดตัวแทนโฉมใหม่ 2027</title>
 
-        body.light-mode { --bg-main: #f4f6f9; --bg-card: #ffffff; --bg-sidebar: #ffffff; --text-light: #2b2b36; --text-muted: #79788f; --border-color: #eaeaea; }
-        body { background-color: var(--bg-main); color: var(--text-light); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
-        .text-muted { color: var(--text-muted) !important; }
-        #wrapper { display: flex; width: 100%; position: relative; }
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500;600;700&family=Kodchasan:wght@400;500;600;700&family=Mali:wght@400;500;600;700&family=Mitr:wght@300;400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-        #login-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: var(--bg-main); z-index: 9999; display: flex; justify-content: center; align-items: center; }
-        .login-card { background-color: var(--bg-card); padding: 40px; border-radius: 20px; width: 90%; max-width: 400px; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
-        .login-input { width: 100%; padding: 12px 20px; margin: 10px 0; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-main); color: var(--text-light); outline: none; text-align: center; font-size: 1.1rem; }
-        .login-input:focus { border-color: var(--primary-color); }
+  <style>
+    :root {
+      --bg-color: #FDFBF7;
+      --text-main: #23332C;
+      --text-muted: #5F7268;
+      --accent-color: #3B8B6C;
+      --accent-bg: #E6F5EC;
+      --accent-secondary: #F7B2A2;
+      --surface-card: rgba(255, 255, 255, 0.72);
+      --surface-border: rgba(255, 255, 255, 0.85);
+      --surface-shadow: 0 12px 32px -8px rgba(59, 139, 108, 0.14);
+      --card-radius: 22px;
+      --card-blur: 16px;
+      --app-font: 'Prompt', sans-serif;
+      --pattern-opacity: 0.18;
+    }
 
-        #sidebar { width: var(--sidebar-width); background-color: var(--bg-sidebar); height: 100vh; border-right: 1px solid var(--border-color); position: fixed; left: 0; top: 0; display: flex; flex-direction: column; z-index: 1040; transition: all 0.3s ease; box-shadow: 4px 0 15px rgba(0,0,0,0.1); }
-        #sidebar.toggled { width: 70px; }
-        #sidebar.toggled .sidebar-brand span, #sidebar.toggled .menu-title, #sidebar.toggled .sidebar-menu li a span, #sidebar.toggled .user-profile-bottom, #sidebar.toggled .toggle-arrow, #sidebar.toggled .sidebar-submenu { display: none !important; } 
-        #sidebar.toggled .sidebar-menu li > a { justify-content: center; padding: 12px 0; }
-        .sidebar-brand { padding: 25px 25px 15px 25px; font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; gap: 10px; color: var(--text-light); text-decoration: none; margin-bottom: 10px; }
-        .sidebar-brand i { color: var(--primary-color); font-size: 1.6rem; }
-        .sidebar-menu { list-style: none !important; padding: 0 20px !important; margin: 0; flex-grow: 1; overflow-y: auto; overflow-x: hidden;}
-        .sidebar-menu::-webkit-scrollbar { width: 4px; }
-        .sidebar-menu::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-        .menu-title { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px 10px; font-weight: 600;}
-        .sidebar-menu > li > a { display: flex; align-items: center; padding: 12px 18px; color: var(--text-muted); text-decoration: none !important; border-radius: 12px; margin-bottom: 8px; transition: all 0.3s; font-size: 0.95rem; font-weight: 500; }
-        .sidebar-menu > li > a i:first-child { width: 30px; font-size: 1.1rem; }
-        .sidebar-menu > li > a:hover, .sidebar-menu > li > a.active { background: var(--primary-light); color: var(--primary-color); transform: translateX(5px); }
-        .toggle-arrow { transition: transform 0.3s ease; }
-        .sidebar-menu > li > a:not(.collapsed) .toggle-arrow { transform: rotate(180deg); }
-        .sidebar-submenu { list-style: none !important; padding: 0 !important; margin: 0 0 10px 30px !important; border-left: 1px dashed var(--border-color); }
-        .sidebar-submenu li { position: relative; }
-        .sidebar-submenu li a { display: flex; align-items: center; padding: 10px 15px 10px 20px; font-size: 0.9rem; color: var(--text-muted); text-decoration: none !important; transition: 0.3s; font-weight: 500; }
-        .sidebar-submenu li a::before { content: ""; position: absolute; left: -1px; top: 50%; transform: translateY(-50%); width: 10px; height: 1px; background-color: transparent; transition: 0.3s; }
-        .sidebar-submenu li a:hover, .sidebar-submenu li a.active { color: var(--primary-color); }
-        .sidebar-submenu li a:hover::before, .sidebar-submenu li a.active::before { background-color: var(--primary-color); width: 14px; }
+    body.dark-mode {
+      --bg-color: #111816;
+      --text-main: #EEF6F2;
+      --text-muted: #9DB5AA;
+      --surface-card: rgba(24, 34, 31, 0.74);
+      --surface-border: rgba(255, 255, 255, 0.12);
+      --surface-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
+    }
 
-        .user-profile-bottom { padding: 20px 25px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 10px; background: transparent; transition: 0.3s; }
-        .user-profile-bottom:hover { background: rgba(255,255,255,0.02); }
-        .profile-img-circle { width: 45px; height: 45px; object-fit: cover; border-radius: 50%; border: 2px solid var(--border-color); background-color: var(--bg-main); }
+    /* Style 1: Glassmorphism (default) */
+    body.style-glass .theme-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      border: 1px solid var(--surface-border);
+      border-radius: var(--card-radius);
+      box-shadow: var(--surface-shadow);
+    }
 
-        #page-content { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); padding: 30px; transition: all 0.3s ease; min-height: 100vh; }
-        #page-content.toggled { margin-left: 70px; width: calc(100% - 70px); }
+    /* Style 2: Classic Minimal */
+    body.style-classic {
+      --card-radius: 14px;
+    }
+    body.style-classic .ambient-bg {
+      opacity: 0.18;
+    }
+    body.style-classic .theme-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      backdrop-filter: none;
+    }
+    body.style-classic.dark-mode .theme-card {
+      background: #1a2320;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
 
-        /* 🌟 Topbar Style */
-        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; }
-        .search-bar { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 25px; padding: 10px 20px; display: flex; align-items: center; width: 350px; transition: 0.3s; }
-        .search-bar:focus-within { border-color: var(--primary-color); box-shadow: 0 0 10px var(--primary-light); }
-        .search-bar input { background: transparent; border: none; color: var(--text-light); outline: none; width: 100%; margin-left: 10px; font-size: 0.95rem; }
-        
-        .topbar-actions { display: flex; align-items: center; gap: 15px; }
-        .icon-btn { background: transparent; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; position: relative; transition: color 0.3s ease;}
-        .icon-btn:hover { color: var(--primary-color); }
-        .badge-dot { position: absolute; top: -2px; right: -2px; width: 16px; height: 16px; background-color: var(--danger-color); border-radius: 50%; font-size: 0.6rem; color:#fff; display: flex; align-items:center; justify-content:center; border: 2px solid var(--bg-main); }
+    /* Style 3: Soft Fluffy Pastel (ละมุนนุ้บนิ้บ) */
+    body.style-pop .theme-card {
+      background: var(--surface-card);
+      border: 2.5px solid var(--accent-bg);
+      border-radius: 28px;
+      box-shadow: 0 10px 0 -2px var(--accent-bg), 0 14px 28px -8px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    body.style-pop.dark-mode .theme-card {
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 0 -2px rgba(0, 0, 0, 0.35);
+    }
 
-        .profile-dropdown-menu { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 0; margin-top: 15px !important; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .profile-dropdown-menu .dropdown-item { color: var(--text-light); padding: 10px 20px; font-size: 0.9rem; transition: 0.3s;}
-        .profile-dropdown-menu .dropdown-item:hover { background-color: var(--primary-light); color: var(--primary-color); }
+    * {
+      box-sizing: border-box;
+    }
 
-        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1030; display: none; backdrop-filter: blur(2px); }
-        .sidebar-overlay.active { display: block; }
-        @media (max-width: 991.98px) { #sidebar { left: calc(-1 * var(--sidebar-width)); } #sidebar.mobile-show { left: 0; } #page-content { margin-left: 0 !important; width: 100% !important; padding: 15px; } .search-bar, .user-name-text { display: none !important; } }
+    body {
+      font-family: var(--app-font);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
 
-        /* Dashboard Cards */
-        .banner-card { background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%); border-radius: 20px; margin-bottom: 25px; color: #ffffff; position: relative; overflow: hidden; }
-        .banner-circle { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.06); }
-        .banner-circle-1 { width: 450px; height: 450px; top: -150px; right: -50px; }
-        .banner-circle-2 { width: 250px; height: 250px; bottom: -80px; right: 300px; }
-        .glass-stat-box { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); border-radius: 16px; padding: 20px 15px; border: 1px solid rgba(255, 255, 255, 0.2); display: flex; flex-direction: column; justify-content: center; }
+    /* Ambient glass orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      transition: opacity 0.35s ease;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      opacity: 0.55;
+      animation: orbFloat 16s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; background: var(--accent-bg); top: -80px; left: -60px; }
+    .orb-2 { width: 300px; height: 300px; background: var(--accent-color); opacity: 0.18; top: 38%; right: -90px; animation-delay: -5s; }
+    .orb-3 { width: 280px; height: 280px; background: var(--accent-secondary); opacity: 0.25; bottom: -60px; left: 22%; animation-delay: -9s; }
 
-        .custom-card { background-color: var(--bg-card); border-radius: 12px; padding: 24px; margin-bottom: 25px; border: 1px solid var(--border-color); box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.05); transition: 0.3s ease; height: calc(100% - 25px); }
-        .custom-card:hover { transform: translateY(-3px); border-color: rgba(137, 80, 252, 0.3); }
-        .metric-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-        
-        .table { color: var(--text-light); margin-bottom: 0; }
-        .table td, .table th { border-bottom: 1px dashed var(--border-color); background: transparent; padding: 15px 10px; vertical-align: middle; white-space: nowrap; }
-        .badge-status { padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
-        
-        .timeline { border-left: 2px dashed var(--border-color); padding-left: 20px; margin-left: 10px; margin-top: 20px; }
-        .timeline-item { position: relative; margin-bottom: 25px; }
-        .timeline-item:last-child { margin-bottom: 0; }
-        .timeline-dot { position: absolute; left: -27px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-card); border: 2px solid; }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, -24px) scale(1.06); }
+      100% { transform: translate(-18px, 16px) scale(0.96); }
+    }
 
-        .bg-purple-light { background-color: var(--primary-light); color: var(--primary-color); }
-        .bg-green-light { background-color: var(--success-light); color: var(--success-color); }
-        .bg-orange-light { background-color: var(--warning-light); color: var(--warning-color); }
-        .bg-blue-light { background-color: var(--info-light); color: var(--info-color); }
-        .bg-completed { background-color: rgba(46, 213, 115, 0.15); color: #2ed573; }
-        .text-purple { color: #a55eea; } .text-green { color: #2ed573; } .text-orange { color: #ffa502; } .text-blue { color: #1e90ff; }
-    </style>
+    /* Background Patterns */
+    .pattern-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--pattern-opacity);
+      transition: opacity 0.3s ease;
+    }
+    .pattern-none { background-image: none; }
+    .pattern-polka {
+      background-image: radial-gradient(var(--accent-color) 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+    }
+    .pattern-grid {
+      background-image:
+        linear-gradient(to right, var(--accent-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--accent-color) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .pattern-gingham {
+      background-image:
+        linear-gradient(90deg, var(--accent-bg) 50%, transparent 50%),
+        linear-gradient(var(--accent-bg) 50%, transparent 50%);
+      background-size: 36px 36px;
+    }
+    .pattern-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        var(--accent-bg),
+        var(--accent-bg) 10px,
+        transparent 10px,
+        transparent 22px
+      );
+    }
+    .pattern-hearts, .pattern-stars {
+      background-size: 44px 44px;
+    }
+
+    /* Floating Cute Decorations */
+    .floating-deco-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .deco-item {
+      position: absolute;
+      user-select: none;
+      opacity: 0.48;
+      font-size: 18px;
+    }
+    @keyframes decoFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+    @keyframes decoSway {
+      0%, 100% { transform: translateX(0px) rotate(-6deg); }
+      50% { transform: translateX(16px) rotate(6deg); }
+    }
+    @keyframes decoTwinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.85); }
+      50% { opacity: 0.7; transform: scale(1.18); }
+    }
+    .anim-float { animation: decoFloat 6s ease-in-out infinite; }
+    .anim-sway { animation: decoSway 5s ease-in-out infinite; }
+    .anim-twinkle { animation: decoTwinkle 3.4s ease-in-out infinite; }
+
+    /* Buttons & Interactive Elements */
+    .btn-accent {
+      background: var(--accent-color);
+      color: #ffffff;
+      transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-accent:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .btn-soft {
+      background: var(--accent-bg);
+      color: var(--accent-color);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+    body.dark-mode .btn-soft {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+    }
+    .btn-soft:hover { filter: brightness(0.97); }
+
+    .nav-item {
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover {
+      background: var(--accent-bg);
+      color: var(--accent-color);
+    }
+    body.dark-mode .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .nav-item.active {
+      background: var(--accent-color);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.18);
+    }
+
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent-color); }
+    .bg-accent-soft { background-color: var(--accent-bg); }
+    body.dark-mode .bg-accent-soft { background-color: rgba(255, 255, 255, 0.09); }
+
+    .custom-input {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(100, 116, 139, 0.22);
+      color: var(--text-main);
+    }
+    body.dark-mode .custom-input {
+      background: rgba(15, 23, 20, 0.65);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+    }
+    .custom-input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px var(--accent-bg);
+    }
+
+    /* Hide scrollbar cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast */
+    #toastBox {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
 </head>
-<body>
+<body class="style-glass">
 
-    <!-- ล็อคอิน -->
-    <div id="login-screen">
-        <div class="login-card">
-            <div class="metric-icon bg-purple-light mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; font-size: 2rem; border-radius: 15px;"><i class="fa-solid fa-bolt text-purple"></i></div>
-            <h3 class="fw-bold text-light mb-1">TrendyAdmin</h3>
-            <p class="text-muted mb-4">Sign in to your account</p>
-            <input type="text" id="agent-input" class="login-input" placeholder="Agent ID (e.g. AG01)" autocomplete="off">
-            <input type="password" id="password-input" class="login-input" placeholder="Password" autocomplete="off">
-            <button id="btn-login" class="btn w-100 mt-2" style="background: var(--primary-color); color: #fff; padding: 12px; border-radius: 10px; font-weight: bold;">Login</button>
-            <button class="btn w-100 mt-2" style="background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); padding: 12px; border-radius: 10px; font-size: 0.8rem;" onclick="clearOldData()">ล้างแคชเก่า (ถ้าค้าง)</button>
-            <p id="login-error" class="text-danger mt-3 mb-0" style="display: none; font-size: 0.9rem;">Invalid credentials</p>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+  <div id="patternLayer" class="pattern-overlay pattern-polka"></div>
+  <div id="decoLayer" class="floating-deco-layer"></div>
+
+  <!-- App Shell -->
+  <div class="relative z-10 flex min-h-screen">
+
+    <!-- Desktop Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex lg:flex-col w-64 shrink-0 p-4 gap-4 sticky top-0 h-screen">
+      <div class="theme-card flex flex-col h-full p-4 justify-between">
+        <div class="space-y-5">
+          <!-- Brand -->
+          <div class="flex items-center gap-3 px-2 pt-1">
+            <div class="w-10 h-10 rounded-2xl btn-accent flex items-center justify-center text-lg shadow-sm">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-base leading-tight truncate">Memphis Group</div>
+              <div class="text-xs text-muted">Agent Portal • 2027</div>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <nav class="space-y-1.5" id="desktopNav">
+            <button data-view="home" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+              <span>หน้าหลัก &amp; ภาพรวม</span>
+            </button>
+            <button data-view="store" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="store" class="w-4 h-4 shrink-0"></i>
+              <span>คลังกลุ่ม &amp; ไฟล์ปล่อยเอฟ</span>
+            </button>
+            <button data-view="projects" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="list-checks" class="w-4 h-4 shrink-0"></i>
+              <span>ติดตามอัปงานกลุ่ม</span>
+            </button>
+            <button data-view="orders" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
+              <span>บันทึกรายรับ &amp; ออเดอร์</span>
+            </button>
+            <button data-view="agents" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+              <span>ตัวแทน &amp; ยอดทีม</span>
+            </button>
+          </nav>
         </div>
-    </div>
 
-    <!-- แดชบอร์ดหลัก -->
-    <div id="wrapper">
-        <div class="sidebar-overlay" id="sidebar-overlay"></div>
-
-        <nav id="sidebar">
-            <a href="#" class="sidebar-brand"><i class="fa-solid fa-bolt"></i> <span>MemphisGroup</span></a>
-            <ul class="sidebar-menu mt-3">
-                <div class="menu-title">Overview</div>
-                <li><a href="#" class="active"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
-                
-                <li>
-                    <a href="#dashboardsSubmenu" data-bs-toggle="collapse" class="collapsed">
-                        <i class="fa-solid fa-chart-pie"></i> <span>Dashboards</span>
-                        <i class="fa-solid fa-chevron-down ms-auto toggle-arrow" style="font-size: 0.8rem; width:auto;"></i>
-                    </a>
-                    <ul class="collapse sidebar-submenu" id="dashboardsSubmenu">
-                        <li><a href="sales.html" onclick="window.location.href='sales.html';">Sales</a></li>
-                    </ul>
-                </li>
-
-                <li>
-                    <a href="#usersSubmenu" data-bs-toggle="collapse" class="collapsed">
-                        <i class="fa-solid fa-users"></i> <span>Users and Customers</span>
-                        <i class="fa-solid fa-chevron-down ms-auto toggle-arrow" style="font-size: 0.8rem; width:auto;"></i>
-                    </a>
-                    <ul class="collapse sidebar-submenu" id="usersSubmenu">
-                        <li><a href="userlist.html" onclick="window.location.href='userlist.html';">User List</a></li>
-                        <li><a href="customers.html" onclick="window.location.href='customers.html';">Customers</a></li>
-                    </ul>
-                </li>
-                
-                <li><a href="product.html" onclick="window.location.href='product.html';"><i class="fa-solid fa-cart-shopping"></i> <span>Store (สินค้า)</span></a></li>
-
-                <div class="menu-title">OTHER</div>
-                <li><a href="calendar.html" onclick="window.location.href='calendar.html';"><i class="fa-regular fa-calendar"></i> <span>Calendar</span></a></li>
-                <li><a href="projects.html" onclick="window.location.href='projects.html';"><i class="fa-solid fa-layer-group"></i> <span>Projects</span></a></li>
-            </ul>
-
-            <div class="user-profile-bottom" id="sidebar-user-zone">
-                <div class="d-flex align-items-center gap-2">
-                    <img src="" id="sidebar-avatar" class="profile-img-circle" alt="User">
-                    <div class="user-info">
-                        <h6 class="mb-0 text-light" id="sidebar-name" style="font-size: 0.9rem;">Loading...</h6>
-                        <!-- 🌟 ดึงสถานะมาโชว์ -->
-                        <small class="text-muted" id="sidebar-role" style="font-size: 0.7rem;">ตัวแทนจำหน่าย</small>
-                    </div>
-                </div>
+        <!-- Bottom Theme CTA -->
+        <div class="space-y-3 pt-3 border-t border-slate-400/15">
+          <div class="p-3 rounded-2xl bg-accent-soft">
+            <div class="text-xs font-semibold text-accent flex items-center gap-1.5">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+              <span>ระบบแต่งธีมอิสระ</span>
             </div>
-        </nav>
-
-        <div id="page-content">
-            <!-- 🌟 Topbar ใหม่ (ค้นหาใช้งานได้ + กระดิ่งแจ้งเตือน) -->
-            <div class="topbar">
-                <div class="d-flex align-items-center gap-3">
-                    <i class="fa-solid fa-bars icon-btn d-lg-none" id="menu-toggle"></i>
-                    <div class="search-bar d-none d-md-flex">
-                        <i class="fa-solid fa-magnifying-glass text-muted"></i>
-                        <input type="text" id="global-search" placeholder="Search anything...">
-                    </div>
-                </div>
-                <div class="topbar-actions">
-                    <button class="icon-btn ms-2" id="theme-toggle" title="สลับโหมดสี"><i class="fa-regular fa-lightbulb" id="theme-icon"></i></button>
-                    
-                    <!-- 🌟 กระดิ่งแจ้งเตือน -->
-                    <div class="dropdown">
-                        <button class="icon-btn" data-bs-toggle="dropdown"><i class="fa-regular fa-bell"></i><span class="badge-dot" style="background:var(--warning-color);">3</span></button>
-                        <ul class="dropdown-menu dropdown-menu-end profile-dropdown-menu p-2" style="width: 300px;">
-                            <li class="border-bottom pb-2 mb-2"><h6 class="fw-bold text-light mb-0 px-2">ข่าวสารโปรโมชั่น</h6></li>
-                            <li>
-                                <a class="dropdown-item d-flex align-items-start gap-2" href="#" style="white-space: normal;">
-                                    <i class="fa-solid fa-bullhorn text-warning mt-1"></i> 
-                                    <div><strong class="d-block">อัปเดตงานใหม่!</strong><small class="text-muted">คลังงานตูนเดือนนี้เพิ่ม 25 เซ็ตแล้ว</small></div>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item d-flex align-items-start gap-2" href="#" style="white-space: normal;">
-                                    <i class="fa-solid fa-gift text-success mt-1"></i> 
-                                    <div><strong class="d-block">โปร 1 แถม 1</strong><small class="text-muted">เฉพาะกลุ่มบล็อก วันนี้เท่านั้น</small></div>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- 🌟 โปรไฟล์ผู้ใช้ -->
-                    <div class="dropdown">
-                        <div class="d-flex align-items-center gap-2 ms-1 ms-md-3" style="cursor: pointer;" data-bs-toggle="dropdown">
-                            <img src="" id="topbar-avatar" class="profile-img-circle" style="width:35px; height:35px;">
-                            <span class="user-name-text fw-semibold text-light d-none d-md-block" id="topbar-name" style="font-size: 0.95rem;">Loading...</span>
-                            <i class="fa-solid fa-chevron-down text-muted d-none d-md-block" style="font-size: 0.8rem;"></i>
-                        </div>
-                        <ul class="dropdown-menu dropdown-menu-end profile-dropdown-menu">
-                            <div class="text-center px-4 py-3 mb-2 border-bottom" style="border-color: var(--border-color) !important;">
-                                <img src="" id="dropdown-avatar" class="profile-img-circle mx-auto d-block mb-2" style="width:60px; height:60px;">
-                                <h6 class="fw-bold text-light mb-1" id="dropdown-name">Loading...</h6>
-                                <span class="badge bg-purple-light text-purple rounded-pill px-3 py-1">Memphis Group</span>
-                            </div>
-                            <li><a class="dropdown-item" href="#"><i class="fa-regular fa-user me-2"></i> Profile</a></li>
-                            <li><a class="dropdown-item text-warning" href="#" onclick="clearOldData()"><i class="fa-solid fa-rotate-right me-2"></i> ล้างแคช (Clear Cache)</a></li>
-                            <li><hr class="dropdown-divider border-secondary"></li>
-                            <li><a class="dropdown-item text-danger" href="#" id="btn-logout-dropdown"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container-fluid p-0">
-                
-                <div class="banner-card p-4 p-md-5">
-                    <div class="banner-circle banner-circle-1"></div>
-                    <div class="banner-circle banner-circle-2"></div>
-                    <div class="position-relative z-1 d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-4 w-100">
-                        <div>
-                            <span class="badge bg-light bg-opacity-25 text-white mb-3 px-3 py-2 rounded-pill" style="font-size: 0.75rem;">DASHBOARD</span>
-                            <h2 id="welcome-heading" class="fw-bold mb-2" style="font-size: 2.2rem;">Good morning 👋</h2>
-                            <p id="welcome-text" class="mb-4" style="color: rgba(255,255,255,0.8); font-size: 1.05rem;">Here's what's happening with your store today.</p>
-                        </div>
-                        <div class="d-flex gap-3 w-100 justify-content-xl-end" style="max-width: 500px;">
-                            <div class="glass-stat-box flex-fill">
-                                <h3 class="mb-1 fw-bold" id="banner-today-revenue">...</h3>
-                                <small style="color: rgba(255,255,255,0.7); font-size: 0.8rem;">Today's Revenue</small>
-                            </div>
-                            <div class="glass-stat-box flex-fill">
-                                <h3 class="mb-1 fw-bold" id="banner-today-orders">...</h3>
-                                <small style="color: rgba(255,255,255,0.7); font-size: 0.8rem;">New Orders</small>
-                            </div>
-                            <div class="glass-stat-box flex-fill">
-                                <h3 class="mb-1 fw-bold" id="banner-visitors">...</h3>
-                                <small style="color: rgba(255,255,255,0.7); font-size: 0.8rem;">Visitors</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-xl-3 col-md-6 col-12"><div class="custom-card"><div class="d-flex justify-content-between align-items-start mb-4"><div class="metric-icon bg-purple-light text-purple"><i class="fa-solid fa-cart-shopping"></i></div></div><h3 class="fw-bold mb-1" id="data-sales">Loading...</h3><small class="text-muted">Total Sales</small></div></div>
-                    <div class="col-xl-3 col-md-6 col-12"><div class="custom-card"><div class="d-flex justify-content-between align-items-start mb-4"><div class="metric-icon bg-green-light text-green"><i class="fa-solid fa-money-bill-wave"></i></div></div><h3 class="fw-bold mb-1" id="data-revenue">Loading...</h3><small class="text-muted">Net Revenue</small></div></div>
-                    <div class="col-xl-3 col-md-6 col-12"><div class="custom-card"><div class="d-flex justify-content-between align-items-start mb-4"><div class="metric-icon bg-orange-light text-orange"><i class="fa-solid fa-box"></i></div></div><h3 class="fw-bold mb-1" id="data-orders">Loading...</h3><small class="text-muted">Total Orders</small></div></div>
-                    <div class="col-xl-3 col-md-6 col-12"><div class="custom-card"><div class="d-flex justify-content-between align-items-start mb-4"><div class="metric-icon bg-blue-light text-blue"><i class="fa-solid fa-users"></i></div></div><h3 class="fw-bold mb-1" id="data-customers">Loading...</h3><small class="text-muted">Total Customers</small></div></div>
-                </div>
-
-                <div class="row">
-                    <div class="col-xl-8 col-12">
-                        <div class="custom-card">
-                            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-2">
-                                <div><h5 class="mb-0 fw-bold">Sales Over Time</h5><small class="text-muted">Income vs expenses this year</small></div>
-                            </div>
-                            <div id="revenueChart" style="height: 320px; width: 100%;"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="col-xl-4 col-12">
-                        <div class="custom-card text-center d-flex flex-column justify-content-between">
-                            <div><h5 class="mb-0 text-start fw-bold">Sales Goal (This Month)</h5><small class="text-muted d-block text-start">Monthly target ฿6,000 progress</small></div>
-                            <div id="goalChart" class="my-3 d-flex justify-content-center w-100"></div>
-                            <div class="d-flex justify-content-around mt-2">
-                                <div><small class="text-muted">Target</small><br><strong class="fs-5" id="data-target">...</strong></div>
-                                <div><small class="text-muted">Earned</small><br><strong class="fs-5" id="data-earned">...</strong></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-xl-6 col-12">
-                        <div class="custom-card">
-                            <h5 class="fw-bold mb-1"><i class="fa-solid fa-trophy text-warning me-2"></i> Top Agents</h5>
-                            <small class="text-muted d-block mb-4">จัดอันดับยอดขายตัวแทนเดือนปัจจุบัน</small>
-                            <div id="agent-leaderboard-list"><div class="text-center text-muted py-3">กำลังโหลดข้อมูล...</div></div>
-                        </div>
-                    </div>
-
-                    <div class="col-xl-6 col-12">
-                        <div class="custom-card">
-                            <h5 class="fw-bold mb-1">Live Activity</h5>
-                            <small class="text-muted d-block mb-3">What's happening right now</small>
-                            <div class="timeline" id="live-activity-timeline">
-                                <div class="timeline-item"><small class="text-muted">Loading activity...</small></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-12">
-                        <div class="custom-card">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <div><h5 class="mb-0 fw-bold">Recent Orders</h5><small class="text-muted">Latest valid transactions from your store</small></div>
-                            </div>
-                            <div class="table-responsive">
-                                <table class="table table-borderless mb-0 align-middle">
-                                    <thead><tr><th class="text-muted">ORDER</th><th class="text-muted">CUSTOMER</th><th class="text-muted">PRODUCT</th><th class="text-muted">STATUS</th></tr></thead>
-                                    <tbody id="recent-orders-table"><tr><td colspan="4" class="text-center text-muted">Loading orders...</td></tr></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+            <p class="text-[11px] text-muted mt-1 leading-relaxed">
+              เปลี่ยนสไตล์กระจกใส พาสเทล สีมงคล 2027 ลายพื้นหลัง และฟอนต์ได้ทันที
+            </p>
+            <button id="sidebarThemeBtn" class="mt-2.5 w-full py-2 rounded-xl text-xs font-semibold btn-accent">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5 inline mr-1"></i> เปิดหน้าต่างแต่งธีม
+            </button>
+          </div>
+          <button id="sidebarApiStatusBtn" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-slate-400/10 transition text-xs text-muted text-left">
+            <span id="sidebarDbLabel" class="truncate">ฐานข้อมูล: โหมดทดลอง</span>
+            <span id="sidebarDbBadge" class="inline-flex items-center gap-1 text-amber-600 font-medium shrink-0">
+              <span id="sidebarDbDot" class="w-2 h-2 rounded-full bg-amber-500"></span> ตั้งค่า API
+            </span>
+          </button>
         </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 px-4 pt-4 pb-2">
+        <div class="theme-card px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="mobileMenuBtn" class="lg:hidden w-9 h-9 rounded-xl btn-soft flex items-center justify-center shrink-0" aria-label="เปิดเมนู">
+              <i data-lucide="menu" class="w-4 h-4"></i>
+            </button>
+            <div class="relative flex-1 sm:w-64 md:w-72">
+              <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"></i>
+              <input id="globalSearchInput" type="text" placeholder="ค้นหากลุ่ม, ไฟล์เอฟ, ตัวแทน..." class="custom-input w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm" />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Month Filter -->
+            <select id="monthFilterSelect" class="custom-input hidden md:block text-xs font-medium px-2.5 py-2 rounded-xl cursor-pointer" title="เลือกเดือนแสดงผล">
+              <option value="ทั้งหมด">ทุกเดือน</option>
+              <option value="2026-01">2026-01</option>
+            </select>
+
+            <!-- Agent Switcher -->
+            <select id="agentSwitcher" class="custom-input hidden sm:block text-xs font-medium px-2.5 py-2 rounded-xl cursor-pointer" title="สลับมุมมองตัวแทน">
+              <option value="AG01">เมล (AG01)</option>
+              <option value="AG02">จี้ (AG02)</option>
+              <option value="AG00">คิว (แอดมิน)</option>
+              <option value="AG03">มิ้น (AG03)</option>
+            </select>
+
+            <!-- Login / API Sync Button -->
+            <button id="openLoginModalBtn" class="btn-soft px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5" title="เข้าสู่ระบบตัวแทน & เชื่อมต่อ Google Sheets">
+              <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+              <span id="loginBtnLabel" class="hidden xl:inline">ล็อกอินชีตจริง</span>
+            </button>
+
+            <!-- Refresh Live Data Button (visible when connected) -->
+            <button id="syncLiveBtn" class="hidden w-9 h-9 rounded-xl btn-soft items-center justify-center" title="ซิงก์ข้อมูลล่าสุดจากชีต" aria-label="ซิงก์ข้อมูลล่าสุด">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Quick Add Order -->
+            <button id="openOrderModalBtn" class="btn-accent px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span class="hidden md:inline">บันทึกออเดอร์</span>
+            </button>
+
+            <!-- Quick Dark/Light Toggle -->
+            <button id="quickDarkBtn" class="w-9 h-9 rounded-xl btn-soft flex items-center justify-center text-sm" title="สลับโหมดสว่าง / มืด" aria-label="สลับโหมดสว่างหรือมืด">
+              <span id="quickDarkIcon"><i data-lucide="moon" class="w-4 h-4"></i></span>
+            </button>
+
+            <!-- Open Theme Customizer -->
+            <button id="openThemeBtn" class="px-3 py-2 rounded-xl btn-soft text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">แต่งธีม</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Horizontal Nav -->
+      <div class="lg:hidden px-4 pb-2 overflow-x-auto no-scrollbar">
+        <div class="flex gap-2 min-w-max" id="mobileNav">
+          <button data-view="home" class="nav-item active px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="home" class="w-3.5 h-3.5"></i> ภาพรวม
+          </button>
+          <button data-view="store" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="store" class="w-5 h-5"></i> คลังสินค้า
+          </button>
+          <button data-view="projects" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="list-checks" class="w-3.5 h-3.5"></i> อัปงานกลุ่ม
+          </button>
+          <button data-view="orders" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="receipt" class="w-3.5 h-3.5"></i> รายรับ
+          </button>
+          <button data-view="agents" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i> ทีมตัวแทน
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Page Views -->
+      <main class="flex-1 px-4 pb-8 pt-2 space-y-5 max-w-7xl w-full mx-auto">
+
+        <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
+        <section id="view-home" class="space-y-5">
+          <!-- Welcome Hero Card -->
+          <div class="theme-card p-5 sm:p-6 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-semibold mb-2">
+                  <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
+                  <span id="activeStyleBadge">Glassmorphism • Mint Peach 2027</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold leading-snug">
+                  ยินดีต้อนรับกลับมา, <span id="heroAgentName" class="text-accent">เมล (AG01)</span>
+                </h1>
+                <p id="heroSubtitle" class="text-xs sm:text-sm text-muted mt-1">
+                  ภาพรวมยอดขายและคลังงานจากชีต <strong>เครือ Memphis</strong> • โหมดข้อมูลตัวอย่าง (กด “ล็อกอินชีตจริง” เพื่อซิงก์สด)
+                </p>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+                <div class="px-3.5 py-2.5 rounded-2xl bg-accent-soft text-center">
+                  <div class="text-[11px] text-muted">ยอดส่งของฉัน</div>
+                  <div id="heroAgentNet" class="text-base sm:text-lg font-bold text-accent">฿2,599</div>
+                </div>
+                <div class="px-3.5 py-2.5 rounded-2xl bg-accent-soft text-center">
+                  <div class="text-[11px] text-muted">ออเดอร์ของฉัน</div>
+                  <div id="heroAgentOrders" class="text-base sm:text-lg font-bold">45</div>
+                </div>
+                <div class="px-3.5 py-2.5 rounded-2xl bg-accent-soft text-center">
+                  <div class="text-[11px] text-muted">กลุ่มทั้งหมด</div>
+                  <div id="heroGroupCount" class="text-base sm:text-lg font-bold">54</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="theme-card p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-muted">รายได้รวมหน้าร้าน (Gross)</div>
+                <div id="kpiGross" class="text-2xl font-bold mt-1">฿9,580</div>
+                <div class="text-[11px] text-accent mt-1 font-medium"><i data-lucide="check-circle-2" class="w-3 h-3 inline mr-1"></i>รวมกลุ่ม + ปล่อยเอฟ</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-accent-soft text-accent flex items-center justify-center text-lg shrink-0">
+                <i data-lucide="coins" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="theme-card p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-muted">ยอดส่งร้านสุทธิ (Net Shop)</div>
+                <div id="kpiNet" class="text-2xl font-bold mt-1">฿6,582</div>
+                <div class="text-[11px] text-emerald-600 mt-1 font-medium"><i data-lucide="trending-up" class="w-3 h-3 inline mr-1"></i>ทะลุเป้า ฿6,000 แล้ว</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                <i data-lucide="store" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="theme-card p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-muted">ส่วนแบ่งตัวแทนรวม</div>
+                <div id="kpiAgentCut" class="text-2xl font-bold mt-1">฿3,028</div>
+                <div class="text-[11px] text-muted mt-1">เฉลี่ย ฿30.6 / ออเดอร์</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-lg shrink-0">
+                <i data-lucide="gift" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="theme-card p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-muted">จำนวนออเดอร์สำเร็จ</div>
+                <div id="kpiOrders" class="text-2xl font-bold mt-1">99</div>
+                <div id="kpiOrderBreakdown" class="text-[11px] text-muted mt-1">กลุ่ม 94 • เอฟ 3 • ไอดี 2</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                <i data-lucide="package" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="theme-card p-5 lg:col-span-2 flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="font-bold text-sm sm:text-base">แนวโน้มยอดขายรายสัปดาห์</h2>
+                  <p class="text-xs text-muted">เปรียบเทียบราคาขายเต็ม (Gross) กับยอดส่งร้านสุทธิ (Net)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-medium">ม.ค. 2026</span>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="weeklySalesChart"></canvas>
+              </div>
+            </div>
+
+            <div class="theme-card p-5 flex flex-col justify-between">
+              <div>
+                <h2 class="font-bold text-sm sm:text-base">เป้าหมายยอดส่งร้าน</h2>
+                <p class="text-xs text-muted">เป้าหมายประจำเดือน ฿6,000</p>
+              </div>
+              <div class="relative h-48 w-full my-2">
+                <canvas id="goalDonutChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span id="donutCenterPct" class="text-2xl font-bold text-accent">109.7%</span>
+                  <span class="text-[11px] text-muted">สำเร็จแล้ว</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center pt-2 border-t border-slate-400/15">
+                <div>
+                  <div class="text-[11px] text-muted">ทำได้แล้ว</div>
+                  <div id="goalAchievedText" class="text-sm font-bold text-accent">฿6,582 (109.7%)</div>
+                </div>
+                <div>
+                  <div class="text-[11px] text-muted">สถานะเป้า</div>
+                  <div class="text-sm font-bold text-emerald-600">เกินเป้า +฿582</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaderboard + Popular Groups -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="theme-card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold text-sm sm:text-base"><i data-lucide="crown" class="w-4 h-4 inline text-amber-500 mr-1.5"></i>อันดับยอดส่งตัวแทน</h2>
+                <button data-jump="agents" class="text-xs font-semibold text-accent hover:underline">ดูทั้งหมด</button>
+              </div>
+              <div id="homeAgentsList" class="space-y-3"></div>
+            </div>
+
+            <div class="theme-card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold text-sm sm:text-base"><i data-lucide="flame" class="w-4 h-4 inline text-rose-500 mr-1.5"></i>5 กลุ่มยอดฮิตประจำร้าน</h2>
+                <button data-jump="store" class="text-xs font-semibold text-accent hover:underline">เปิดคลังสินค้า</button>
+              </div>
+              <div id="homeTopGroupsList" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Table -->
+          <div class="theme-card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-bold text-sm sm:text-base">ออเดอร์ล่าสุดจากชีตบันทึกรายรับ</h2>
+                <p class="text-xs text-muted">อัปเดตทันทีเมื่อกดปุ่ม “บันทึกออเดอร์”</p>
+              </div>
+              <button data-jump="orders" class="text-xs font-semibold text-accent hover:underline">ดูทั้งหมด</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead>
+                  <tr class="text-muted border-b border-slate-400/20">
+                    <th class="py-2.5 pr-3 font-medium">วันที่</th>
+                    <th class="py-2.5 px-2 font-medium">ประเภท</th>
+                    <th class="py-2.5 px-2 font-medium">รายการ</th>
+                    <th class="py-2.5 px-2 font-medium">ตัวแทน</th>
+                    <th class="py-2.5 px-2 font-medium text-right">ราคาเต็ม</th>
+                    <th class="py-2.5 pl-2 font-medium text-right">ส่งร้านสุทธิ</th>
+                  </tr>
+                </thead>
+                <tbody id="homeRecentOrdersBody" class="divide-y divide-slate-400/15"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: STORE (GROUPS + F-DROP) ==================== -->
+        <section id="view-store" class="hidden space-y-4">
+          <div class="theme-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold">คลังกลุ่ม &amp; ไฟล์ปล่อยเอฟ</h1>
+              <p class="text-xs text-muted">เช็กเรทตัวแทน คัดลอกคำโปรยในคลิกเดียว และกดบันทึกออเดอร์ได้ทันที</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="tabGroupsBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">
+                <i data-lucide="layers" class="w-3.5 h-3.5 inline mr-1"></i> กลุ่มเข้าเรียน (14 ตัวอย่าง / 54)
+              </button>
+              <button id="tabFdropBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-soft">
+                <i data-lucide="zap" class="w-3.5 h-3.5 inline mr-1"></i> ไฟล์ปล่อยเอฟ (5)
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="storeFilterPills" class="flex flex-wrap gap-2"></div>
+
+          <!-- Store Cards Grid -->
+          <div id="storeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== VIEW 3: PROJECTS (UPLOAD PROGRESS) ==================== -->
+        <section id="view-projects" class="hidden space-y-4">
+          <div class="theme-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold">ติดตามสถานะการอัปงานกลุ่ม</h1>
+              <p class="text-xs text-muted">ดึงความคืบหน้าจากคอลัมน์ งานทั้งหมด / อัพแล้ว ในแท็บ “รายชื่อกลุ่ม” (ครบ 33 กลุ่ม • ค้างอัป 21 กลุ่ม)</p>
+            </div>
+            <div class="flex gap-2">
+              <button data-proj-filter="all" class="proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold btn-accent">ทั้งหมด</button>
+              <button data-proj-filter="wip" class="proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold btn-soft">ยังไม่ครบ</button>
+              <button data-proj-filter="done" class="proj-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold btn-soft">อัพครบแล้ว</button>
+            </div>
+          </div>
+
+          <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== VIEW 4: ORDERS & INCOME ==================== -->
+        <section id="view-orders" class="hidden space-y-4">
+          <div class="theme-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold">บันทึกรายรับ &amp; ออเดอร์</h1>
+              <p class="text-xs text-muted">โครงสร้างอ้างอิงแท็บ “บันทึกรายรับ” พร้อมคำนวณเรทตัวแทนและยอดส่งร้านอัตโนมัติ</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="orderTypeFilter" class="custom-input text-xs px-3 py-2 rounded-xl">
+                <option value="all">ทุกประเภท</option>
+                <option value="กลุ่ม">กลุ่ม</option>
+                <option value="ปล่อยเอฟ">ปล่อยเอฟ</option>
+              </select>
+              <select id="orderAgentFilter" class="custom-input text-xs px-3 py-2 rounded-xl">
+                <option value="all">ตัวแทนทุกคน</option>
+                <option value="เมล">เมล</option>
+                <option value="จี้">จี้</option>
+                <option value="คิว">คิว</option>
+                <option value="อื่นๆ">อื่นๆ</option>
+              </select>
+              <button id="ordersViewAddBtn" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-semibold">
+                <i data-lucide="plus" class="w-3.5 h-3.5 inline mr-1"></i> บันทึกรายรับใหม่
+              </button>
+            </div>
+          </div>
+
+          <div class="theme-card p-5 overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="text-muted border-b border-slate-400/20">
+                  <th class="py-2.5 pr-3 font-medium">วันที่</th>
+                  <th class="py-2.5 px-2 font-medium">ประเภท</th>
+                  <th class="py-2.5 px-2 font-medium">ชื่อกลุ่ม / รายการเอฟ</th>
+                  <th class="py-2.5 px-2 font-medium">ตัวแทน</th>
+                  <th class="py-2.5 px-2 font-medium text-right">ราคาเต็ม</th>
+                  <th class="py-2.5 px-2 font-medium text-right">เรทตัวแทน</th>
+                  <th class="py-2.5 px-2 font-medium text-right">ส่งร้านสุทธิ</th>
+                  <th class="py-2.5 pl-2 font-medium">หมายเหตุ</th>
+                </tr>
+              </thead>
+              <tbody id="fullOrdersBody" class="divide-y divide-slate-400/15"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: AGENTS & TEAM ==================== -->
+        <section id="view-agents" class="hidden space-y-4">
+          <div class="theme-card p-5">
+            <h1 class="text-lg sm:text-xl font-bold">ตัวแทนจำหน่าย &amp; เป้าหมายรายเดือน</h1>
+            <p class="text-xs text-muted">ข้อมูลสรุปจากแท็บ Dashboard สรุปยอด &amp; เรทติ้ง ผสานข้อมูลรหัสตัวแทนและเป้าหมาย</p>
+          </div>
+          <div id="agentsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+      </main>
     </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <!-- ==================== THEME CUSTOMIZER DRAWER ==================== -->
+  <div id="themeDrawerOverlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex justify-end">
+    <div id="themeDrawer" class="theme-card w-full max-w-md h-full rounded-none sm:rounded-l-3xl p-5 overflow-y-auto flex flex-col gap-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-400/20">
+        <div>
+          <h2 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="wand-2" class="w-4 h-4 text-accent"></i> แต่งธีมแดชบอร์ดอิสระ
+          </h2>
+          <p class="text-[11px] text-muted">ยกฟังก์ชันแต่งธีมครบชุดจากเว็บร้านป้ายมาไว้ที่นี่</p>
+        </div>
+        <button id="closeThemeBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
 
-    <script>
-        // 🚨 นำ API URL ของคุณมาวางให้ตรง
-        const apiURL = "https://script.google.com/macros/s/AKfycbzFMvNXzv9h0aNjZJjA7ejjxyFWHRV2E4EI3TElFyXyKeNUnRTQ9GnT90Wy0S5e8cu-nA/exec"; 
+      <!-- 1. Design Style -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-muted uppercase tracking-wide">1. สไตล์ดีไซน์ (Design Style)</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button data-style="glass" class="style-pick-btn p-2.5 rounded-2xl text-xs font-semibold text-center border-2 border-transparent btn-accent">
+            <i data-lucide="sparkles" class="w-4 h-4 mx-auto mb-1"></i>Glass กระจกใส
+          </button>
+          <button data-style="classic" class="style-pick-btn p-2.5 rounded-2xl text-xs font-semibold text-center border-2 border-transparent btn-soft">
+            <i data-lucide="layout-grid" class="w-4 h-4 mx-auto mb-1"></i>Classic คลีน
+          </button>
+          <button data-style="pop" class="style-pick-btn p-2.5 rounded-2xl text-xs font-semibold text-center border-2 border-transparent btn-soft">
+            <i data-lucide="cloud" class="w-4 h-4 mx-auto mb-1"></i>นุ้บนิ้บพาสเทล
+          </button>
+        </div>
+      </div>
 
-        const menuToggle = document.getElementById('menu-toggle');
-        const sidebar = document.getElementById('sidebar');
-        const pageContent = document.getElementById('page-content');
-        const overlay = document.getElementById('sidebar-overlay');
-        menuToggle.addEventListener('click', function() {
-            if (window.innerWidth <= 991.98) { sidebar.classList.toggle('mobile-show'); overlay.classList.toggle('active'); } 
-            else { sidebar.classList.toggle('toggled'); pageContent.classList.toggle('toggled'); }
-        });
-        overlay.addEventListener('click', function() { sidebar.classList.remove('mobile-show'); overlay.classList.remove('active'); });
-        
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-        themeToggleBtn.addEventListener('click', function() {
-            document.body.classList.toggle('light-mode');
-            themeIcon.className = document.body.classList.contains('light-mode') ? 'fa-solid fa-lightbulb' : 'fa-regular fa-lightbulb';
-        });
+      <!-- 2. Light / Dark Mode -->
+      <div class="flex items-center justify-between p-3 rounded-2xl bg-accent-soft">
+        <div class="text-xs font-semibold flex items-center gap-2">
+          <i data-lucide="contrast" class="w-4 h-4 text-accent"></i>
+          <span>โหมดสว่าง / โหมดมืด (Light / Dark)</span>
+        </div>
+        <button id="drawerDarkToggle" class="px-3 py-1.5 rounded-xl text-xs font-semibold btn-accent">
+          สลับโหมด
+        </button>
+      </div>
 
-        // 🌟 ฟังก์ชันค้นหาในหน้า Dashboard (Real-time Filtering)
-        document.getElementById('global-search').addEventListener('input', function(e) {
-            let keyword = e.target.value.toLowerCase();
-            
-            // กรองตาราง Recent Orders
-            let orderRows = document.querySelectorAll('#recent-orders-table tr');
-            orderRows.forEach(row => {
-                if(row.innerText.includes('Loading') || row.innerText.includes('ยังไม่มีรายการ')) return;
-                let text = row.innerText.toLowerCase();
-                row.style.display = text.includes(keyword) ? '' : 'none';
-            });
-            
-            // กรองรายการ Top Agents
-            let agentRows = document.querySelectorAll('#agent-leaderboard-list .agent-row');
-            agentRows.forEach(agent => {
-                let text = agent.innerText.toLowerCase();
-                agent.style.display = text.includes(keyword) ? '' : 'none';
-            });
-        });
+      <!-- 3. Preset Themes -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-muted uppercase tracking-wide">2. ธีมสำเร็จรูป (รวมพาเลต 2027)</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="presetFilterRow">
+          <button data-pcat="all" class="pcat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold btn-accent">ทั้งหมด</button>
+          <button data-pcat="lucky2027" class="pcat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold btn-soft">พาเลต 2027 ✨</button>
+          <button data-pcat="pastel" class="pcat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold btn-soft">พาสเทล</button>
+          <button data-pcat="glass" class="pcat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold btn-soft">กระจกใส</button>
+          <button data-pcat="dark" class="pcat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold btn-soft">โทนเข้ม</button>
+        </div>
+        <div id="presetGrid" class="grid grid-cols-2 gap-2"></div>
+      </div>
 
-        var revenueChart = new ApexCharts(document.querySelector("#revenueChart"), {
-            series: [{ name: 'Revenue', data: [] }, { name: 'Expenses', data: [] }],
-            chart: { height: 320, width: "100%", type: 'area', toolbar: { show: false }, foreColor: '#8b8a9e', fontFamily: 'Segoe UI' },
-            colors: ['#1bc5bd', '#8950fc'],
-            fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.3, opacityTo: 0.0, stops: [0, 90, 100] } },
-            dataLabels: { enabled: false }, stroke: { curve: 'smooth', width: 3 },
-            xaxis: { categories: [], axisBorder: { show: false }, axisTicks: { show: false } },
-            grid: { borderColor: 'rgba(139, 138, 158, 0.1)', strokeDashArray: 4 },
-            legend: { position: 'top', horizontalAlign: 'right' }, tooltip: { theme: 'dark' }
-        });
-        revenueChart.render();
+      <!-- 4. Custom Color Pickers -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-muted uppercase tracking-wide">3. ปรับสีเองทีละจุด (Custom Colors)</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex items-center justify-between p-2.5 rounded-xl custom-input cursor-pointer text-xs">
+            <span>สีหลัก (Accent)</span>
+            <input id="pickAccent" type="color" value="#3B8B6C" class="w-7 h-7 rounded-full cursor-pointer border-0 bg-transparent" />
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl custom-input cursor-pointer text-xs">
+            <span>พื้นหลัง (BG)</span>
+            <input id="pickBg" type="color" value="#FDFBF7" class="w-7 h-7 rounded-full cursor-pointer border-0 bg-transparent" />
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl custom-input cursor-pointer text-xs">
+            <span>สีออร่า/รอง</span>
+            <input id="pickAccentBg" type="color" value="#E6F5EC" class="w-7 h-7 rounded-full cursor-pointer border-0 bg-transparent" />
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl custom-input cursor-pointer text-xs">
+            <span>สีตัวอักษร</span>
+            <input id="pickText" type="color" value="#23332C" class="w-7 h-7 rounded-full cursor-pointer border-0 bg-transparent" />
+          </label>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button id="saveCustomThemeBtn" class="flex-1 py-2 rounded-xl text-xs font-semibold btn-soft">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5 inline mr-1"></i> บันทึกเป็นธีมของฉัน
+          </button>
+          <button id="resetThemeBtn" class="px-3 py-2 rounded-xl text-xs font-semibold custom-input">
+            รีเซ็ต
+          </button>
+        </div>
+        <div id="savedThemesList" class="flex flex-wrap gap-1.5"></div>
+      </div>
 
-        var goalChart = new ApexCharts(document.querySelector("#goalChart"), {
-            series: [0], 
-            chart: { height: 280, width: "100%", type: 'radialBar', fontFamily: 'Segoe UI' },
-            plotOptions: {
-                radialBar: {
-                    startAngle: -120, endAngle: 120, hollow: { size: '65%' },
-                    track: { background: 'rgba(139, 138, 158, 0.1)', strokeWidth: '100%' }, 
-                    dataLabels: {
-                        name: { show: true, color: '#8b8a9e', fontSize: '13px', offsetY: 25 },
-                        value: { offsetY: -10, fontSize: '35px', color: '#ffffff', fontWeight: 'bold', formatter: function (val) { return val + "%"; } }
-                    }
-                }
+      <!-- 5. Background Pattern -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-muted uppercase tracking-wide">4. ลายพื้นหลัง (Pattern)</div>
+        <div class="grid grid-cols-4 gap-1.5" id="patternBtns">
+          <button data-pat="none" class="pat-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">ไม่มี</button>
+          <button data-pat="polka" class="pat-btn py-1.5 rounded-xl text-[11px] font-medium btn-accent">จุดโพลก้า</button>
+          <button data-pat="grid" class="pat-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">ตารางกริด</button>
+          <button data-pat="gingham" class="pat-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">ลายสก็อต</button>
+          <button data-pat="stripes" class="pat-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">ลายทาง</button>
+          <button data-pat="hearts" class="pat-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">หัวใจ</button>
+          <button data-pat="stars" class="pat-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">ดวงดาว</button>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-muted pt-1">
+          <span>ความเข้มลาย</span>
+          <input id="patternOpacitySlider" type="range" min="0" max="50" value="18" class="flex-1 accent-emerald-600" />
+          <span id="patternOpacityVal" class="w-8 text-right font-medium">18%</span>
+        </div>
+      </div>
+
+      <!-- 6. Floating Cute Decorations -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-muted uppercase tracking-wide">5. ของตกแต่งลอยน่ารัก</div>
+        <div class="grid grid-cols-4 gap-1.5" id="decoBtns">
+          <button data-deco="none" class="deco-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">ปิด</button>
+          <button data-deco="sparkles" class="deco-btn py-1.5 rounded-xl text-[11px] font-medium btn-accent">✨ วิ้งวับ</button>
+          <button data-deco="hearts" class="deco-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">💗 หัวใจ</button>
+          <button data-deco="sakura" class="deco-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">🌸 ซากุระ</button>
+          <button data-deco="clouds" class="deco-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">☁️ ก้อนเมฆ</button>
+          <button data-deco="bubbles" class="deco-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">🫧 ฟองสบู่</button>
+          <button data-deco="paws" class="deco-btn py-1.5 rounded-xl text-[11px] font-medium btn-soft">🐾 อุ้งเท้า</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs pt-1">
+          <span class="text-muted">แอนิเมชัน:</span>
+          <button data-anim="float" class="anim-btn px-2.5 py-1 rounded-lg text-[11px] font-medium btn-accent">ลอยนุ่มๆ</button>
+          <button data-anim="sway" class="anim-btn px-2.5 py-1 rounded-lg text-[11px] font-medium btn-soft">พลิ้วไหว</button>
+          <button data-anim="twinkle" class="anim-btn px-2.5 py-1 rounded-lg text-[11px] font-medium btn-soft">กระพริบ</button>
+        </div>
+      </div>
+
+      <!-- 7. Typography -->
+      <div class="space-y-2 pb-4">
+        <div class="text-xs font-semibold text-muted uppercase tracking-wide">6. ฟอนต์ภาษาไทย (Typography)</div>
+        <select id="fontSelector" class="custom-input w-full px-3 py-2.5 rounded-xl text-sm">
+          <option value="'Prompt', sans-serif">Prompt (ทันสมัย อ่านง่าย)</option>
+          <option value="'Mali', cursive">Mali (ลายมือน่ารัก ละมุน)</option>
+          <option value="'Itim', cursive">Itim (โค้งมน สดใส)</option>
+          <option value="'Mitr', sans-serif">Mitr (นุ่มนวล เป็นกันเอง)</option>
+          <option value="'Kodchasan', sans-serif">Kodchasan (มินิมอล น่ารัก)</option>
+          <option value="'Kanit', sans-serif">Kanit (คมชัด สไตล์แดชบอร์ด)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD ORDER MODAL ==================== -->
+  <div id="orderModalOverlay" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="theme-card w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-accent"></i> บันทึกรายรับ / ออเดอร์ใหม่
+        </h3>
+        <button id="closeOrderModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="addOrderForm" class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-muted mb-1">ประเภท</label>
+            <select id="ordType" class="custom-input w-full px-3 py-2 rounded-xl">
+              <option value="กลุ่ม">กลุ่ม</option>
+              <option value="ปล่อยเอฟ">ปล่อยเอฟ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">ตัวแทน / ผู้ขาย</label>
+            <select id="ordAgent" class="custom-input w-full px-3 py-2 rounded-xl">
+              <option value="เมล">เมล (AG01)</option>
+              <option value="จี้">จี้ (AG02)</option>
+              <option value="คิว">คิว (AG00)</option>
+              <option value="มิ้น">มิ้น (AG03)</option>
+              <option value="อื่นๆ">อื่นๆ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-muted mb-1">เลือกกลุ่ม / รายการไฟล์</label>
+            <select id="ordItem" class="custom-input w-full px-3 py-2 rounded-xl"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">วันที่ขาย</label>
+            <input id="ordDate" type="date" class="custom-input w-full px-2.5 py-2 rounded-xl" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-accent-soft text-center">
+          <div>
+            <label for="ordPriceInput" class="block text-[11px] text-muted mb-1">ราคาขายเต็ม (฿)</label>
+            <input id="ordPriceInput" type="number" min="0" class="custom-input w-full px-2 py-1 rounded-lg text-center font-bold text-sm" value="129" />
+            <div id="ordPreviewGross" class="sr-only">฿129</div>
+          </div>
+          <div>
+            <label for="ordCutInput" class="block text-[11px] text-muted mb-1">เรทตัวแทน (฿)</label>
+            <input id="ordCutInput" type="number" min="0" class="custom-input w-full px-2 py-1 rounded-lg text-center font-bold text-sm text-rose-500" value="39" />
+            <div id="ordPreviewCut" class="sr-only">฿39</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-muted mb-1">ส่งร้านสุทธิ</div>
+            <div id="ordPreviewNet" class="font-bold text-base text-accent py-1">฿90</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-muted mb-1">หมายเหตุ (เช่น ชื่อลูกค้า / โปรคู่)</label>
+          <input id="ordNote" type="text" placeholder="เช่น ลูกค้าโอนแล้ว • สัปดาห์ที่ 1" class="custom-input w-full px-3 py-2 rounded-xl" />
+        </div>
+
+        <div id="ordSyncHint" class="text-[11px] text-muted px-2.5 py-1.5 rounded-xl bg-accent-soft flex items-center gap-1.5">
+          <i data-lucide="info" class="w-3.5 h-3.5 text-accent shrink-0"></i>
+          <span>โหมดทดลอง: บันทึกในหน้าจอนี้ชั่วคราว (ล็อกอินเชื่อม API เพื่อบันทึกลงชีตจริง)</span>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelOrderBtn" class="px-4 py-2 rounded-xl text-xs font-semibold custom-input">ยกเลิก</button>
+          <button id="submitOrderBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">
+            <i data-lucide="check" class="w-3.5 h-3.5 inline mr-1"></i> บันทึกและอัปเดตยอด
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== AGENT LOGIN & API MODAL ==================== -->
+  <div id="loginModalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="theme-card w-full max-w-md p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5 text-accent"></i> เข้าสู่ระบบตัวแทน &amp; เชื่อมต่อชีต
+          </h3>
+          <p class="text-[11px] text-muted mt-0.5">ตรวจสอบบัญชีจากแท็บ Agents ในชีต “เครือ Memphis”</p>
+        </div>
+        <button id="closeLoginModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="agentLoginForm" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Web App URL (Google Apps Script)</label>
+          <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="custom-input w-full px-3 py-2 rounded-xl text-xs" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">รหัสตัวแทน หรือ ชื่อเล่น</label>
+            <input id="loginIdInput" type="text" placeholder="เช่น AG01 หรือ เมล" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">รหัสผ่าน (Login)</label>
+            <input id="loginPwInput" type="password" placeholder="รหัสผ่านในแท็บ Agents" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+        </div>
+
+        <div id="loginErrorBox" class="hidden p-2.5 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-medium"></div>
+
+        <div id="loggedInSummaryBox" class="hidden p-3 rounded-2xl bg-emerald-500/15 text-emerald-700 text-xs flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold" id="loggedInAgentTitle">เชื่อมต่อแล้ว</div>
+            <div class="text-[11px] opacity-80">พร้อมดึงข้อมูลจริงและบันทึกยอดลงชีต “บันทึกรายรับ”</div>
+          </div>
+          <button type="button" id="logoutAgentBtn" class="px-3 py-1.5 rounded-xl bg-white/80 text-rose-600 font-semibold text-xs hover:bg-white">
+            ออกจากระบบ
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button id="loginSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl text-xs font-semibold btn-accent flex items-center justify-center gap-1.5">
+            <i data-lucide="log-in" class="w-4 h-4"></i> เข้าสู่ระบบ &amp; ซิงก์ชีตจริง
+          </button>
+          <button type="button" id="useDemoModeBtn" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold custom-input">
+            ใช้โหมดทดลอง
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 translate-y-6 opacity-0 pointer-events-none">
+    <div class="theme-card px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2 text-xs sm:text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-accent"></i>
+      <span id="toastMsg">เรียบร้อย</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DATA FROM "เครือ Memphis" (memphis_2027.xlsx)
+    // =========================================================================
+    // วาง Web App URL จาก Google Apps Script ตรงนี้ได้เลยหากต้องการให้เชื่อมอัตโนมัติทุกครั้งที่เปิดไฟล์
+    const DEFAULT_API_URL = '';
+
+    const apiState = {
+      url: DEFAULT_API_URL,
+      connected: false,
+      loading: false,
+      agent: null,       // { code, nickname, target, status, note }
+      password: '',      // เก็บเฉพาะในหน่วยความจำหน้าเว็บเพื่อยืนยันตอนบันทึกยอดขาย
+      selectedMonth: 'ทั้งหมด',
+      months: ['ทั้งหมด', '2026-01']
+    };
+
+    const state = {
+      currentView: 'home',
+      storeTab: 'groups',
+      storeCategory: 'ทั้งหมด',
+      projectFilter: 'all',
+      searchQuery: '',
+      activeAgentId: 'AG01',
+      totals: {
+        gross: 9580,
+        net: 6582,
+        agentCut: 3028,
+        orders: 99,
+        byType: { 'กลุ่ม': 94, 'ปล่อยเอฟ': 3, 'ขายไอดี': 2 }
+      },
+      weeklySales: [
+        { label: 'สัปดาห์ 1', gross: 505, net: 338, orders: 5 },
+        { label: 'สัปดาห์ 2', gross: 2498, net: 1615, orders: 29 },
+        { label: 'สัปดาห์ 3', gross: 3567, net: 2608, orders: 32 },
+        { label: 'สัปดาห์ 4', gross: 2427, net: 1607, orders: 26 },
+        { label: 'สัปดาห์ 5', gross: 583, net: 414, orders: 7 }
+      ],
+      agents: [
+        { id: 'AG01', name: 'เมล', role: 'ตัวแทนแมวดำ', net: 2599, orders: 45, target: 600, color: '#3B8B6C' },
+        { id: 'AG00', name: 'คิว', role: 'ADMINISTRATOR', net: 1582, orders: 10, target: 100, color: '#E6C27A' },
+        { id: 'AG02', name: 'จี้', role: 'ตัวแทนแอคบิน', net: 920, orders: 16, target: 600, color: '#E08E9B' },
+        { id: 'AG03', name: 'มิ้น', role: 'ตัวแทนจำหน่าย', net: 0, orders: 0, target: 600, color: '#88C9A1' },
+        { id: '-', name: 'อื่นๆ', role: 'ช่องทางทั่วไป', net: 1481, orders: 28, target: 1000, color: '#94A3B8' }
+      ],
+      topGroups: [
+        { rank: 1, name: 'Game dog', orders: 15, net: 1128, badge: '⭐⭐⭐⭐⭐ ยอดฮิตอันดับ 1' },
+        { rank: 2, name: 'Locker ตู้เก็บของ', orders: 14, net: 776, badge: '⭐⭐⭐⭐⭐ ยอดฮิตอันดับ 2' },
+        { rank: 3, name: 'のび太 โนบิตะ', orders: 11, net: 440, badge: '⭐⭐⭐⭐⭐ ยอดฮิต' },
+        { rank: 4, name: 'Baby heading', orders: 9, net: 540, badge: '⭐⭐⭐⭐ นิยมมาก' },
+        { rank: 5, name: 'Choux bloom', orders: 6, net: 399, badge: '⭐⭐⭐⭐ นิยมมาก' }
+      ],
+      groups: [
+        { code: 'G-C001', name: 'Baby heading', category: 'กลุ่มสอน', price: 129, agentCut: 39, net: 90, total: 100, uploaded: 84, status: 'ยังไม่ครบ', caption: '✨ กลุ่มสอนทำเฮดดิ้งสไตล์น่ารัก Baby heading ครบ 100 คลิป/งาน คุ้มมาก เข้ากลุ่มถาวรเพียง 129.-' },
+        { code: 'G-D001', name: 'Locker ตู้เก็บของ', category: 'กลุ่มของตกแต่ง', price: 69, agentCut: 19, net: 50, total: 25, uploaded: 25, status: 'อัพครบ', caption: '🎀 กลุ่มของตกแต่ง Locker ตู้เก็บของ อัปครบ 25 เซ็ตพร้อมใช้ แต่งป้ายแต่งร้านน่ารักมาก เพียง 69.-' },
+        { code: 'G-B001', name: "Baker's secret", category: 'กลุ่มบล็อก', price: 29, agentCut: 9, net: 20, total: 30, uploaded: 0, status: 'ยังไม่ครบ', caption: '🥐 กลุ่มบล็อกโทนเบเกอรี่ Baker\'s secret น่ารักละมุน เปิดจองราคาเบาๆ เพียง 29.-' },
+        { code: 'G-B002', name: 'Little Mabel', category: 'กลุ่มบล็อก', price: 69, agentCut: 25, net: 44, total: 70, uploaded: 70, status: 'อัพครบ', caption: '🍓 กลุ่มบล็อก Little Mabel อัปครบจุกๆ 70 งาน ใช้งานง่าย เข้ากลุ่มถาวรเพียง 69.-' },
+        { code: 'G-C002', name: 'Muffin gimeow', category: 'กลุ่มสอน', price: 39, agentCut: 19, net: 20, total: 20, uploaded: 20, status: 'อัพครบ', caption: '🐱 กลุ่มสอน Muffin gimeow ครบ 20 บทเรียน มือใหม่ทำตามได้ทันที ค่าเข้าเพียง 39.-' },
+        { code: 'G-B003', name: 'Cracker blam night box', category: 'กลุ่มบล็อก', price: 59, agentCut: 19, net: 40, total: 15, uploaded: 5, status: 'ยังไม่ครบ', caption: '🌙 กลุ่มบล็อก Cracker blam night box โทนเก๋ไม่ซ้ำใคร ทยอยอัปครบ 15 งาน ค่าเข้า 59.-' },
+        { code: 'G-A001', name: 'Cream berry', category: 'กลุ่มรวม', price: 99, agentCut: 20, net: 79, total: 70, uploaded: 70, status: 'อัพครบ', caption: '🍰 กลุ่มรวม Cream berry ครบ 70 งานจัดเต็ม โทนครีมเบอรี่ละมุน ค่าเข้าเพียง 99.-' },
+        { code: 'G-D003', name: 'Filter cream', category: 'กลุ่มของตกแต่ง', price: 99, agentCut: 29, net: 70, total: 15, uploaded: 15, status: 'อัพครบ', caption: '☁️ กลุ่มของตกแต่ง Filter cream อัปครบ 15 เซ็ต คุมโทนร้านสวยละมุน ค่าเข้า 99.-' },
+        { code: 'G-A002', name: 'Salee gaming', category: 'กลุ่มรวม', price: 129, agentCut: 39, net: 90, total: 50, uploaded: 50, status: 'อัพครบ', caption: '🎮 กลุ่มรวมสายเกม Salee gaming อัปครบ 50 งาน ทำป้ายเกมขายได้ทันที ค่าเข้า 129.-' },
+        { code: 'G-B004', name: 'White rose Box', category: 'กลุ่มบล็อก', price: 129, agentCut: 39, net: 90, total: 100, uploaded: 100, status: 'อัพครบ', caption: '🤍 กลุ่มบล็อก White rose Box อัปครบ 100 งาน สไตล์มินิมอลลูกคุณ ค่าเข้า 129.-' },
+        { code: 'G-B005', name: 'Meow meow group', category: 'กลุ่มบล็อก', price: 69, agentCut: 19, net: 50, total: 15, uploaded: 8, status: 'ยังไม่ครบ', caption: '🐾 กลุ่มบล็อกลายน้องแมว Meow meow group น่ารักใจละลาย ค่าเข้า 69.-' },
+        { code: 'G-A003', name: 'Q Garden', category: 'กลุ่มรวม', price: 69, agentCut: 19, net: 50, total: 140, uploaded: 140, status: 'อัพครบ', caption: '🌿 กลุ่มรวม Q Garden อัปครบ 140 งาน คุ้มเกินราคา ค่าเข้าเพียง 69.-' },
+        { code: 'G-B007', name: 'Cozy build box', category: 'กลุ่มบล็อก', price: 19, agentCut: 0, net: 19, total: 20, uploaded: 10, status: 'ยังไม่ครบ', caption: '🏡 กลุ่มบล็อก Cozy build box ราคาประหยัดเพียง 19.-' },
+        { code: 'G-A005', name: 'Mochi cookie group', category: 'กลุ่มรวม', price: 199, agentCut: 59, net: 140, total: 100, uploaded: 71, status: 'ยังไม่ครบ', caption: '🍪 กลุ่มรวมพรีเมียม Mochi cookie group จุใจ 100 งาน อัปแล้ว 71 งาน ค่าเข้า 199.-' },
+        { code: 'G-D002', name: 'Creamy gaming', category: 'กลุ่มของตกแต่ง', price: 39, agentCut: 10, net: 29, total: 25, uploaded: 25, status: 'อัพครบ', caption: '🎮 กลุ่มของตกแต่ง Creamy gaming โทนครีมสายเกม อัปครบ 25 งานพร้อมใช้ ค่าเข้าเพียง 39.-' },
+        { code: 'G-C010', name: 'Puddy', category: 'กลุ่มสอน', price: 69, agentCut: 19, net: 50, total: 30, uploaded: 30, status: 'อัพครบ', caption: '🍮 กลุ่มสอน Puddy อัปเดตเนื้อหาใหม่ครบจุกๆ เข้ากลุ่มถาวรเพียง 69.-' },
+        { code: 'G-B020', name: 'Project cyber', category: 'กลุ่มบล็อก', price: 69, agentCut: 19, net: 50, total: 25, uploaded: 25, status: 'อัพครบ', caption: '⚡ กลุ่มบล็อก Project cyber รีโนเวทป้ายกลุ่มใหม่หมด เท่ล้ำไม่ซ้ำใคร ค่าเข้า 69.-' }
+      ],
+      fdrops: [
+        { code: 'F-001', name: 'เซ็ตป้ายเกม ROV พรีเมียม 01', category: 'ป้ายสำเร็จรูป', price: 120, agentCut: 30, net: 90, status: 'พร้อมส่ง', sold: 4, note: 'เซ็ตขายดี ยอดฮิต' },
+        { code: 'F-002', name: 'งานเอฟเซ็ตของตกแต่ง Sweet Pastel', category: 'ของตกแต่ง', price: 180, agentCut: 40, net: 140, status: 'พร้อมส่ง', sold: 2, note: 'ลายเส้นเฉพาะ น่ารักมาก' },
+        { code: 'F-003', name: 'เซ็ตบล็อกมินิมอล Bakery & Cafe', category: 'บล็อกปก', price: 150, agentCut: 35, net: 115, status: 'พร้อมส่ง', sold: 3, note: 'รวมไฟล์แก้ไข PSD/ibis' },
+        { code: 'F-004', name: 'งานเอฟเซ็ตตูนจิบิ คอลเลกชันแมวเหมียว', category: 'ตูนสำเร็จรูป', price: 99, agentCut: 25, net: 74, status: 'พร้อมส่ง', sold: 5, note: 'สิทธิ์ขาดเชิงพาณิชย์' },
+        { code: 'F-005', name: 'เซ็ตกรอบเรทเกม & แอพพรีเมียม', category: 'กรอบเรท', price: 250, agentCut: 50, net: 200, status: 'รออัปเดต', sold: 1, note: 'แพลนเพิ่มลายใหม่' }
+      ],
+      orders: [
+        { date: '2026-01-31', type: 'กลุ่ม', item: 'のび太 โนบิตะ', agent: 'อื่นๆ', gross: 59, agentCut: 19, net: 40, note: 'สัปดาห์ที่ 5' },
+        { date: '2026-01-31', type: 'กลุ่ม', item: 'Game dog', agent: 'เมล', gross: 129, agentCut: 29, net: 100, note: 'โปรคู่' },
+        { date: '2026-01-31', type: 'กลุ่ม', item: 'Locker ตู้เก็บของ', agent: 'อื่นๆ', gross: 69, agentCut: 19, net: 50, note: 'สัปดาห์ที่ 5' },
+        { date: '2026-01-30', type: 'กลุ่ม', item: 'Little Mabel', agent: 'เมล', gross: 69, agentCut: 25, net: 44, note: 'สัปดาห์ที่ 5' },
+        { date: '2026-01-30', type: 'กลุ่ม', item: 'Salee gaming', agent: 'อื่นๆ', gross: 129, agentCut: 39, net: 90, note: 'สัปดาห์ที่ 5' },
+        { date: '2026-01-30', type: 'กลุ่ม', item: 'のび太 โนบิตะ', agent: 'จี้', gross: 59, agentCut: 19, net: 40, note: 'สัปดาห์ที่ 5' },
+        { date: '2026-01-29', type: 'กลุ่ม', item: 'Locker ตู้เก็บของ', agent: 'เมล', gross: 69, agentCut: 19, net: 50, note: 'สัปดาห์ที่ 5' },
+        { date: '2026-01-28', type: 'ปล่อยเอฟ', item: 'เซ็ตบล็อกมินิมอล Bakery & Cafe', agent: 'เมล', gross: 150, agentCut: 0, net: 180, note: 'เอฟเซ็ตใหญ่' }
+      ]
+    };
+
+    // =========================================================================
+    // 2. THEME SYSTEM (Ported from Shop App + 2027 Lucky Palettes)
+    // =========================================================================
+    const PRESETS = [
+      { id: 'mint-peach', name: 'Mint Peach 2027', cat: 'lucky2027', dark: false, style: 'glass', accent: '#3B8B6C', bg: '#FDFBF7', accentBg: '#E6F5EC', secondary: '#F7B2A2', text: '#23332C' },
+      { id: 'jade-gold', name: 'Jade Gold 2027', cat: 'lucky2027', dark: false, style: 'glass', accent: '#2E7D5E', bg: '#F5EFE6', accentBg: '#F4E8CD', secondary: '#E6C27A', text: '#23332C' },
+      { id: 'blush-sage', name: 'Blush Sage 2027', cat: 'lucky2027', dark: false, style: 'pop', accent: '#D97B8A', bg: '#FDFBF7', accentBg: '#FCE7EA', secondary: '#88C9A1', text: '#3B2F34' },
+      { id: 'sky-glass', name: 'Sky Glass', cat: 'glass', dark: false, style: 'glass', accent: '#3B82F6', bg: '#F8FAFF', accentBg: '#DBEAFE', secondary: '#93C5FD', text: '#1E293B' },
+      { id: 'peach-milk', name: 'Peach Milk', cat: 'pastel', dark: false, style: 'pop', accent: '#F07F6B', bg: '#FFF9F6', accentBg: '#FFE5DE', secondary: '#FBD38D', text: '#422C29' },
+      { id: 'lavender-mist', name: 'Lavender Mist', cat: 'pastel', dark: false, style: 'glass', accent: '#8B5CF6', bg: '#FAF8FF', accentBg: '#EDE9FE', secondary: '#F472B6', text: '#2E2344' },
+      { id: 'matcha-cream', name: 'Matcha Cream', cat: 'pastel', dark: false, style: 'classic', accent: '#658B58', bg: '#FAFBF6', accentBg: '#E7F0E1', secondary: '#D9B882', text: '#2B3328' },
+      { id: 'midnight-aurora', name: 'Midnight Aurora', cat: 'dark', dark: true, style: 'glass', accent: '#5EEAD4', bg: '#0F1716', accentBg: '#16342F', secondary: '#F7B2A2', text: '#ECFAF6' }
+    ];
+
+    const DECO_MAP = {
+      none: [],
+      sparkles: ['✨', '✦', '✧', '⭐'],
+      hearts: ['💗', '🤍', '💕', '🩷'],
+      sakura: ['🌸', '🌷', '✿', '💮'],
+      clouds: ['☁️', '🌤️', '☁️', '✨'],
+      bubbles: ['🫧', '○', '🫧', '✧'],
+      paws: ['🐾', '🐱', '🐾', '✨']
+    };
+
+    const themeState = {
+      name: 'Mint Peach 2027',
+      style: 'glass',
+      dark: false,
+      accent: '#3B8B6C',
+      bg: '#FDFBF7',
+      accentBg: '#E6F5EC',
+      secondary: '#F7B2A2',
+      text: '#23332C',
+      pattern: 'polka',
+      patternOpacity: 18,
+      deco: 'sparkles',
+      decoAnim: 'float',
+      font: "'Prompt', sans-serif",
+      presetFilter: 'all',
+      savedThemes: []
+    };
+
+    let weeklyChartInstance = null;
+    let goalChartInstance = null;
+
+    function loadSavedThemes() {
+      try {
+        const raw = localStorage.getItem('memphis_2027_saved_themes');
+        if (raw) themeState.savedThemes = JSON.parse(raw);
+      } catch (e) {
+        themeState.savedThemes = [];
+      }
+    }
+
+    function persistSavedThemes() {
+      try {
+        localStorage.setItem('memphis_2027_saved_themes', JSON.stringify(themeState.savedThemes));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      root.style.setProperty('--accent-color', themeState.accent);
+      root.style.setProperty('--bg-color', themeState.bg);
+      root.style.setProperty('--accent-bg', themeState.accentBg);
+      root.style.setProperty('--accent-secondary', themeState.secondary);
+      root.style.setProperty('--text-main', themeState.text);
+      root.style.setProperty('--app-font', themeState.font);
+      root.style.setProperty('--pattern-opacity', (themeState.patternOpacity / 100).toFixed(2));
+
+      document.body.classList.toggle('dark-mode', themeState.dark);
+      document.body.classList.remove('style-glass', 'style-classic', 'style-pop');
+      document.body.classList.add('style-' + themeState.style);
+
+      // Pattern layer
+      const patLayer = document.getElementById('patternLayer');
+      patLayer.className = 'pattern-overlay pattern-' + themeState.pattern;
+      if (themeState.pattern === 'hearts' || themeState.pattern === 'stars') {
+        const glyph = themeState.pattern === 'hearts' ? '♥' : '✦';
+        const svg = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><text x='14' y='28' font-size='14' fill='${themeState.accent}'>${glyph}</text></svg>`);
+        patLayer.style.backgroundImage = `url("data:image/svg+xml,${svg}")`;
+      } else {
+        patLayer.style.backgroundImage = '';
+      }
+
+      // Sync inputs & icons
+      document.getElementById('pickAccent').value = themeState.accent;
+      document.getElementById('pickBg').value = themeState.bg;
+      document.getElementById('pickAccentBg').value = themeState.accentBg;
+      document.getElementById('pickText').value = themeState.text;
+      document.getElementById('fontSelector').value = themeState.font;
+      document.getElementById('patternOpacitySlider').value = themeState.patternOpacity;
+      document.getElementById('patternOpacityVal').textContent = themeState.patternOpacity + '%';
+
+      const darkIcon = document.getElementById('quickDarkIcon');
+      darkIcon.innerHTML = themeState.dark ? '<i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>' : '<i data-lucide="moon" class="w-4 h-4"></i>';
+      if (window.lucide) lucide.createIcons();
+
+      const styleLabel = themeState.style === 'glass' ? 'Glassmorphism' : themeState.style === 'pop' ? 'Soft Pastel นุ้บนิ้บ' : 'Classic Minimal';
+      document.getElementById('activeStyleBadge').textContent = `${styleLabel} • ${themeState.name}`;
+
+      // Active states in drawer
+      document.querySelectorAll('.style-pick-btn').forEach(btn => {
+        const active = btn.dataset.style === themeState.style;
+        btn.classList.toggle('btn-accent', active);
+        btn.classList.toggle('btn-soft', !active);
+      });
+      document.querySelectorAll('.pat-btn').forEach(btn => {
+        const active = btn.dataset.pat === themeState.pattern;
+        btn.classList.toggle('btn-accent', active);
+        btn.classList.toggle('btn-soft', !active);
+      });
+      document.querySelectorAll('.deco-btn').forEach(btn => {
+        const active = btn.dataset.deco === themeState.deco;
+        btn.classList.toggle('btn-accent', active);
+        btn.classList.toggle('btn-soft', !active);
+      });
+      document.querySelectorAll('.anim-btn').forEach(btn => {
+        const active = btn.dataset.anim === themeState.decoAnim;
+        btn.classList.toggle('btn-accent', active);
+        btn.classList.toggle('btn-soft', !active);
+      });
+
+      renderFloatingDecos();
+      renderCharts();
+    }
+
+    function renderFloatingDecos() {
+      const layer = document.getElementById('decoLayer');
+      layer.innerHTML = '';
+      const icons = DECO_MAP[themeState.deco] || [];
+      if (!icons.length) return;
+      const positions = [
+        [6, 12], [88, 10], [92, 48], [10, 76], [84, 82], [48, 8], [72, 26], [22, 42]
+      ];
+      positions.forEach((pos, idx) => {
+        const el = document.createElement('span');
+        el.className = 'deco-item anim-' + themeState.decoAnim;
+        el.textContent = icons[idx % icons.length];
+        el.style.left = pos[0] + '%';
+        el.style.top = pos[1] + '%';
+        el.style.animationDelay = (idx * -0.8) + 's';
+        layer.appendChild(el);
+      });
+    }
+
+    function renderPresets() {
+      const grid = document.getElementById('presetGrid');
+      const filtered = themeState.presetFilter === 'all'
+        ? PRESETS
+        : PRESETS.filter(p => p.cat === themeState.presetFilter);
+      grid.innerHTML = filtered.map(p => `
+        <button data-preset-id="${p.id}" class="preset-card text-left p-2.5 rounded-2xl custom-input hover:scale-[1.02] transition-transform">
+          <div class="flex items-center gap-1.5 mb-1.5">
+            <span class="w-4 h-4 rounded-full border border-white/60 shadow-sm" style="background:${p.accent}"></span>
+            <span class="w-4 h-4 rounded-full border border-slate-300/60" style="background:${p.bg}"></span>
+            <span class="w-4 h-4 rounded-full border border-slate-300/60" style="background:${p.accentBg}"></span>
+          </div>
+          <div class="text-xs font-semibold truncate">${p.name}</div>
+          <div class="text-[10px] text-muted">${p.style === 'glass' ? 'กระจกใส' : p.style === 'pop' ? 'นุ้บนิ้บ' : 'มินิมอล'} ${p.dark ? '• มืด' : ''}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderSavedThemes() {
+      const box = document.getElementById('savedThemesList');
+      if (!themeState.savedThemes.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = themeState.savedThemes.map((t, i) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-soft text-[11px] font-medium">
+          <button data-load-saved="${i}" class="hover:underline flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${t.accent}"></span>${t.name}
+          </button>
+          <button data-del-saved="${i}" class="text-rose-500 hover:text-rose-600 ml-0.5" aria-label="ลบธีม">&times;</button>
+        </span>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 3. CHARTS (Chart.js with maintainAspectRatio: false)
+    // =========================================================================
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const textColor = themeState.dark ? '#CFE3DA' : '#475569';
+      const gridColor = themeState.dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)';
+
+      // Weekly Sales Chart
+      const salesCtx = document.getElementById('weeklySalesChart');
+      if (salesCtx) {
+        if (weeklyChartInstance) weeklyChartInstance.destroy();
+        weeklyChartInstance = new Chart(salesCtx, {
+          type: 'line',
+          data: {
+            labels: state.weeklySales.map(w => w.label),
+            datasets: [
+              {
+                label: 'ราคาขายเต็ม (Gross)',
+                data: state.weeklySales.map(w => w.gross),
+                borderColor: themeState.accent,
+                backgroundColor: themeState.accent + '28',
+                fill: true,
+                tension: 0.38,
+                borderWidth: 2.5,
+                pointRadius: 4
+              },
+              {
+                label: 'ยอดส่งร้านสุทธิ (Net)',
+                data: state.weeklySales.map(w => w.net),
+                borderColor: themeState.secondary,
+                backgroundColor: 'transparent',
+                borderDash: [5, 4],
+                tension: 0.38,
+                borderWidth: 2.5,
+                pointRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: textColor, font: { family: 'Prompt', size: 11 } } }
             },
-            fill: { type: 'gradient', gradient: { shade: 'dark', type: 'horizontal', colorStops: [{ offset: 0, color: '#8950fc' }, { offset: 100, color: '#f64e60' }] } },
-            stroke: { lineCap: 'round' }, labels: ['of monthly goal'],
+            scales: {
+              x: { ticks: { color: textColor }, grid: { display: false } },
+              y: { ticks: { color: textColor, callback: v => '฿' + v.toLocaleString() }, grid: { color: gridColor } }
+            }
+          }
         });
-        goalChart.render();
+      }
 
-        const loginScreen = document.getElementById('login-screen');
-        const loginBtn = document.getElementById('btn-login');
-        const agentInput = document.getElementById('agent-input');
-        const passwordInput = document.getElementById('password-input');
-        const loginError = document.getElementById('login-error');
-        const logoutBtnDropdown = document.getElementById('btn-logout-dropdown'); 
-        
-        let currentAgent = null;
+      // Goal Donut Chart
+      const goalCtx = document.getElementById('goalDonutChart');
+      if (goalCtx) {
+        if (goalChartInstance) goalChartInstance.destroy();
+        const target = 6000;
+        const achieved = state.totals.net;
+        const remaining = Math.max(0, target - achieved);
+        goalChartInstance = new Chart(goalCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['ยอดส่งสุทธิแล้ว', 'คงเหลือถึงเป้า'],
+            datasets: [{
+              data: [achieved, remaining],
+              backgroundColor: [themeState.accent, themeState.dark ? 'rgba(255,255,255,0.1)' : themeState.accentBg],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '72%',
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+    }
 
-        function clearOldData() {
-            localStorage.removeItem('memphis_agent');
-            alert("ล้างข้อมูลเก่าเรียบร้อย! กรุณาล็อคอินใหม่อีกครั้งครับ");
-            location.reload();
+    // =========================================================================
+    // 4. VIEW RENDERERS
+    // =========================================================================
+    function formatBaht(n) {
+      return '฿' + Number(n || 0).toLocaleString();
+    }
+
+    function renderHome() {
+      const ag = state.agents.find(a => a.id === state.activeAgentId) || state.agents[0];
+      document.getElementById('heroAgentName').textContent = `${ag.name} (${ag.id})`;
+      document.getElementById('heroAgentNet').textContent = formatBaht(ag.net);
+      document.getElementById('heroAgentOrders').textContent = ag.orders;
+
+      document.getElementById('kpiGross').textContent = formatBaht(state.totals.gross);
+      document.getElementById('kpiNet').textContent = formatBaht(state.totals.net);
+      document.getElementById('kpiAgentCut').textContent = formatBaht(state.totals.agentCut);
+      document.getElementById('kpiOrders').textContent = state.totals.orders;
+      document.getElementById('kpiOrderBreakdown').textContent = `กลุ่ม ${state.totals.byType['กลุ่ม']} • เอฟ ${state.totals.byType['ปล่อยเอฟ']} • ไอดี ${state.totals.byType['ขายไอดี']}`;
+      const pct = ((state.totals.net / 6000) * 100).toFixed(1);
+      document.getElementById('goalAchievedText').textContent = `${formatBaht(state.totals.net)} (${pct}%)`;
+      const dp = document.getElementById('donutCenterPct'); if (dp) dp.textContent = pct + '%';
+
+      // Top Agents list
+      const sortedAgents = [...state.agents].sort((a, b) => b.net - a.net);
+      const totalNet = Math.max(1, state.totals.net);
+      document.getElementById('homeAgentsList').innerHTML = sortedAgents.map((a, idx) => {
+        const share = ((a.net / totalNet) * 100).toFixed(1);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <div class="flex items-center gap-2 font-medium">
+                <span class="w-6 h-6 rounded-full bg-accent-soft text-accent text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                <span>${a.name}</span>
+                <span class="text-[11px] text-muted hidden sm:inline">(${a.role})</span>
+              </div>
+              <div class="text-right">
+                <span class="font-bold">${formatBaht(a.net)}</span>
+                <span class="text-[11px] text-muted ml-1">${a.orders} ออเดอร์</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-accent-soft overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${Math.min(100, share)}%; background:${themeState.accent}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Top Groups
+      document.getElementById('homeTopGroupsList').innerHTML = state.topGroups.map(g => `
+        <div class="flex items-center justify-between p-2.5 rounded-2xl bg-accent-soft">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl btn-accent text-xs font-bold flex items-center justify-center shrink-0">#${g.rank}</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold truncate">${g.name}</div>
+              <div class="text-[11px] text-muted">${g.badge}</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0 pl-2">
+            <div class="text-xs sm:text-sm font-bold text-accent">${formatBaht(g.net)}</div>
+            <div class="text-[11px] text-muted">${g.orders} คนเข้า</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Recent orders
+      const q = state.searchQuery.trim().toLowerCase();
+      const filteredOrders = state.orders.filter(o =>
+        !q || o.item.toLowerCase().includes(q) || o.agent.toLowerCase().includes(q) || o.type.toLowerCase().includes(q)
+      ).slice(0, 6);
+
+      document.getElementById('homeRecentOrdersBody').innerHTML = filteredOrders.map(o => `
+        <tr class="hover:bg-slate-400/5">
+          <td class="py-2.5 pr-3 text-muted whitespace-nowrap">${o.date}</td>
+          <td class="py-2.5 px-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${o.type === 'ปล่อยเอฟ' ? 'bg-amber-500/15 text-amber-600' : 'bg-accent-soft text-accent'}">${o.type}</span>
+          </td>
+          <td class="py-2.5 px-2 font-medium">${o.item}</td>
+          <td class="py-2.5 px-2">${o.agent}</td>
+          <td class="py-2.5 px-2 text-right">${formatBaht(o.gross)}</td>
+          <td class="py-2.5 pl-2 text-right font-bold text-accent">${formatBaht(o.net)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderStore() {
+      const isGroups = state.storeTab === 'groups';
+      const gBtn = document.getElementById('tabGroupsBtn');
+      const fBtn = document.getElementById('tabFdropBtn');
+      gBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold ${isGroups ? 'btn-accent' : 'btn-soft'}`;
+      fBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold ${!isGroups ? 'btn-accent' : 'btn-soft'}`;
+      gBtn.innerHTML = `<i data-lucide="layers" class="w-3.5 h-3.5 inline mr-1"></i> กลุ่มเข้าเรียน (${state.groups.length})`;
+      fBtn.innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5 inline mr-1"></i> ไฟล์ปล่อยเอฟ (${state.fdrops.length})`;
+
+      const items = isGroups ? state.groups : state.fdrops;
+      const cats = ['ทั้งหมด', ...new Set(items.map(i => i.category))];
+      if (!cats.includes(state.storeCategory)) state.storeCategory = 'ทั้งหมด';
+
+      document.getElementById('storeFilterPills').innerHTML = cats.map(c => `
+        <button data-scat="${c}" class="scat-btn px-3 py-1.5 rounded-full text-xs font-medium ${state.storeCategory === c ? 'btn-accent' : 'theme-card'}">${c}</button>
+      `).join('');
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = items.filter(i => {
+        const matchCat = state.storeCategory === 'ทั้งหมด' || i.category === state.storeCategory;
+        const matchQ = !q || i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q) || i.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('storeGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="theme-card p-8 col-span-full text-center text-sm text-muted">ไม่พบรายการที่ตรงกับคำค้นหา</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isDone = item.status === 'อัพครบ' || item.status === 'พร้อมส่ง';
+        const statusCls = isDone ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600';
+        const fallbackCaption = isGroups
+          ? `✨ ${item.name} (${item.category}) • อัปแล้ว ${item.uploaded}/${item.total} งาน ค่าเข้ากลุ่มถาวรเพียง ${item.price}.-`
+          : `🔥 ไฟล์ปล่อยเอฟ ${item.name} (${item.category}) • ${item.note || 'ไฟล์พร้อมส่ง'} ราคาเพียง ${item.price}.-`;
+        const caption = (item.caption && item.caption.trim()) ? item.caption.trim() : fallbackCaption;
+        const quickLinks = [];
+        if (item.coverUrl) quickLinks.push(`<a href="${item.coverUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">🖼️ ปก</a>`);
+        if (item.lineUrl) quickLinks.push(`<a href="${item.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">💬 กลุ่ม</a>`);
+        if (item.fileUrl || item.deliveryUrl) quickLinks.push(`<a href="${item.fileUrl || item.deliveryUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">📁 ไฟล์</a>`);
+        if (item.previewUrl) quickLinks.push(`<a href="${item.previewUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">👀 ตัวอย่าง</a>`);
+
+        return `
+          <div class="theme-card p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-accent-soft text-accent text-[11px] font-bold">${item.code}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${statusCls}">${item.status}</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm sm:text-base leading-snug">${item.name}</h3>
+                <div class="text-xs text-muted mt-0.5">${item.category} ${isGroups ? `• อัปแล้ว ${item.uploaded}/${item.total} งาน` : `• ขายแล้ว ${item.sold} ชิ้น`}</div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-center p-2.5 rounded-2xl bg-accent-soft">
+                <div>
+                  <div class="text-[10px] text-muted">ขายเต็ม</div>
+                  <div class="text-xs sm:text-sm font-bold">${formatBaht(item.price)}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-muted">ตัวแทนเก็บ</div>
+                  <div class="text-xs sm:text-sm font-bold text-rose-500">${formatBaht(item.agentCut)}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-muted">ส่งร้าน</div>
+                  <div class="text-xs sm:text-sm font-bold text-accent">${formatBaht(item.net)}</div>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl custom-input text-[11px] text-muted leading-relaxed line-clamp-2" title="${caption.replace(/"/g, '&quot;')}">
+                ${caption}
+              </div>
+              ${quickLinks.length ? `<div class="flex flex-wrap gap-1.5">${quickLinks.join('')}</div>` : ''}
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <button data-copy-caption="${encodeURIComponent(caption)}" class="copy-cap-btn flex-1 py-2 rounded-xl text-xs font-semibold btn-soft">
+                <i data-lucide="copy" class="w-3.5 h-3.5 inline mr-1"></i> คัดลอกคำโปรย
+              </button>
+              <button data-quick-order="${item.code}" data-quick-type="${isGroups ? 'กลุ่ม' : 'ปล่อยเอฟ'}" class="quick-ord-btn px-3 py-2 rounded-xl text-xs font-semibold btn-accent" title="บันทึกออเดอร์รายการนี้">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProjects() {
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        const active = btn.dataset.projFilter === state.projectFilter;
+        btn.classList.toggle('btn-accent', active);
+        btn.classList.toggle('btn-soft', !active);
+      });
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const list = state.groups.filter(g => {
+        const matchF = state.projectFilter === 'all'
+          || (state.projectFilter === 'done' && g.status === 'อัพครบ')
+          || (state.projectFilter === 'wip' && g.status !== 'อัพครบ');
+        const matchQ = !q || g.name.toLowerCase().includes(q) || g.code.toLowerCase().includes(q);
+        return matchF && matchQ;
+      });
+
+      document.getElementById('projectsGrid').innerHTML = list.map(g => {
+        const pct = g.total > 0 ? Math.min(100, Math.round((g.uploaded / g.total) * 100)) : 0;
+        const rem = Math.max(0, g.total - g.uploaded);
+        const done = rem === 0;
+        return `
+          <div class="theme-card p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-semibold text-accent">${g.code} • ${g.category}</div>
+                <h3 class="font-bold text-sm sm:text-base">${g.name}</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${done ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
+                ${done ? 'อัพครบแล้ว' : `เหลืออีก ${rem} งาน`}
+              </span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs text-muted">
+                <span>อัปแล้ว ${g.uploaded} / ${g.total} งาน</span>
+                <span class="font-bold text-accent">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-accent-soft overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${themeState.accent}"></div>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button data-inc-group="${g.code}" ${done ? 'disabled' : ''} class="inc-grp-btn px-3 py-1.5 rounded-xl text-xs font-semibold ${done ? 'opacity-40 cursor-not-allowed btn-soft' : 'btn-soft hover:brightness-95'}">
+                <i data-lucide="upload-cloud" class="w-3.5 h-3.5 inline mr-1"></i> ${done ? 'ครบตามเป้าแล้ว' : '+1 อัปงานเพิ่ม'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderOrdersView() {
+      const tFilter = document.getElementById('orderTypeFilter').value;
+      const aFilter = document.getElementById('orderAgentFilter').value;
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.orders.filter(o => {
+        const mt = tFilter === 'all' || o.type === tFilter;
+        const ma = aFilter === 'all' || o.agent === aFilter;
+        const mq = !q || o.item.toLowerCase().includes(q) || o.agent.toLowerCase().includes(q) || o.note.toLowerCase().includes(q);
+        return mt && ma && mq;
+      });
+
+      document.getElementById('fullOrdersBody').innerHTML = filtered.map(o => `
+        <tr class="hover:bg-slate-400/5">
+          <td class="py-2.5 pr-3 text-muted whitespace-nowrap">${o.date}</td>
+          <td class="py-2.5 px-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${o.type === 'ปล่อยเอฟ' ? 'bg-amber-500/15 text-amber-600' : 'bg-accent-soft text-accent'}">${o.type}</span>
+          </td>
+          <td class="py-2.5 px-2 font-medium">${o.item}</td>
+          <td class="py-2.5 px-2">${o.agent}</td>
+          <td class="py-2.5 px-2 text-right">${formatBaht(o.gross)}</td>
+          <td class="py-2.5 px-2 text-right text-rose-500">${formatBaht(o.agentCut)}</td>
+          <td class="py-2.5 px-2 text-right font-bold text-accent">${formatBaht(o.net)}</td>
+          <td class="py-2.5 pl-2 text-muted">${o.note || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAgentsView() {
+      const totalNet = Math.max(1, state.totals.net);
+      document.getElementById('agentsCardsGrid').innerHTML = state.agents.map(a => {
+        const share = ((a.net / totalNet) * 100).toFixed(1);
+        const goalPct = a.target > 0 ? Math.min(100, Math.round((a.net / a.target) * 100)) : 0;
+        const isMe = a.id === state.activeAgentId;
+        return `
+          <div class="theme-card p-5 space-y-3 ${isMe ? 'ring-2 ring-emerald-500/40' : ''}">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl btn-accent flex items-center justify-center font-bold text-sm">
+                  ${a.name.slice(0, 2)}
+                </div>
+                <div>
+                  <div class="font-bold text-base">${a.name} <span class="text-xs font-normal text-muted">(${a.id})</span></div>
+                  <div class="text-xs text-muted">${a.role}</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold">${share}%</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-accent-soft text-center">
+              <div>
+                <div class="text-[11px] text-muted">ยอดส่งร้านสุทธิ</div>
+                <div class="font-bold text-base text-accent">${formatBaht(a.net)}</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-muted">จำนวนออเดอร์</div>
+                <div class="font-bold text-base">${a.orders}</div>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs text-muted">
+                <span>เป้าประจำเดือน ${formatBaht(a.target)}</span>
+                <span class="font-semibold">${goalPct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-accent-soft overflow-hidden">
+                <div class="h-full rounded-full" style="width:${goalPct}%; background:${themeState.accent}"></div>
+              </div>
+            </div>
+
+            ${a.id !== '-' ? `
+              <button data-switch-agent="${a.id}" class="switch-ag-btn w-full py-2 rounded-xl text-xs font-semibold ${isMe ? 'btn-accent' : 'btn-soft'}">
+                ${isMe ? 'กำลังดูมุมมองนี้อยู่' : 'สลับไปดูมุมมองของ ' + a.name}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      ['home', 'store', 'projects', 'orders', 'agents'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      if (state.currentView === 'home') { renderHome(); renderCharts(); }
+      else if (state.currentView === 'store') renderStore();
+      else if (state.currentView === 'projects') renderProjects();
+      else if (state.currentView === 'orders') renderOrdersView();
+      else if (state.currentView === 'agents') renderAgentsView();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. ORDER MODAL & HELPERS
+    // =========================================================================
+    function populateOrderItems(preselectCode) {
+      const type = document.getElementById('ordType').value;
+      const select = document.getElementById('ordItem');
+      const list = type === 'กลุ่ม' ? state.groups : state.fdrops;
+      select.innerHTML = list.map(i => `<option value="${i.code}">${i.code} — ${i.name} (฿${i.price})</option>`).join('');
+      if (preselectCode && list.some(i => i.code === preselectCode)) {
+        select.value = preselectCode;
+      }
+      updateOrderPreview();
+    }
+
+    function recalcOrderNet() {
+      const gross = Math.max(0, Number(document.getElementById('ordPriceInput').value) || 0);
+      const cut = Math.max(0, Number(document.getElementById('ordCutInput').value) || 0);
+      const net = Math.max(0, gross - cut);
+      document.getElementById('ordPreviewGross').textContent = formatBaht(gross);
+      document.getElementById('ordPreviewCut').textContent = formatBaht(cut);
+      document.getElementById('ordPreviewNet').textContent = formatBaht(net);
+    }
+
+    function updateOrderPreview() {
+      const type = document.getElementById('ordType').value;
+      const code = document.getElementById('ordItem').value;
+      const list = type === 'กลุ่ม' ? state.groups : state.fdrops;
+      const item = list.find(i => i.code === code) || list[0];
+      if (!item) return;
+      document.getElementById('ordPriceInput').value = item.price;
+      document.getElementById('ordCutInput').value = item.agentCut;
+      recalcOrderNet();
+    }
+
+    function openOrderModal(type, code) {
+      if (type) document.getElementById('ordType').value = type;
+      const today = new Date().toISOString().slice(0, 10);
+      const dateEl = document.getElementById('ordDate');
+      if (dateEl && !dateEl.value) dateEl.value = today;
+      if (apiState.connected && apiState.agent) {
+        const agSel = document.getElementById('ordAgent');
+        if (Array.from(agSel.options).some(o => o.value === apiState.agent.nickname)) {
+          agSel.value = apiState.agent.nickname;
+        }
+      }
+      populateOrderItems(code);
+      updateConnectionUI();
+      const modal = document.getElementById('orderModalOverlay');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5B. GOOGLE APPS SCRIPT API INTEGRATION (Login, Sync, AddIncome)
+    // =========================================================================
+    function loadSavedApiConfig() {
+      try {
+        const savedUrl = localStorage.getItem('memphis_2027_api_url');
+        if (savedUrl) apiState.url = savedUrl;
+        const savedId = localStorage.getItem('memphis_2027_last_agent_id');
+        if (savedId) {
+          const el = document.getElementById('loginIdInput');
+          if (el) el.value = savedId;
+        }
+      } catch (e) {}
+      const urlInput = document.getElementById('apiUrlInput');
+      if (urlInput && apiState.url) urlInput.value = apiState.url;
+    }
+
+    function saveApiConfig(url, identifier) {
+      try {
+        if (url) localStorage.setItem('memphis_2027_api_url', url);
+        if (identifier) localStorage.setItem('memphis_2027_last_agent_id', identifier);
+      } catch (e) {}
+    }
+
+    async function callAppsScriptPost(payload) {
+      if (!apiState.url) throw new Error('ยังไม่ได้ใส่ Web App URL ของ Google Apps Script');
+      // ใช้ text/plain เพื่อหลีกเลี่ยง CORS preflight กับ Google Apps Script Web App
+      const res = await fetch(apiState.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ (HTTP ' + res.status + ')');
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'เกิดข้อผิดพลาดจาก Apps Script');
+      return json;
+    }
+
+    function applyLivePayload(payload, loggedAgent) {
+      if (!payload) return;
+      apiState.selectedMonth = payload.selectedMonth || 'ทั้งหมด';
+      apiState.months = (payload.months && payload.months.length) ? payload.months : ['ทั้งหมด'];
+
+      // Sync month filter dropdown
+      const mSel = document.getElementById('monthFilterSelect');
+      if (mSel) {
+        mSel.innerHTML = apiState.months.map(m => `<option value="${m}">${m === 'ทั้งหมด' ? 'ทุกเดือน' : m}</option>`).join('');
+        mSel.value = apiState.selectedMonth;
+      }
+
+      // Map groups from Apps Script
+      if (Array.isArray(payload.groups) && payload.groups.length) {
+        state.groups = payload.groups.map(g => ({
+          code: g.code,
+          name: g.name,
+          category: g.category || 'อื่นๆ',
+          price: Number(g.price) || 0,
+          agentCut: Number(g.agentRate) || 0,
+          net: Number(g.adminRate) || 0,
+          total: Number(g.totalWorks) || 0,
+          uploaded: Number(g.uploadedWorks) || 0,
+          status: g.uploadStatus || 'ยังไม่ครบ',
+          caption: g.caption || '',
+          coverUrl: g.coverUrl || '',
+          lineUrl: g.lineUrl || '',
+          fileUrl: g.fileUrl || '',
+          previewUrl: g.previewUrl || ''
+        }));
+        const hc = document.getElementById('heroGroupCount');
+        if (hc) hc.textContent = state.groups.length;
+      }
+
+      // Map F-drops
+      if (Array.isArray(payload.fdrops) && payload.fdrops.length) {
+        state.fdrops = payload.fdrops.map(f => ({
+          code: f.code,
+          name: f.title,
+          category: f.category || 'ปล่อยเอฟ',
+          price: Number(f.price) || 0,
+          agentCut: Number(f.agentRate) || 0,
+          net: Number(f.netShopRevenue) || 0,
+          status: f.status || 'พร้อมส่ง',
+          sold: Number(f.soldCount) || 0,
+          note: f.note || '',
+          previewUrl: f.previewUrl || '',
+          deliveryUrl: f.deliveryUrl || ''
+        }));
+      }
+
+      // Map Agent Leaderboard
+      const palette = ['#3B8B6C', '#E6C27A', '#E08E9B', '#88C9A1', '#94A3B8'];
+      if (Array.isArray(payload.agentLeaderboard) && payload.agentLeaderboard.length) {
+        state.agents = payload.agentLeaderboard.map((a, idx) => ({
+          id: a.code || '-',
+          name: a.nickname,
+          role: a.code === 'AG00' ? 'ADMINISTRATOR' : (a.code === '-' ? 'ช่องทางทั่วไป' : 'ตัวแทนจำหน่าย'),
+          net: Number(a.netShopRevenue) || 0,
+          orders: Number(a.orderCount) || 0,
+          target: Number(a.target) || 600,
+          color: palette[idx % palette.length]
+        }));
+
+        // Update agent dropdowns
+        const agSwitcher = document.getElementById('agentSwitcher');
+        const ordAgent = document.getElementById('ordAgent');
+        const ordFilter = document.getElementById('orderAgentFilter');
+        const realAgents = state.agents.filter(a => a.id !== '-');
+        if (agSwitcher && realAgents.length) {
+          agSwitcher.innerHTML = realAgents.map(a => `<option value="${a.id}">${a.name} (${a.id})</option>`).join('');
+        }
+        if (ordAgent && state.agents.length) {
+          ordAgent.innerHTML = state.agents.map(a => `<option value="${a.name}">${a.name}${a.id !== '-' ? ' (' + a.id + ')' : ''}</option>`).join('');
+        }
+        if (ordFilter && state.agents.length) {
+          ordFilter.innerHTML = '<option value="all">ตัวแทนทุกคน</option>' + state.agents.map(a => `<option value="${a.name}">${a.name}</option>`).join('');
+        }
+      }
+
+      if (loggedAgent) {
+        state.activeAgentId = loggedAgent.code;
+        const agSwitcher = document.getElementById('agentSwitcher');
+        if (agSwitcher) agSwitcher.value = loggedAgent.code;
+      }
+
+      // Map Income records & Totals
+      const incomeList = Array.isArray(payload.myIncome) ? payload.myIncome : [];
+      state.orders = incomeList.map(r => ({
+        date: r.date,
+        type: r.type || 'กลุ่ม',
+        item: r.itemName,
+        agent: r.agent,
+        gross: Number(r.price) || 0,
+        agentCut: Number(r.agentRate) || 0,
+        net: Number(r.netShopRevenue) || 0,
+        note: r.note || ''
+      }));
+
+      if (payload.shopSummary) {
+        const byType = { 'กลุ่ม': 0, 'ปล่อยเอฟ': 0, 'ขายไอดี': 0 };
+        state.orders.forEach(o => { byType[o.type] = (byType[o.type] || 0) + 1; });
+        state.totals = {
+          gross: Number(payload.shopSummary.grossSales) || 0,
+          net: Number(payload.shopSummary.netShopRevenue) || 0,
+          agentCut: Number(payload.shopSummary.agentCut) || 0,
+          orders: Number(payload.shopSummary.orderCount) || 0,
+          byType
+        };
+      }
+
+      updateConnectionUI();
+      renderActiveView();
+    }
+
+    function updateConnectionUI() {
+      const dbLabel = document.getElementById('sidebarDbLabel');
+      const dbBadge = document.getElementById('sidebarDbBadge');
+      const loginLabel = document.getElementById('loginBtnLabel');
+      const syncBtn = document.getElementById('syncLiveBtn');
+      const ordHint = document.getElementById('ordSyncHint');
+      const heroSub = document.getElementById('heroSubtitle');
+      const loggedBox = document.getElementById('loggedInSummaryBox');
+      const loggedTitle = document.getElementById('loggedInAgentTitle');
+
+      if (apiState.connected && apiState.agent) {
+        if (dbLabel) dbLabel.textContent = `ชีตจริง: ${apiState.agent.nickname}`;
+        if (dbBadge) dbBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ออนไลน์';
+        if (dbBadge) dbBadge.className = 'inline-flex items-center gap-1 text-emerald-600 font-medium shrink-0';
+        if (loginLabel) loginLabel.textContent = `${apiState.agent.nickname} (${apiState.agent.code})`;
+        if (syncBtn) { syncBtn.classList.remove('hidden'); syncBtn.classList.add('flex'); }
+        if (ordHint) ordHint.innerHTML = `<i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>เชื่อมต่อชีตจริงแล้ว: ข้อมูลจะถูกบันทึกลงแท็บ <strong>บันทึกรายรับ</strong> ทันที</span>`;
+        if (heroSub) heroSub.innerHTML = `เชื่อมต่อข้อมูลสดจากชีต <strong>เครือ Memphis</strong> • งวดเดือน <strong>${apiState.selectedMonth}</strong>`;
+        if (loggedBox) loggedBox.classList.remove('hidden');
+        if (loggedTitle) loggedTitle.textContent = `เข้าสู่ระบบแล้ว: ${apiState.agent.nickname} (${apiState.agent.code})`;
+      } else {
+        if (dbLabel) dbLabel.textContent = 'ฐานข้อมูล: โหมดทดลอง';
+        if (dbBadge) dbBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> ตั้งค่า API';
+        if (dbBadge) dbBadge.className = 'inline-flex items-center gap-1 text-amber-600 font-medium shrink-0';
+        if (loginLabel) loginLabel.textContent = 'ล็อกอินชีตจริง';
+        if (syncBtn) { syncBtn.classList.add('hidden'); syncBtn.classList.remove('flex'); }
+        if (ordHint) ordHint.innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5 text-accent shrink-0"></i><span>โหมดทดลอง: บันทึกในหน้าจอนี้ชั่วคราว (ล็อกอินเชื่อม API เพื่อบันทึกลงชีตจริง)</span>`;
+        if (loggedBox) loggedBox.classList.add('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openLoginModal() {
+      const errBox = document.getElementById('loginErrorBox');
+      if (errBox) errBox.classList.add('hidden');
+      updateConnectionUI();
+      const modal = document.getElementById('loginModalOverlay');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('loginModalOverlay');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('orderModalOverlay');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.remove('translate-y-6', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-6', 'opacity-0');
+      }, 2400);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('คัดลอกคำโปรยเรียบร้อย!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('คัดลอกคำโปรยเรียบร้อย!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS
+    // =========================================================================
+    function initEvents() {
+      // Navigation
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+      document.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.jump));
+      });
+
+      // Mobile menu toggles focus to mobile nav
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        const nav = document.getElementById('mobileNav');
+        nav.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showToast('เลือกเมนูจากแถบด้านบนได้เลยค่ะ');
+      });
+
+      // Global search
+      document.getElementById('globalSearchInput').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderActiveView();
+      });
+
+      // Agent switcher
+      document.getElementById('agentSwitcher').addEventListener('change', e => {
+        state.activeAgentId = e.target.value;
+        renderActiveView();
+        showToast('สลับมุมมองตัวแทนเรียบร้อย');
+      });
+
+      // Theme Drawer open/close
+      const openDrawer = () => document.getElementById('themeDrawerOverlay').classList.remove('hidden');
+      const closeDrawer = () => document.getElementById('themeDrawerOverlay').classList.add('hidden');
+      document.getElementById('openThemeBtn').addEventListener('click', openDrawer);
+      document.getElementById('sidebarThemeBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeThemeBtn').addEventListener('click', closeDrawer);
+      document.getElementById('themeDrawerOverlay').addEventListener('click', e => {
+        if (e.target.id === 'themeDrawerOverlay') closeDrawer();
+      });
+
+      // Quick Dark/Light toggle
+      const toggleDark = () => {
+        themeState.dark = !themeState.dark;
+        if (themeState.dark && themeState.bg === '#FDFBF7') {
+          themeState.bg = '#111816';
+          themeState.text = '#EEF6F2';
+        } else if (!themeState.dark && themeState.bg === '#111816') {
+          themeState.bg = '#FDFBF7';
+          themeState.text = '#23332C';
+        }
+        applyTheme();
+      };
+      document.getElementById('quickDarkBtn').addEventListener('click', toggleDark);
+      document.getElementById('drawerDarkToggle').addEventListener('click', toggleDark);
+
+      // Style picker
+      document.querySelectorAll('.style-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          themeState.style = btn.dataset.style;
+          applyTheme();
+        });
+      });
+
+      // Preset category filter & preset clicks
+      document.getElementById('presetFilterRow').addEventListener('click', e => {
+        const btn = e.target.closest('.pcat-btn');
+        if (!btn) return;
+        themeState.presetFilter = btn.dataset.pcat;
+        document.querySelectorAll('.pcat-btn').forEach(b => {
+          const active = b.dataset.pcat === themeState.presetFilter;
+          b.classList.toggle('btn-accent', active);
+          b.classList.toggle('btn-soft', !active);
+        });
+        renderPresets();
+      });
+
+      document.getElementById('presetGrid').addEventListener('click', e => {
+        const card = e.target.closest('[data-preset-id]');
+        if (!card) return;
+        const p = PRESETS.find(x => x.id === card.dataset.presetId);
+        if (!p) return;
+        themeState.name = p.name;
+        themeState.style = p.style;
+        themeState.dark = p.dark;
+        themeState.accent = p.accent;
+        themeState.bg = p.bg;
+        themeState.accentBg = p.accentBg;
+        themeState.secondary = p.secondary;
+        themeState.text = p.text;
+        applyTheme();
+        showToast(`เปลี่ยนเป็นธีม "${p.name}" แล้ว`);
+      });
+
+      // Custom Color Pickers
+      document.getElementById('pickAccent').addEventListener('input', e => { themeState.accent = e.target.value; themeState.name = 'Custom'; applyTheme(); });
+      document.getElementById('pickBg').addEventListener('input', e => { themeState.bg = e.target.value; themeState.name = 'Custom'; applyTheme(); });
+      document.getElementById('pickAccentBg').addEventListener('input', e => { themeState.accentBg = e.target.value; themeState.name = 'Custom'; applyTheme(); });
+      document.getElementById('pickText').addEventListener('input', e => { themeState.text = e.target.value; themeState.name = 'Custom'; applyTheme(); });
+
+      // Save / Load / Delete Custom Theme
+      document.getElementById('saveCustomThemeBtn').addEventListener('click', () => {
+        const label = `ธีมของฉัน #${themeState.savedThemes.length + 1}`;
+        themeState.savedThemes.push({
+          name: label,
+          style: themeState.style,
+          dark: themeState.dark,
+          accent: themeState.accent,
+          bg: themeState.bg,
+          accentBg: themeState.accentBg,
+          secondary: themeState.secondary,
+          text: themeState.text
+        });
+        persistSavedThemes();
+        renderSavedThemes();
+        showToast(`บันทึก "${label}" เรียบร้อย`);
+      });
+
+      document.getElementById('savedThemesList').addEventListener('click', e => {
+        const loadBtn = e.target.closest('[data-load-saved]');
+        const delBtn = e.target.closest('[data-del-saved]');
+        if (loadBtn) {
+          const t = themeState.savedThemes[Number(loadBtn.dataset.loadSaved)];
+          if (t) {
+            Object.assign(themeState, t);
+            applyTheme();
+            showToast(`โหลด "${t.name}" แล้ว`);
+          }
+        } else if (delBtn) {
+          themeState.savedThemes.splice(Number(delBtn.dataset.delSaved), 1);
+          persistSavedThemes();
+          renderSavedThemes();
+        }
+      });
+
+      document.getElementById('resetThemeBtn').addEventListener('click', () => {
+        const def = PRESETS[0];
+        Object.assign(themeState, {
+          name: def.name, style: def.style, dark: def.dark,
+          accent: def.accent, bg: def.bg, accentBg: def.accentBg,
+          secondary: def.secondary, text: def.text,
+          pattern: 'polka', patternOpacity: 18, deco: 'sparkles', decoAnim: 'float',
+          font: "'Prompt', sans-serif"
+        });
+        applyTheme();
+        showToast('รีเซ็ตกลับเป็นธีม Mint Peach 2027 แล้ว');
+      });
+
+      // Pattern & Deco & Font
+      document.getElementById('patternBtns').addEventListener('click', e => {
+        const btn = e.target.closest('.pat-btn');
+        if (!btn) return;
+        themeState.pattern = btn.dataset.pat;
+        applyTheme();
+      });
+      document.getElementById('patternOpacitySlider').addEventListener('input', e => {
+        themeState.patternOpacity = Number(e.target.value);
+        applyTheme();
+      });
+      document.getElementById('decoBtns').addEventListener('click', e => {
+        const btn = e.target.closest('.deco-btn');
+        if (!btn) return;
+        themeState.deco = btn.dataset.deco;
+        applyTheme();
+      });
+      document.querySelectorAll('.anim-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          themeState.decoAnim = btn.dataset.anim;
+          applyTheme();
+        });
+      });
+      document.getElementById('fontSelector').addEventListener('change', e => {
+        themeState.font = e.target.value;
+        applyTheme();
+      });
+
+      // Store sub-tabs & delegations
+      document.getElementById('tabGroupsBtn').addEventListener('click', () => { state.storeTab = 'groups'; state.storeCategory = 'ทั้งหมด'; renderStore(); });
+      document.getElementById('tabFdropBtn').addEventListener('click', () => { state.storeTab = 'fdrops'; state.storeCategory = 'ทั้งหมด'; renderStore(); });
+      document.getElementById('storeFilterPills').addEventListener('click', e => {
+        const btn = e.target.closest('.scat-btn');
+        if (!btn) return;
+        state.storeCategory = btn.dataset.scat;
+        renderStore();
+      });
+      document.getElementById('storeGrid').addEventListener('click', e => {
+        const copyBtn = e.target.closest('.copy-cap-btn');
+        const ordBtn = e.target.closest('.quick-ord-btn');
+        if (copyBtn) {
+          copyTextSafe(decodeURIComponent(copyBtn.dataset.copyCaption));
+        } else if (ordBtn) {
+          openOrderModal(ordBtn.dataset.quickType, ordBtn.dataset.quickOrder);
+        }
+      });
+
+      // Projects filters & increment
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.projectFilter = btn.dataset.projFilter;
+          renderProjects();
+        });
+      });
+      document.getElementById('projectsGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.inc-grp-btn');
+        if (!btn || btn.disabled) return;
+        const g = state.groups.find(x => x.code === btn.dataset.incGroup);
+        if (!g) return;
+        g.uploaded = Math.min(g.total, g.uploaded + 1);
+        if (g.uploaded >= g.total) g.status = 'อัพครบ';
+        renderProjects();
+        showToast(`อัปเดตงาน "${g.name}" เป็น ${g.uploaded}/${g.total} แล้ว`);
+      });
+
+      // Orders view filters
+      document.getElementById('orderTypeFilter').addEventListener('change', renderOrdersView);
+      document.getElementById('orderAgentFilter').addEventListener('change', renderOrdersView);
+
+      // Agents switch button
+      document.getElementById('agentsCardsGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.switch-ag-btn');
+        if (!btn) return;
+        state.activeAgentId = btn.dataset.switchAgent;
+        document.getElementById('agentSwitcher').value = state.activeAgentId;
+        renderAgentsView();
+        showToast('สลับมุมมองตัวแทนเรียบร้อย');
+      });
+
+      // Add Order Modal
+      document.getElementById('openOrderModalBtn').addEventListener('click', () => openOrderModal());
+      document.getElementById('ordersViewAddBtn').addEventListener('click', () => openOrderModal());
+      document.getElementById('closeOrderModalBtn').addEventListener('click', closeOrderModal);
+      document.getElementById('cancelOrderBtn').addEventListener('click', closeOrderModal);
+      document.getElementById('ordType').addEventListener('change', () => populateOrderItems());
+      document.getElementById('ordItem').addEventListener('change', updateOrderPreview);
+      document.getElementById('ordPriceInput').addEventListener('input', recalcOrderNet);
+      document.getElementById('ordCutInput').addEventListener('input', recalcOrderNet);
+
+      // Login & API Modal Events
+      document.getElementById('openLoginModalBtn').addEventListener('click', openLoginModal);
+      document.getElementById('sidebarApiStatusBtn').addEventListener('click', openLoginModal);
+      document.getElementById('closeLoginModalBtn').addEventListener('click', closeLoginModal);
+      document.getElementById('loginModalOverlay').addEventListener('click', e => {
+        if (e.target.id === 'loginModalOverlay') closeLoginModal();
+      });
+      document.getElementById('useDemoModeBtn').addEventListener('click', () => {
+        apiState.connected = false;
+        apiState.agent = null;
+        apiState.password = '';
+        updateConnectionUI();
+        closeLoginModal();
+        showToast('สลับเป็นโหมดทดลอง (ข้อมูลตัวอย่าง) แล้ว');
+      });
+      document.getElementById('logoutAgentBtn').addEventListener('click', () => {
+        apiState.connected = false;
+        apiState.agent = null;
+        apiState.password = '';
+        updateConnectionUI();
+        closeLoginModal();
+        showToast('ออกจากระบบเรียบร้อยแล้ว');
+      });
+
+      document.getElementById('agentLoginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const url = document.getElementById('apiUrlInput').value.trim();
+        const identifier = document.getElementById('loginIdInput').value.trim();
+        const password = document.getElementById('loginPwInput').value.trim();
+        const errBox = document.getElementById('loginErrorBox');
+        const submitBtn = document.getElementById('loginSubmitBtn');
+
+        errBox.classList.add('hidden');
+        if (!url || !identifier || !password) {
+          errBox.textContent = 'กรุณากรอก Web App URL, รหัสตัวแทน/ชื่อเล่น และรหัสผ่านให้ครบถ้วน';
+          errBox.classList.remove('hidden');
+          return;
         }
 
-        function updateUIWithAgent(agent) {
-            try {
-                document.getElementById('sidebar-name').innerText = agent.name || "Unknown";
-                document.getElementById('topbar-name').innerText = agent.name || "Unknown";
-                document.getElementById('dropdown-name').innerText = agent.name || "Unknown"; 
-                document.getElementById('welcome-heading').innerHTML = `Good morning, ${agent.name} 👋`;
+        apiState.url = url;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'กำลังตรวจสอบกับชีต...';
+        try {
+          const res = await callAppsScriptPost({
+            action: 'login',
+            identifier,
+            password,
+            month: apiState.selectedMonth
+          });
+          apiState.connected = true;
+          apiState.agent = res.agent;
+          apiState.password = password;
+          saveApiConfig(url, identifier);
+          applyLivePayload(res.data, res.agent);
+          closeLoginModal();
+          showToast(`ยินดีต้อนรับ ${res.agent.nickname} (${res.agent.code}) • ซิงก์ชีตสำเร็จ!`);
+        } catch (err) {
+          errBox.textContent = err.message || 'ไม่สามารถเชื่อมต่อกับ Apps Script ได้';
+          errBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i> เข้าสู่ระบบ &amp; ซิงก์ชีตจริง';
+          if (window.lucide) lucide.createIcons();
+        }
+      });
 
-                // 🌟 โชว์สถานะที่ดึงมาจากชีต
-                let roleEl = document.getElementById('sidebar-role');
-                if (roleEl) roleEl.innerText = agent.role || "ตัวแทนจำหน่าย";
+      // Live Sync & Month Filter
+      async function refreshLiveData(month) {
+        if (!apiState.connected || !apiState.url) return;
+        try {
+          showToast('กำลังซิงก์ข้อมูลล่าสุดจากชีต...');
+          const res = await callAppsScriptPost({
+            action: 'getDashboardData',
+            month: month || apiState.selectedMonth,
+            agent: ''
+          });
+          applyLivePayload(res.data, apiState.agent);
+          showToast('ซิงก์ข้อมูลจากชีตเรียบร้อย!');
+        } catch (err) {
+          showToast('ซิงก์ไม่สำเร็จ: ' + (err.message || 'กรุณาลองใหม่'));
+        }
+      }
 
-                let safeName = encodeURIComponent(agent.name || 'User');
-                let defaultAvatar = `https://ui-avatars.com/api/?name=${safeName}&background=random`;
-                
-                let avatarUrl = (agent.profileImg && agent.profileImg.trim() !== "") ? agent.profileImg : defaultAvatar;
-                
-                let sAvatar = document.getElementById('sidebar-avatar');
-                let tAvatar = document.getElementById('topbar-avatar');
-                let dAvatar = document.getElementById('dropdown-avatar');
+      document.getElementById('syncLiveBtn').addEventListener('click', () => refreshLiveData(apiState.selectedMonth));
+      document.getElementById('monthFilterSelect').addEventListener('change', e => {
+        apiState.selectedMonth = e.target.value;
+        if (apiState.connected) {
+          refreshLiveData(apiState.selectedMonth);
+        } else {
+          showToast(`เลือกดูงวดเดือน: ${apiState.selectedMonth}`);
+        }
+      });
 
-                sAvatar.src = avatarUrl;
-                tAvatar.src = avatarUrl;
-                dAvatar.src = avatarUrl;
+      document.getElementById('addOrderForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const type = document.getElementById('ordType').value;
+        const agentName = document.getElementById('ordAgent').value;
+        const code = document.getElementById('ordItem').value;
+        const dateVal = document.getElementById('ordDate').value || new Date().toISOString().slice(0, 10);
+        const gross = Math.max(0, Number(document.getElementById('ordPriceInput').value) || 0);
+        const agentCut = Math.max(0, Number(document.getElementById('ordCutInput').value) || 0);
+        const net = Math.max(0, gross - agentCut);
+        const note = document.getElementById('ordNote').value.trim() || 'บันทึกจากเว็บ';
+        const list = type === 'กลุ่ม' ? state.groups : state.fdrops;
+        const item = list.find(i => i.code === code);
+        if (!item) return;
 
-                sAvatar.onerror = function() { this.src = defaultAvatar; };
-                tAvatar.onerror = function() { this.src = defaultAvatar; };
-                dAvatar.onerror = function() { this.src = defaultAvatar; };
+        const submitBtn = document.getElementById('submitOrderBtn');
 
-            } catch (e) { console.error("UI Update Error:", e); }
+        // ถ้าเชื่อมต่อชีตจริงแล้ว ให้ยิง POST addIncome ลงแท็บ บันทึกรายรับ
+        if (apiState.connected && apiState.agent) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'กำลังบันทึกลงชีต...';
+          try {
+            await callAppsScriptPost({
+              action: 'addIncome',
+              agentCode: apiState.agent.code,
+              password: apiState.password,
+              record: {
+                date: dateVal,
+                type,
+                itemName: item.name,
+                agent: agentName,
+                price: gross,
+                agentRate: agentCut,
+                netShopRevenue: net,
+                note
+              }
+            });
+            document.getElementById('ordNote').value = '';
+            closeOrderModal();
+            await refreshLiveData(apiState.selectedMonth);
+            showToast(`บันทึกลงชีต “บันทึกรายรับ” สำเร็จ! (+฿${net} ส่งร้าน)`);
+          } catch (err) {
+            showToast('บันทึกลงชีตไม่สำเร็จ: ' + (err.message || 'กรุณาลองใหม่'));
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 inline mr-1"></i> บันทึกและอัปเดตยอด';
+            if (window.lucide) lucide.createIcons();
+          }
+          return;
         }
 
-        const savedAgent = localStorage.getItem('memphis_agent');
-        if (savedAgent) {
-            currentAgent = JSON.parse(savedAgent);
-            loginScreen.style.display = 'none';
-            updateUIWithAgent(currentAgent);    
-            loadDataFromGoogleSheet();          
-        }
-
-        loginBtn.addEventListener('click', function() {
-            const agentId = agentInput.value.trim(); const password = passwordInput.value.trim();
-            if(!agentId || !password) { loginError.innerText = "กรุณากรอกรหัสตัวแทนและรหัสผ่านให้ครบถ้วน"; loginError.style.display = 'block'; return; }
-            loginBtn.innerText = "กำลังตรวจสอบ..."; loginError.style.display = 'none';
-
-            fetch(apiURL + "?action=login&agentId=" + agentId + "&password=" + password)
-                .then(res => res.json())
-                .then(data => {
-                    if(data.success) {
-                        currentAgent = data; localStorage.setItem('memphis_agent', JSON.stringify(data));
-                        loginScreen.style.display = 'none'; updateUIWithAgent(currentAgent); loadDataFromGoogleSheet();
-                    } else {
-                        loginError.innerText = data.message || "รหัสตัวแทน หรือ รหัสผ่าน ไม่ถูกต้อง"; loginError.style.display = 'block'; loginBtn.innerText = "Login";
-                    }
-                })
-                .catch(err => { loginError.innerText = "เครือข่ายมีปัญหา กรุณาลองใหม่"; loginError.style.display = 'block'; loginBtn.innerText = "Login"; });
+        // โหมดทดลอง (อัปเดตทันทีในหน้าเว็บ)
+        state.orders.unshift({
+          date: dateVal,
+          type,
+          item: item.name,
+          agent: agentName,
+          gross,
+          agentCut,
+          net,
+          note
         });
 
-        logoutBtnDropdown.addEventListener('click', function(e) { e.preventDefault(); localStorage.removeItem('memphis_agent'); location.reload(); });
+        state.totals.gross += gross;
+        state.totals.agentCut += agentCut;
+        state.totals.net += net;
+        state.totals.orders += 1;
+        state.totals.byType[type] = (state.totals.byType[type] || 0) + 1;
+        state.weeklySales[state.weeklySales.length - 1].gross += gross;
+        state.weeklySales[state.weeklySales.length - 1].net += net;
 
-        function loadDataFromGoogleSheet() {
-            if(!currentAgent) return;
-
-            fetch(apiURL + "?action=getDashboard")
-                .then(response => {
-                    if(!response.ok) throw new Error("Network response was not ok");
-                    return response.json();
-                })
-                .then(data => {
-                    if(data.kpi) {
-                        document.getElementById('data-sales').innerText = "฿" + Number(data.kpi.sales).toLocaleString();
-                        document.getElementById('data-revenue').innerText = "฿" + Number(data.kpi.revenue).toLocaleString();
-                        document.getElementById('data-orders').innerText = Number(data.kpi.orders).toLocaleString();
-                        document.getElementById('data-customers').innerText = Number(data.kpi.customers || 5000).toLocaleString();
-                    }
-                    if(data.banner) {
-                        document.getElementById('banner-today-revenue').innerText = "฿" + Number(data.banner.todayRevenue).toLocaleString();
-                        document.getElementById('banner-today-orders').innerText = Number(data.banner.todayOrders).toLocaleString();
-                        document.getElementById('banner-visitors').innerText = Number(data.banner.visitors).toLocaleString();
-                    }
-                    
-                    if(data.goal) {
-                        document.getElementById('data-target').innerText = "฿" + Number(data.goal.target).toLocaleString();
-                        document.getElementById('data-earned').innerText = "฿" + Number(data.goal.earned).toLocaleString();
-                        goalChart.updateSeries([data.goal.percent]); 
-                    }
-                    if(data.charts) {
-                        revenueChart.updateSeries([{ name: 'Revenue', data: data.charts.revenue }, { name: 'Expenses', data: data.charts.expenses }]);
-                        revenueChart.updateOptions({ xaxis: { categories: data.charts.labels } });
-                    }
-
-                    if(data.leaderboard) {
-                        let lbHTML = "";
-                        if(data.leaderboard.length === 0) {
-                            lbHTML = '<div class="text-center text-muted py-3">ยังไม่มียอดขายในเดือนนี้</div>';
-                        } else {
-                            data.leaderboard.forEach((agent, index) => {
-                                let rankColor = index === 0 ? '#ffd700' : (index === 1 ? '#c0c0c0' : (index === 2 ? '#cd7f32' : 'var(--text-muted)'));
-                                // 🌟 ใส่ class agent-row ไว้ให้ช่อง Search ค้นหาเจอ
-                                lbHTML += `
-                                <div class="d-flex justify-content-between align-items-center mb-3 p-3 rounded agent-row" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color);">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <div class="fw-bold fs-5 text-center" style="color: ${rankColor}; width: 30px;">#${index+1}</div>
-                                        <div class="rounded-circle bg-purple-light text-purple d-flex align-items-center justify-content-center" style="width:40px; height:40px; font-size: 1.1rem;">
-                                            <i class="fa-solid fa-user-tie"></i>
-                                        </div>
-                                        <div>
-                                            <h6 class="mb-0 fw-bold text-light">${agent.id}</h6>
-                                            <small class="text-muted">Agent</small>
-                                        </div>
-                                    </div>
-                                    <div class="text-end">
-                                        <h5 class="mb-0 fw-bold text-green">฿${Number(agent.sales).toLocaleString()}</h5>
-                                    </div>
-                                </div>`;
-                            });
-                        }
-                        document.getElementById('agent-leaderboard-list').innerHTML = lbHTML;
-                    }
-
-                    if(data.recentOrders) {
-                        let tableHTML = ""; let timelineHTML = "";
-                        let validCount = 0;
-
-                        data.recentOrders.forEach((order, index) => {
-                            if(!order.id || order.id === "#N/A" || order.customer === "Unknown" || order.time.includes("Invalid")) return; 
-                            
-                            validCount++;
-                            let bgColors = ['primary', 'success', 'warning', 'danger', 'info'];
-                            let avatarBg = bgColors[index % bgColors.length];
-                            tableHTML += `<tr><td class="text-purple fw-semibold">${order.id}</td><td><div class="d-flex align-items-center"><div class="rounded-circle bg-${avatarBg} text-white d-flex align-items-center justify-content-center me-2" style="width:30px; height:30px; font-size:12px;">${order.customer.charAt(0).toUpperCase()}</div> ${order.customer}</div></td><td><span class="text-muted">${order.product}</span></td><td><span class="badge-status bg-completed">${order.status}</span></td></tr>`;
-                            let dotColors = ['#2ed573', '#9d4edd', '#ffa502', '#1e90ff', '#ff7675'];
-                            let dotColor = dotColors[index % dotColors.length];
-                            timelineHTML += `<div class="timeline-item"><div class="timeline-dot" style="border-color: ${dotColor};"></div><span class="d-block" style="font-size: 0.95rem;">ออเดอร์ใหม่จาก <strong>${order.customer}</strong></span><small class="text-muted">${order.time}</small></div>`;
-                        });
-
-                        if (validCount === 0) {
-                            tableHTML = `<tr><td colspan="4" class="text-center text-muted py-3">ยังไม่มีรายการสั่งซื้อสมบูรณ์ล่าสุด</td></tr>`;
-                            timelineHTML = `<div class="timeline-item"><small class="text-muted">ยังไม่มีกิจกรรมที่สมบูรณ์</small></div>`;
-                        }
-                        document.getElementById('recent-orders-table').innerHTML = tableHTML;
-                        document.getElementById('live-activity-timeline').innerHTML = timelineHTML;
-                    }
-                })
-                .catch(error => { 
-                    console.error('Fetch Error:', error); 
-                    document.getElementById('data-sales').innerHTML = '<span class="text-danger fs-6">เชื่อมต่อล้มเหลว</span>';
-                    document.getElementById('data-revenue').innerHTML = '<span class="text-danger fs-6">เชื่อมต่อล้มเหลว</span>';
-                    document.getElementById('data-orders').innerHTML = '<span class="text-danger fs-6">เชื่อมต่อล้มเหลว</span>';
-                    document.getElementById('data-customers').innerHTML = '<span class="text-danger fs-6">เชื่อมต่อล้มเหลว</span>';
-                });
+        const ag = state.agents.find(a => a.name === agentName);
+        if (ag) {
+          ag.net += net;
+          ag.orders += 1;
         }
-    </script>
+
+        document.getElementById('ordNote').value = '';
+        closeOrderModal();
+        renderActiveView();
+        showToast(`บันทึกออเดอร์ "${item.name}" สำเร็จ (+฿${net} ส่งร้าน • โหมดทดลอง)`);
+      });
+    }
+
+    // Boot
+    loadSavedThemes();
+    loadSavedApiConfig();
+    renderPresets();
+    renderSavedThemes();
+    initEvents();
+    applyTheme();
+    renderHome();
+    if (window.lucide) lucide.createIcons();
+  </script>
 </body>
 </html>
