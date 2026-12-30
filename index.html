@@ -1991,6 +1991,17 @@
       return found;
     }
 
+    function toDriveThumbUrl(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      if (s.includes('drive.google.com/thumbnail')) return s;
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w600`;
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w600`;
+      return s;
+    }
+
     function renderGroupCoverHtml(url, name, cls = 'w-full h-36') {
       const thumb = toDriveThumbUrl(url);
       const safeName = String(name || 'Memphis').replace(/"/g, '&quot;');
@@ -2726,7 +2737,7 @@
     function loadSavedApiConfig() {
       try {
         const savedUrl = localStorage.getItem('memphis_2027_api_url');
-        if (savedUrl) apiState.url = savedUrl;
+        apiState.url = DEFAULT_API_URL || savedUrl || '';
         const savedId = localStorage.getItem('memphis_2027_last_agent_id');
         if (savedId) {
           const el = document.getElementById('loginIdInput');
@@ -3774,7 +3785,7 @@
       }
 
       const savedSession = loadAgentSession();
-      const targetUrl = (savedSession && savedSession.url) || DEFAULT_API_URL || apiState.url;
+      const targetUrl = DEFAULT_API_URL || (savedSession && savedSession.url) || apiState.url;
 
       if (savedSession && targetUrl && savedSession.identifier && savedSession.password) {
         apiState.url = targetUrl;
