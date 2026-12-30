@@ -304,9 +304,21 @@
               <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
               <span>บันทึกรายรับ &amp; ออเดอร์</span>
             </button>
+            <button data-view="sales" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+              <span>วิเคราะห์ยอดขาย (Sales)</span>
+            </button>
             <button data-view="agents" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
               <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
               <span>ตัวแทน &amp; ยอดทีม</span>
+            </button>
+            <button data-view="customers" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="heart-handshake" class="w-4 h-4 shrink-0"></i>
+              <span>ลูกค้า &amp; แต้มสะสม</span>
+            </button>
+            <button data-view="calendar" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+              <span>ปฏิทินโปรโมชั่น</span>
             </button>
           </nav>
         </div>
@@ -412,8 +424,17 @@
           <button data-view="orders" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
             <i data-lucide="receipt" class="w-3.5 h-3.5"></i> รายรับ
           </button>
+          <button data-view="sales" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> วิเคราะห์ขาย
+          </button>
           <button data-view="agents" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
             <i data-lucide="users" class="w-3.5 h-3.5"></i> ทีมตัวแทน
+          </button>
+          <button data-view="customers" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i> ลูกค้า
+          </button>
+          <button data-view="calendar" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> ปฏิทินโปร
           </button>
         </div>
       </div>
@@ -675,9 +696,171 @@
         <section id="view-agents" class="hidden space-y-4">
           <div class="theme-card p-5">
             <h1 class="text-lg sm:text-xl font-bold">ตัวแทนจำหน่าย &amp; เป้าหมายรายเดือน</h1>
-            <p class="text-xs text-muted">ข้อมูลสรุปจากแท็บ Dashboard สรุปยอด &amp; เรทติ้ง ผสานข้อมูลรหัสตัวแทนและเป้าหมาย</p>
+            <p class="text-xs text-muted">ข้อมูลสรุปจากแท็บ Agents และ Dashboard สรุปยอด &amp; เรทติ้ง</p>
           </div>
           <div id="agentsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== VIEW 6: SALES ANALYTICS ==================== -->
+        <section id="view-sales" class="hidden space-y-4">
+          <div class="theme-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold">วิเคราะห์ยอดขาย (Sales Analytics)</h1>
+              <p class="text-xs text-muted">เจาะลึกยอดขายเฉลี่ยต่อออเดอร์ สัดส่วนตามหมวดหมู่ และส่งออกไฟล์ CSV ได้ทันที</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex rounded-xl bg-accent-soft p-1 gap-1" id="salesPeriodBtns">
+                <button data-speriod="week" class="speriod-btn px-3 py-1 rounded-lg text-xs font-semibold btn-accent">รายสัปดาห์</button>
+                <button data-speriod="category" class="speriod-btn px-3 py-1 rounded-lg text-xs font-semibold btn-soft">ตามประเภท</button>
+              </div>
+              <button id="exportOrdersCsvBtn" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="theme-card p-4">
+              <div class="text-xs text-muted">ยอดขายรวมหน้าร้าน (Total Revenue)</div>
+              <div id="salesKpiGross" class="text-2xl font-bold mt-1">฿9,580</div>
+              <div class="text-[11px] text-accent mt-1">ยอดเต็มก่อนหักเรทตัวแทน</div>
+            </div>
+            <div class="theme-card p-4">
+              <div class="text-xs text-muted">จำนวนออเดอร์รวม (Total Orders)</div>
+              <div id="salesKpiOrders" class="text-2xl font-bold mt-1">99</div>
+              <div class="text-[11px] text-muted mt-1">นับทุกรายการในงวดที่เลือก</div>
+            </div>
+            <div class="theme-card p-4">
+              <div class="text-xs text-muted">ยอดเฉลี่ยต่อบิล (Avg Order Value)</div>
+              <div id="salesKpiAov" class="text-2xl font-bold mt-1 text-accent">฿96.8</div>
+              <div class="text-[11px] text-muted mt-1">คำนวณจากยอดขายรวม / ออเดอร์</div>
+            </div>
+            <div class="theme-card p-4">
+              <div class="text-xs text-muted">สัดส่วนส่งร้านสุทธิ (Shop Margin)</div>
+              <div id="salesKpiMargin" class="text-2xl font-bold mt-1 text-emerald-600">68.7%</div>
+              <div class="text-[11px] text-muted mt-1">หลังหักส่วนแบ่งตัวแทนแล้ว</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="theme-card p-5 lg:col-span-2 flex flex-col">
+              <div class="mb-3">
+                <h2 class="font-bold text-sm sm:text-base">กราฟยอดขายและจำนวนออเดอร์</h2>
+                <p class="text-xs text-muted">สลับมุมมองรายสัปดาห์ / ตามประเภทสินค้าได้จากแถบด้านบน</p>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="salesAnalyticsBarChart"></canvas>
+              </div>
+            </div>
+            <div class="theme-card p-5 flex flex-col justify-between">
+              <div>
+                <h2 class="font-bold text-sm sm:text-base">สัดส่วนยอดขายตามประเภท</h2>
+                <p class="text-xs text-muted">กลุ่ม / ปล่อยเอฟ / ขายไอดี</p>
+              </div>
+              <div class="relative h-52 w-full my-2">
+                <canvas id="salesCategoryDonutChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span class="text-[11px] text-muted">รวมสุทธิ</span>
+                  <span id="salesDonutCenter" class="text-lg font-bold text-accent">฿6,582</span>
+                </div>
+              </div>
+              <div id="salesCategoryLegend" class="flex flex-wrap justify-center gap-2 text-[11px] text-muted pt-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: CUSTOMERS & LOYALTY ==================== -->
+        <section id="view-customers" class="hidden space-y-4">
+          <div class="theme-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold">ลูกค้า &amp; สะสมแต้ม (Customers &amp; Loyalty)</h1>
+              <p class="text-xs text-muted">ติดตามยอดซื้อสะสมและแต้มรางวัล (ครบ 9 แต้มแลกรางวัล) เชื่อมตรงกับแท็บ “ลูกค้าและแต้มสะสม”</p>
+            </div>
+            <button id="openCustomerModalBtn" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> เพิ่มลูกค้า / บวกแต้ม
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="theme-card p-4 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">จำนวนลูกค้าทั้งหมด</div>
+                <div id="custKpiCount" class="text-2xl font-bold mt-1">3</div>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+            </div>
+            <div class="theme-card p-4 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">ยอดซื้อสะสมรวม (LTV)</div>
+                <div id="custKpiLtv" class="text-2xl font-bold mt-1 text-accent">฿687</div>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+            </div>
+            <div class="theme-card p-4 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">พร้อมแลกรางวัลแล้ว</div>
+                <div id="custKpiReady" class="text-2xl font-bold mt-1 text-amber-600">1</div>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center"><i data-lucide="gift" class="w-5 h-5"></i></div>
+            </div>
+          </div>
+
+          <div class="theme-card p-5 overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="text-muted border-b border-slate-400/20">
+                  <th class="py-2.5 pr-3 font-medium">ลูกค้า / อีเมล</th>
+                  <th class="py-2.5 px-2 font-medium">Line ID</th>
+                  <th class="py-2.5 px-2 font-medium text-right">ยอดซื้อสะสม</th>
+                  <th class="py-2.5 px-3 font-medium">ความคืบหน้าแต้ม (9 แต้ม/รางวัล)</th>
+                  <th class="py-2.5 px-2 font-medium">สถานะ</th>
+                  <th class="py-2.5 pl-2 font-medium text-right">จัดการแต้ม</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody" class="divide-y divide-slate-400/15"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 8: PROMOTION CALENDAR ==================== -->
+        <section id="view-calendar" class="hidden space-y-4">
+          <div class="theme-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold">ปฏิทินโปรโมชั่น &amp; กิจกรรมร้าน (Calendar)</h1>
+              <p class="text-xs text-muted">เช็กรายการที่จัดโปรอยู่วันนี้และตารางเปิดกลุ่มใหม่ เชื่อมกับแท็บ “ปฏิทินโปรโมชั่น”</p>
+            </div>
+            <button id="openEventModalBtn" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="calendar-plus" class="w-4 h-4"></i> สร้างโปรโมชั่น / กิจกรรม
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+            <!-- Left Active Promos Card -->
+            <div class="theme-card p-4 space-y-3">
+              <h2 class="font-bold text-sm flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-accent"></i> รายการที่จัดโปรอยู่ (วันนี้)
+              </h2>
+              <div id="todayPromosList" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Right Interactive Month Grid -->
+            <div class="theme-card p-4 sm:p-5 lg:col-span-3 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button id="calPrevBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="เดือนก่อน"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                  <button id="calTodayBtn" class="px-3 py-1.5 rounded-xl btn-soft text-xs font-semibold">วันนี้</button>
+                  <button id="calNextBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="เดือนถัดไป"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                </div>
+                <h2 id="calMonthTitle" class="font-bold text-sm sm:text-base">ธันวาคม 2026</h2>
+                <span class="text-[11px] text-muted hidden sm:inline">คลิกปุ่ม + เพื่อเพิ่มโปรใหม่</span>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-muted pb-1">
+                <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+              </div>
+              <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
+            </div>
+          </div>
         </section>
 
       </main>
@@ -770,6 +953,13 @@
             รีเซ็ต
           </button>
         </div>
+        <button id="saveCloudThemeBtn" class="w-full py-2.5 rounded-xl text-xs font-semibold btn-accent flex items-center justify-center gap-1.5 mt-1">
+          <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+          <span id="saveCloudThemeLabel">บันทึกธีมลงบัญชี (ซิงก์ข้ามเครื่อง)</span>
+        </button>
+        <p id="cloudThemeHint" class="text-[11px] text-muted leading-snug">
+          บันทึกลงคอลัมน์ ThemeJSON ในแท็บ Agents ของคุณ • เปิดเครื่องไหนธีมก็มาตามบัญชี
+        </p>
         <div id="savedThemesList" class="flex flex-wrap gap-1.5"></div>
       </div>
 
@@ -963,6 +1153,120 @@
     </div>
   </div>
 
+  <!-- ==================== RULES & CAPTION MODAL ==================== -->
+  <div id="captionModalOverlay" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="theme-card w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="captionModalTitle" class="font-bold text-base">กฎและคำโปรย</h3>
+        <button id="closeCaptionModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="p-3 rounded-2xl bg-accent-soft space-y-1">
+          <div class="font-semibold text-accent">📌 กฎการขายสำหรับตัวแทน</div>
+          <p class="text-xs text-muted leading-relaxed">ห้ามนำไฟล์หรือข้อมูลกลุ่มไปแจกต่อหรือขายต่ำกว่าราคากลางร้านทุกกรณี แจ้งโอนและบันทึกยอดทุกครั้งหลังปิดการขาย</p>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-muted mb-1">คำโปรยพร้อมโพสต์ (ดึงจากคอลัมน์ คำโปรย)</div>
+          <textarea id="captionModalText" rows="4" readonly class="custom-input w-full p-3 rounded-xl text-xs leading-relaxed"></textarea>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button id="copyModalCaptionBtn" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอกคำโปรยทั้งหมด
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD CUSTOMER MODAL ==================== -->
+  <div id="customerModalOverlay" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="theme-card w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4 text-accent"></i> เพิ่มลูกค้า / อัปเดตแต้มสะสม</h3>
+        <button id="closeCustomerModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="addCustomerForm" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs text-muted mb-1">ชื่อลูกค้า / อีเมล</label>
+          <input id="custNameInput" type="text" required placeholder="เช่น cream@gmail.com หรือ คุณครีม" class="custom-input w-full px-3 py-2 rounded-xl" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-muted mb-1">Line ID</label>
+            <input id="custLineInput" type="text" placeholder="เช่น @cream_design" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">ยอดซื้อสะสม (฿)</label>
+            <input id="custSpentInput" type="number" min="0" value="69" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-muted mb-1">แต้มสะสมปัจจุบัน</label>
+            <input id="custPointsInput" type="number" min="0" value="1" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">หมายเหตุ</label>
+            <input id="custNoteInput" type="text" placeholder="ลูกค้าประจำ" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelCustomerBtn" class="px-4 py-2 rounded-xl text-xs font-semibold custom-input">ยกเลิก</button>
+          <button id="submitCustomerBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">บันทึกข้อมูลลูกค้า</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADD CALENDAR EVENT MODAL ==================== -->
+  <div id="eventModalOverlay" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="theme-card w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="calendar-plus" class="w-4 h-4 text-accent"></i> สร้างโปรโมชั่น / กิจกรรมใหม่</h3>
+        <button id="closeEventModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="addEventForm" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs text-muted mb-1">ชื่อโปรโมชั่น / กิจกรรม</label>
+          <input id="evTitleInput" type="text" required placeholder="เช่น โปรเปิดปี 2027 เข้า 2 กลุ่มลด 20฿" class="custom-input w-full px-3 py-2 rounded-xl" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-muted mb-1">ประเภท</label>
+            <select id="evTypeInput" class="custom-input w-full px-3 py-2 rounded-xl">
+              <option value="โปรโมชั่น">โปรโมชั่น</option>
+              <option value="เปิดกลุ่มใหม่">เปิดกลุ่มใหม่</option>
+              <option value="กำหนดส่งงาน">กำหนดส่งงาน</option>
+              <option value="กิจกรรมร้าน">กิจกรรมร้าน</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">กลุ่มที่เข้าร่วม</label>
+            <input id="evGroupInput" type="text" placeholder="ทุกกลุ่ม หรือ Project cyber" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-muted mb-1">วันที่เริ่ม</label>
+            <input id="evStartInput" type="date" required class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">วันที่สิ้นสุด</label>
+            <input id="evEndInput" type="date" required class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-muted mb-1">รายละเอียดเพิ่มเติม</label>
+          <input id="evDetailInput" type="text" placeholder="เงื่อนไขโปรโมชั่น..." class="custom-input w-full px-3 py-2 rounded-xl" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelEventBtn" class="px-4 py-2 rounded-xl text-xs font-semibold custom-input">ยกเลิก</button>
+          <button id="submitEventBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">บันทึกลงปฏิทิน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 translate-y-6 opacity-0 pointer-events-none">
     <div class="theme-card px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2 text-xs sm:text-sm font-medium">
@@ -976,7 +1280,7 @@
     // 1. GROUNDED DATA FROM "เครือ Memphis" (memphis_2027.xlsx)
     // =========================================================================
     // วาง Web App URL จาก Google Apps Script ตรงนี้ได้เลยหากต้องการให้เชื่อมอัตโนมัติทุกครั้งที่เปิดไฟล์
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyZZ_S3dtjGVSQowMYffnuK85LG00LJ5qdur5eerLRPAUkVpYc8OTxFL0lsjzvMiGFtbA/exec';
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbx8rd_VofZvM_dAwL6ZNSEhlDBd8FX0v2Z3K5mcm0-1GMI6TQQoNrdGSrraqCO-5dArWQ/exec';
 
     const apiState = {
       url: DEFAULT_API_URL,
@@ -1058,6 +1362,19 @@
         { date: '2026-01-30', type: 'กลุ่ม', item: 'のび太 โนบิตะ', agent: 'จี้', gross: 59, agentCut: 19, net: 40, note: 'สัปดาห์ที่ 5' },
         { date: '2026-01-29', type: 'กลุ่ม', item: 'Locker ตู้เก็บของ', agent: 'เมล', gross: 69, agentCut: 19, net: 50, note: 'สัปดาห์ที่ 5' },
         { date: '2026-01-28', type: 'ปล่อยเอฟ', item: 'เซ็ตบล็อกมินิมอล Bakery & Cafe', agent: 'เมล', gross: 150, agentCut: 0, net: 180, note: 'เอฟเซ็ตใหญ่' }
+      ],
+      salesPeriod: 'week',
+      calYear: 2026,
+      calMonth: 11, // 0-indexed (11 = ธันวาคม 2026)
+      customers: [
+        { name: 'hlopaxcg@gmail.com', lineId: 'killykung', totalSpent: 50, points: 1, pointsGoal: 9, lastPurchase: '2026-12-28', note: 'ลูกค้ากลุ่มบล็อก' },
+        { name: 'คุณแพรว (ตัวอย่าง)', lineId: 'praew_shop', totalSpent: 387, points: 9, pointsGoal: 9, lastPurchase: '2026-12-29', note: 'ครบ 9 แต้มพร้อมแลก' },
+        { name: 'คุณมินนี่ (ตัวอย่าง)', lineId: 'minnie_art', totalSpent: 250, points: 5, pointsGoal: 9, lastPurchase: '2026-12-30', note: 'สะสมต่อเนื่อง' }
+      ],
+      events: [
+        { title: 'โปรส่งท้ายปี 2026 เข้า 2 กลุ่มลด 20฿', type: 'โปรโมชั่น', startDate: '2026-12-28', endDate: '2026-12-31', groupName: 'ทุกกลุ่ม', detail: 'ใช้ได้เฉพาะลูกค้าใหม่และตัวแทน' },
+        { title: 'เปิดตัวป้ายใหม่ Project cyber', type: 'เปิดกลุ่มใหม่', startDate: '2026-12-30', endDate: '2027-01-05', groupName: 'Project cyber', detail: 'รีโนเวทป้ายกลุ่มใหม่ทั้งหมด' },
+        { title: 'โปรต้อนรับปี 2027 แจกแต้ม x2', type: 'กิจกรรมร้าน', startDate: '2027-01-01', endDate: '2027-01-07', groupName: 'ทุกกลุ่ม', detail: 'ซื้อ 1 กลุ่มรับ 2 แต้มสะสม' }
       ]
     };
 
@@ -1106,10 +1423,40 @@
     let weeklyChartInstance = null;
     let goalChartInstance = null;
 
+    function serializeActiveTheme() {
+      return {
+        name: themeState.name,
+        style: themeState.style,
+        dark: themeState.dark,
+        accent: themeState.accent,
+        bg: themeState.bg,
+        accentBg: themeState.accentBg,
+        secondary: themeState.secondary,
+        text: themeState.text,
+        pattern: themeState.pattern,
+        patternOpacity: themeState.patternOpacity,
+        deco: themeState.deco,
+        decoAnim: themeState.decoAnim,
+        font: themeState.font
+      };
+    }
+
+    function applyThemeSnapshot(t) {
+      if (!t || typeof t !== 'object') return;
+      const keys = ['name','style','dark','accent','bg','accentBg','secondary','text','pattern','patternOpacity','deco','decoAnim','font'];
+      keys.forEach(k => {
+        if (t[k] !== undefined && t[k] !== null && t[k] !== '') {
+          themeState[k] = t[k];
+        }
+      });
+    }
+
     function loadSavedThemes() {
       try {
         const raw = localStorage.getItem('memphis_2027_saved_themes');
         if (raw) themeState.savedThemes = JSON.parse(raw);
+        const activeRaw = localStorage.getItem('memphis_2027_active_theme');
+        if (activeRaw) applyThemeSnapshot(JSON.parse(activeRaw));
       } catch (e) {
         themeState.savedThemes = [];
       }
@@ -1118,6 +1465,12 @@
     function persistSavedThemes() {
       try {
         localStorage.setItem('memphis_2027_saved_themes', JSON.stringify(themeState.savedThemes));
+      } catch (e) {}
+    }
+
+    function persistActiveThemeLocal() {
+      try {
+        localStorage.setItem('memphis_2027_active_theme', JSON.stringify(serializeActiveTheme()));
       } catch (e) {}
     }
 
@@ -1184,6 +1537,7 @@
         btn.classList.toggle('btn-soft', !active);
       });
 
+      persistActiveThemeLocal();
       renderFloatingDecos();
       renderCharts();
     }
@@ -1479,11 +1833,14 @@
               ${quickLinks.length ? `<div class="flex flex-wrap gap-1.5">${quickLinks.join('')}</div>` : ''}
             </div>
 
-            <div class="flex gap-2 pt-1">
+            <div class="flex gap-1.5 pt-1">
+              <button data-view-caption="${encodeURIComponent(caption)}" data-view-title="${encodeURIComponent(item.name)}" class="view-cap-btn px-2.5 py-2 rounded-xl text-xs font-semibold custom-input" title="ดูกฎและคำโปรยเต็ม">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              </button>
               <button data-copy-caption="${encodeURIComponent(caption)}" class="copy-cap-btn flex-1 py-2 rounded-xl text-xs font-semibold btn-soft">
                 <i data-lucide="copy" class="w-3.5 h-3.5 inline mr-1"></i> คัดลอกคำโปรย
               </button>
-              <button data-quick-order="${item.code}" data-quick-type="${isGroups ? 'กลุ่ม' : 'ปล่อยเอฟ'}" class="quick-ord-btn px-3 py-2 rounded-xl text-xs font-semibold btn-accent" title="บันทึกออเดอร์รายการนี้">
+              <button data-quick-order="${item.code}" data-quick-type="${isGroups ? 'กลุ่ม' : 'ปล่อยเอฟ'}" class="quick-ord-btn px-3 py-2 rounded-xl text-xs font-semibold btn-accent" title="สั่งซื้อ / บันทึกออเดอร์">
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
               </button>
             </div>
@@ -1622,10 +1979,182 @@
       }).join('');
     }
 
+    let salesBarChartInstance = null;
+    let salesCatChartInstance = null;
+
+    function renderSalesView() {
+      const gross = state.totals.gross;
+      const net = state.totals.net;
+      const orders = state.totals.orders;
+      const aov = orders > 0 ? (gross / orders).toFixed(1) : '0';
+      const margin = gross > 0 ? ((net / gross) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('salesKpiGross').textContent = formatBaht(gross);
+      document.getElementById('salesKpiOrders').textContent = orders;
+      document.getElementById('salesKpiAov').textContent = '฿' + Number(aov).toLocaleString();
+      document.getElementById('salesKpiMargin').textContent = margin + '%';
+      document.getElementById('salesDonutCenter').textContent = formatBaht(net);
+
+      document.querySelectorAll('.speriod-btn').forEach(b => {
+        const active = b.dataset.speriod === state.salesPeriod;
+        b.classList.toggle('btn-accent', active);
+        b.classList.toggle('btn-soft', !active);
+      });
+
+      if (typeof Chart === 'undefined') return;
+      const textColor = themeState.dark ? '#CFE3DA' : '#475569';
+      const gridColor = themeState.dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)';
+
+      const barCtx = document.getElementById('salesAnalyticsBarChart');
+      if (barCtx) {
+        if (salesBarChartInstance) salesBarChartInstance.destroy();
+        const isWeek = state.salesPeriod === 'week';
+        const labels = isWeek ? state.weeklySales.map(w => w.label) : ['กลุ่ม', 'ปล่อยเอฟ', 'ขายไอดี'];
+        const dataVals = isWeek
+          ? state.weeklySales.map(w => w.gross)
+          : [state.totals.byType['กลุ่ม'] || 0, state.totals.byType['ปล่อยเอฟ'] || 0, state.totals.byType['ขายไอดี'] || 0];
+        salesBarChartInstance = new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: isWeek ? 'ยอดขายเต็ม (฿)' : 'จำนวนออเดอร์',
+              data: dataVals,
+              backgroundColor: themeState.accent,
+              borderRadius: 10
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textColor } } },
+            scales: {
+              x: { ticks: { color: textColor }, grid: { display: false } },
+              y: { ticks: { color: textColor }, grid: { color: gridColor } }
+            }
+          }
+        });
+      }
+
+      const catCtx = document.getElementById('salesCategoryDonutChart');
+      if (catCtx) {
+        if (salesCatChartInstance) salesCatChartInstance.destroy();
+        const cVals = [
+          state.totals.byType['กลุ่ม'] || 0,
+          state.totals.byType['ปล่อยเอฟ'] || 0,
+          state.totals.byType['ขายไอดี'] || 0
+        ];
+        const colors = [themeState.accent, themeState.secondary, '#E6C27A'];
+        salesCatChartInstance = new Chart(catCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['กลุ่ม', 'ปล่อยเอฟ', 'ขายไอดี'],
+            datasets: [{ data: cVals, backgroundColor: colors, borderWidth: 0 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } }
+        });
+        document.getElementById('salesCategoryLegend').innerHTML = ['กลุ่ม', 'ปล่อยเอฟ', 'ขายไอดี'].map((lb, idx) =>
+          `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:${colors[idx]}"></span>${lb}: ${cVals[idx]}</span>`
+        ).join('');
+      }
+    }
+
+    function renderCustomersView() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const list = state.customers.filter(c => !q || c.name.toLowerCase().includes(q) || (c.lineId || '').toLowerCase().includes(q));
+      const totalLtv = state.customers.reduce((s, c) => s + (Number(c.totalSpent) || 0), 0);
+      const readyCount = state.customers.filter(c => c.points >= (c.pointsGoal || 9)).length;
+
+      document.getElementById('custKpiCount').textContent = state.customers.length;
+      document.getElementById('custKpiLtv').textContent = formatBaht(totalLtv);
+      document.getElementById('custKpiReady').textContent = readyCount;
+
+      document.getElementById('customersTableBody').innerHTML = list.map((c, idx) => {
+        const goal = c.pointsGoal || 9;
+        const pct = Math.min(100, Math.round((c.points / goal) * 100));
+        const ready = c.points >= goal;
+        return `
+          <tr class="hover:bg-slate-400/5">
+            <td class="py-3 pr-3 font-medium">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full btn-accent text-xs font-bold flex items-center justify-center shrink-0">${(c.name || '?').slice(0, 1).toUpperCase()}</span>
+                <div>
+                  <div>${c.name}</div>
+                  <div class="text-[11px] text-muted">${c.note || '-'}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-2 text-muted">${c.lineId || '-'}</td>
+            <td class="py-3 px-2 text-right font-bold text-accent">${formatBaht(c.totalSpent)}</td>
+            <td class="py-3 px-3 min-w-[160px]">
+              <div class="flex justify-between text-[11px] mb-1">
+                <span>แต้มรวม: <strong>${c.points}</strong></span>
+                <span class="text-muted">${c.points}/${goal}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-accent-soft overflow-hidden">
+                <div class="h-full rounded-full" style="width:${pct}%; background:${ready ? '#10B981' : themeState.accent}"></div>
+              </div>
+            </td>
+            <td class="py-3 px-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${ready ? 'bg-emerald-500/15 text-emerald-600' : 'bg-accent-soft text-accent'}">
+                ${ready ? '🎁 พร้อมแลกรางวัล' : 'กำลังสะสม'}
+              </span>
+            </td>
+            <td class="py-3 pl-2 text-right whitespace-nowrap">
+              <button data-cust-idx="${idx}" data-cust-act="add" class="cust-pt-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold btn-soft">+1 แต้ม</button>
+              ${ready ? `<button data-cust-idx="${idx}" data-cust-act="redeem" class="cust-pt-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold btn-accent ml-1">แลกรางวัล</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="6" class="py-6 text-center text-muted">ยังไม่มีข้อมูลลูกค้า</td></tr>`;
+    }
+
+    function renderCalendarView() {
+      const monthNamesTh = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+      document.getElementById('calMonthTitle').textContent = `${monthNamesTh[state.calMonth]} ${state.calYear}`;
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const activeToday = state.events.filter(ev => ev.startDate <= todayStr && (ev.endDate || ev.startDate) >= todayStr);
+      document.getElementById('todayPromosList').innerHTML = activeToday.length
+        ? activeToday.map(ev => `
+            <div class="p-3 rounded-2xl bg-accent-soft space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full btn-accent">${ev.type}</span>
+                <span class="text-[10px] text-muted">${ev.startDate.slice(5)} ถึง ${(ev.endDate || ev.startDate).slice(5)}</span>
+              </div>
+              <div class="text-xs font-bold">${ev.title}</div>
+              <div class="text-[11px] text-muted">${ev.groupName ? 'กลุ่ม: ' + ev.groupName : ''} ${ev.detail ? '• ' + ev.detail : ''}</div>
+            </div>
+          `).join('')
+        : `<div class="p-4 rounded-2xl bg-accent-soft text-center text-xs text-muted">ยังไม่มีโปรโมชั่นในวันนี้</div>`;
+
+      const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
+      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) cells.push('<div class="min-h-[72px] rounded-xl opacity-20"></div>');
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(state.calMonth + 1).padStart(2, '0');
+        const dd = String(d).padStart(2, '0');
+        const iso = `${state.calYear}-${mm}-${dd}`;
+        const isToday = iso === todayStr;
+        const dayEvents = state.events.filter(ev => ev.startDate <= iso && (ev.endDate || ev.startDate) >= iso);
+        cells.push(`
+          <div class="min-h-[76px] p-1.5 rounded-xl custom-input flex flex-col gap-1 ${isToday ? 'ring-2 ring-emerald-500' : ''}">
+            <div class="text-[11px] font-bold ${isToday ? 'text-accent' : 'text-muted'}">${d}</div>
+            ${dayEvents.slice(0, 2).map(ev => `<div class="text-[10px] px-1.5 py-0.5 rounded-md btn-accent truncate" title="${ev.title}">${ev.title}</div>`).join('')}
+            ${dayEvents.length > 2 ? `<div class="text-[10px] text-muted">+${dayEvents.length - 2} อื่นๆ</div>` : ''}
+          </div>
+        `);
+      }
+      document.getElementById('calendarDaysGrid').innerHTML = cells.join('');
+    }
+
     function switchView(viewName) {
       state.currentView = viewName;
-      ['home', 'store', 'projects', 'orders', 'agents'].forEach(v => {
-        document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+      ['home', 'store', 'projects', 'orders', 'agents', 'sales', 'customers', 'calendar'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== viewName);
       });
       document.querySelectorAll('[data-view]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === viewName);
@@ -1639,6 +2168,9 @@
       else if (state.currentView === 'projects') renderProjects();
       else if (state.currentView === 'orders') renderOrdersView();
       else if (state.currentView === 'agents') renderAgentsView();
+      else if (state.currentView === 'sales') renderSalesView();
+      else if (state.currentView === 'customers') renderCustomersView();
+      else if (state.currentView === 'calendar') renderCalendarView();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1782,6 +2314,13 @@
           previewUrl: f.previewUrl || '',
           deliveryUrl: f.deliveryUrl || ''
         }));
+      }
+
+      if (Array.isArray(payload.customers)) {
+        state.customers = payload.customers;
+      }
+      if (Array.isArray(payload.events)) {
+        state.events = payload.events;
       }
 
       // Map Agent Leaderboard
@@ -2064,6 +2603,35 @@
         }
       });
 
+      // Cloud Theme Sync to Agents!H (ThemeJSON)
+      document.getElementById('saveCloudThemeBtn').addEventListener('click', async () => {
+        if (!apiState.connected || !apiState.agent) {
+          showToast('กรุณาล็อกอินเชื่อมชีตจริงก่อน เพื่อบันทึกธีมลงบัญชี');
+          openLoginModal();
+          return;
+        }
+        const btn = document.getElementById('saveCloudThemeBtn');
+        const lbl = document.getElementById('saveCloudThemeLabel');
+        btn.disabled = true;
+        lbl.textContent = 'กำลังบันทึกธีมลงแท็บ Agents...';
+        try {
+          const snapshot = serializeActiveTheme();
+          await callAppsScriptPost({
+            action: 'saveTheme',
+            agentCode: apiState.agent.code,
+            password: apiState.password,
+            theme: snapshot
+          });
+          apiState.agent.theme = snapshot;
+          showToast(`บันทึกธีมลงบัญชี ${apiState.agent.nickname} (${apiState.agent.code}) เรียบร้อย!`);
+        } catch (err) {
+          showToast('บันทึกธีมไม่สำเร็จ: ' + (err.message || 'กรุณาลองใหม่'));
+        } finally {
+          btn.disabled = false;
+          lbl.textContent = 'บันทึกธีมลงบัญชี (ซิงก์ข้ามเครื่อง)';
+        }
+      });
+
       document.getElementById('resetThemeBtn').addEventListener('click', () => {
         const def = PRESETS[0];
         Object.assign(themeState, {
@@ -2117,7 +2685,13 @@
       document.getElementById('storeGrid').addEventListener('click', e => {
         const copyBtn = e.target.closest('.copy-cap-btn');
         const ordBtn = e.target.closest('.quick-ord-btn');
-        if (copyBtn) {
+        const viewCapBtn = e.target.closest('.view-cap-btn');
+        if (viewCapBtn) {
+          document.getElementById('captionModalTitle').textContent = 'กฎและคำโปรย • ' + decodeURIComponent(viewCapBtn.dataset.viewTitle);
+          document.getElementById('captionModalText').value = decodeURIComponent(viewCapBtn.dataset.viewCaption);
+          const m = document.getElementById('captionModalOverlay');
+          m.classList.remove('hidden'); m.classList.add('flex');
+        } else if (copyBtn) {
           copyTextSafe(decodeURIComponent(copyBtn.dataset.copyCaption));
         } else if (ordBtn) {
           openOrderModal(ordBtn.dataset.quickType, ordBtn.dataset.quickOrder);
@@ -2219,9 +2793,14 @@
           apiState.agent = res.agent;
           apiState.password = password;
           saveApiConfig(url, identifier);
+          if (res.agent && res.agent.theme) {
+            applyThemeSnapshot(res.agent.theme);
+            applyTheme();
+          }
           applyLivePayload(res.data, res.agent);
           closeLoginModal();
-          showToast(`ยินดีต้อนรับ ${res.agent.nickname} (${res.agent.code}) • ซิงก์ชีตสำเร็จ!`);
+          const themeMsg = (res.agent && res.agent.theme) ? ' + โหลดธีมประจำบัญชีแล้ว' : '';
+          showToast(`ยินดีต้อนรับ ${res.agent.nickname} (${res.agent.code})${themeMsg}`);
         } catch (err) {
           errBox.textContent = err.message || 'ไม่สามารถเชื่อมต่อกับ Apps Script ได้';
           errBox.classList.remove('hidden');
@@ -2339,6 +2918,137 @@
         closeOrderModal();
         renderActiveView();
         showToast(`บันทึกออเดอร์ "${item.name}" สำเร็จ (+฿${net} ส่งร้าน • โหมดทดลอง)`);
+      });
+
+      // Rules & Caption Modal
+      document.getElementById('closeCaptionModalBtn').addEventListener('click', () => {
+        const m = document.getElementById('captionModalOverlay');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('copyModalCaptionBtn').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('captionModalText').value);
+      });
+
+      // Sales View period toggle & Export CSV
+      document.getElementById('salesPeriodBtns').addEventListener('click', e => {
+        const btn = e.target.closest('.speriod-btn');
+        if (!btn) return;
+        state.salesPeriod = btn.dataset.speriod;
+        renderSalesView();
+      });
+      document.getElementById('exportOrdersCsvBtn').addEventListener('click', () => {
+        const header = ['วันที่','ประเภท','รายการ','ตัวแทน','ราคาเต็ม','เรทตัวแทน','ส่งร้านสุทธิ','หมายเหตุ'];
+        const rows = state.orders.map(o => [o.date, o.type, o.item, o.agent, o.gross, o.agentCut, o.net, o.note].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+        const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `memphis_sales_${apiState.selectedMonth}.csv`;
+        a.click();
+        showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อย!');
+      });
+
+      // Customers Modal & Point Actions
+      const openCustModal = () => { const m = document.getElementById('customerModalOverlay'); m.classList.remove('hidden'); m.classList.add('flex'); };
+      const closeCustModal = () => { const m = document.getElementById('customerModalOverlay'); m.classList.add('hidden'); m.classList.remove('flex'); };
+      document.getElementById('openCustomerModalBtn').addEventListener('click', openCustModal);
+      document.getElementById('closeCustomerModalBtn').addEventListener('click', closeCustModal);
+      document.getElementById('cancelCustomerBtn').addEventListener('click', closeCustModal);
+
+      document.getElementById('addCustomerForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const cust = {
+          name: document.getElementById('custNameInput').value.trim(),
+          lineId: document.getElementById('custLineInput').value.trim(),
+          totalSpent: Number(document.getElementById('custSpentInput').value) || 0,
+          points: Number(document.getElementById('custPointsInput').value) || 0,
+          pointsGoal: 9,
+          lastPurchase: new Date().toISOString().slice(0, 10),
+          note: document.getElementById('custNoteInput').value.trim()
+        };
+        if (apiState.connected && apiState.agent) {
+          try {
+            await callAppsScriptPost({ action: 'saveCustomer', agentCode: apiState.agent.code, password: apiState.password, customer: cust });
+          } catch (err) {
+            showToast('ซิงก์ลงชีตไม่สำเร็จ: ' + err.message);
+            return;
+          }
+        }
+        const ex = state.customers.find(c => c.name.toLowerCase() === cust.name.toLowerCase());
+        if (ex) Object.assign(ex, cust); else state.customers.unshift(cust);
+        document.getElementById('addCustomerForm').reset();
+        closeCustModal();
+        renderCustomersView();
+        showToast(`บันทึกข้อมูลลูกค้า "${cust.name}" เรียบร้อย!`);
+      });
+
+      document.getElementById('customersTableBody').addEventListener('click', async e => {
+        const btn = e.target.closest('.cust-pt-btn');
+        if (!btn) return;
+        const c = state.customers[Number(btn.dataset.custIdx)];
+        if (!c) return;
+        if (btn.dataset.custAct === 'add') c.points += 1;
+        else if (btn.dataset.custAct === 'redeem') c.points = Math.max(0, c.points - (c.pointsGoal || 9));
+        if (apiState.connected && apiState.agent) {
+          try {
+            await callAppsScriptPost({ action: 'saveCustomer', agentCode: apiState.agent.code, password: apiState.password, customer: c });
+          } catch (err) {}
+        }
+        renderCustomersView();
+        showToast(btn.dataset.custAct === 'redeem' ? `แลกรางวัลให้ ${c.name} เรียบร้อย!` : `บวก +1 แต้มให้ ${c.name} แล้ว`);
+      });
+
+      // Calendar Nav & Add Event Modal
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        state.calMonth -= 1;
+        if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }
+        renderCalendarView();
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        state.calMonth += 1;
+        if (state.calMonth > 11) { state.calMonth = 0; state.calYear += 1; }
+        renderCalendarView();
+      });
+      document.getElementById('calTodayBtn').addEventListener('click', () => {
+        const now = new Date();
+        state.calYear = now.getFullYear();
+        state.calMonth = now.getMonth();
+        renderCalendarView();
+      });
+      const openEvModal = () => {
+        const today = new Date().toISOString().slice(0, 10);
+        if (!document.getElementById('evStartInput').value) document.getElementById('evStartInput').value = today;
+        if (!document.getElementById('evEndInput').value) document.getElementById('evEndInput').value = today;
+        const m = document.getElementById('eventModalOverlay'); m.classList.remove('hidden'); m.classList.add('flex');
+      };
+      const closeEvModal = () => { const m = document.getElementById('eventModalOverlay'); m.classList.add('hidden'); m.classList.remove('flex'); };
+      document.getElementById('openEventModalBtn').addEventListener('click', openEvModal);
+      document.getElementById('closeEventModalBtn').addEventListener('click', closeEvModal);
+      document.getElementById('cancelEventBtn').addEventListener('click', closeEvModal);
+
+      document.getElementById('addEventForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const ev = {
+          title: document.getElementById('evTitleInput').value.trim(),
+          type: document.getElementById('evTypeInput').value,
+          groupName: document.getElementById('evGroupInput').value.trim(),
+          startDate: document.getElementById('evStartInput').value,
+          endDate: document.getElementById('evEndInput').value,
+          detail: document.getElementById('evDetailInput').value.trim()
+        };
+        if (apiState.connected && apiState.agent) {
+          try {
+            await callAppsScriptPost({ action: 'addEvent', agentCode: apiState.agent.code, password: apiState.password, event: ev });
+          } catch (err) {
+            showToast('บันทึกลงปฏิทินไม่สำเร็จ: ' + err.message);
+            return;
+          }
+        }
+        state.events.unshift(ev);
+        document.getElementById('addEventForm').reset();
+        closeEvModal();
+        renderCalendarView();
+        showToast(`เพิ่มกิจกรรม "${ev.title}" ลงปฏิทินแล้ว!`);
       });
     }
 
