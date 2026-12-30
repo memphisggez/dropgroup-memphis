@@ -337,6 +337,13 @@
               <i data-lucide="wand-2" class="w-3.5 h-3.5 inline mr-1"></i> เปิดหน้าต่างแต่งธีม
             </button>
           </div>
+          <div id="sidebarProfileCard" class="flex items-center gap-2.5 px-2.5 py-2 rounded-2xl bg-accent-soft/70">
+            <div id="sidebarAvatarSlot" class="shrink-0"></div>
+            <div class="min-w-0 flex-1">
+              <div id="sidebarProfileName" class="text-xs font-bold truncate">เมล (AG01)</div>
+              <div id="sidebarProfileRole" class="text-[11px] text-muted truncate">ตัวแทนแมวดำ</div>
+            </div>
+          </div>
           <button id="sidebarApiStatusBtn" type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-slate-400/10 transition text-xs text-muted text-left">
             <span id="sidebarDbLabel" class="truncate">ฐานข้อมูล: โหมดทดลอง</span>
             <span id="sidebarDbBadge" class="inline-flex items-center gap-1 text-amber-600 font-medium shrink-0">
@@ -379,8 +386,8 @@
             </select>
 
             <!-- Login / API Sync Button -->
-            <button id="openLoginModalBtn" class="btn-soft px-2.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5" title="เข้าสู่ระบบตัวแทน & เชื่อมต่อ Google Sheets">
-              <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <button id="openLoginModalBtn" class="btn-soft px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-2" title="เข้าสู่ระบบตัวแทน & เชื่อมต่อ Google Sheets">
+              <span id="topbarAvatarSlot" class="shrink-0 flex items-center"></span>
               <span id="loginBtnLabel" class="hidden xl:inline">ล็อกอินชีตจริง</span>
             </button>
 
@@ -447,17 +454,23 @@
           <!-- Welcome Hero Card -->
           <div class="theme-card p-5 sm:p-6 relative overflow-hidden">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-              <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-semibold mb-2">
-                  <i data-lucide="leaf" class="w-3.5 h-3.5"></i>
-                  <span id="activeStyleBadge">Glassmorphism • Mint Peach 2027</span>
+              <div class="flex items-center gap-4 min-w-0">
+                <div id="heroAvatarSlot" class="shrink-0"></div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-[11px] font-semibold">
+                      <i data-lucide="leaf" class="w-3 h-3"></i>
+                      <span id="activeStyleBadge">Glassmorphism • Mint Peach 2027</span>
+                    </div>
+                    <span id="heroAgentRole" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-500/10 text-muted">ตัวแทนแมวดำ</span>
+                  </div>
+                  <h1 class="text-xl sm:text-2xl font-bold leading-snug truncate">
+                    ยินดีต้อนรับกลับมา, <span id="heroAgentName" class="text-accent">เมล (AG01)</span>
+                  </h1>
+                  <p id="heroSubtitle" class="text-xs sm:text-sm text-muted mt-1">
+                    ภาพรวมยอดขายและคลังงานจากชีต <strong>เครือ Memphis</strong> • โหมดข้อมูลตัวอย่าง (กด “ล็อกอินชีตจริง” เพื่อซิงก์สด)
+                  </p>
                 </div>
-                <h1 class="text-xl sm:text-2xl font-bold leading-snug">
-                  ยินดีต้อนรับกลับมา, <span id="heroAgentName" class="text-accent">เมล (AG01)</span>
-                </h1>
-                <p id="heroSubtitle" class="text-xs sm:text-sm text-muted mt-1">
-                  ภาพรวมยอดขายและคลังงานจากชีต <strong>เครือ Memphis</strong> • โหมดข้อมูลตัวอย่าง (กด “ล็อกอินชีตจริง” เพื่อซิงก์สด)
-                </p>
               </div>
               <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
                 <div class="px-3.5 py-2.5 rounded-2xl bg-accent-soft text-center">
@@ -1113,6 +1126,18 @@
         </button>
       </div>
 
+      <!-- Live Agent Profile Preview on Login -->
+      <div class="p-3.5 rounded-2xl bg-accent-soft/80 flex items-center gap-3.5">
+        <div id="loginPreviewAvatar" class="shrink-0"></div>
+        <div class="min-w-0 flex-1">
+          <div id="loginPreviewName" class="font-bold text-sm truncate">เลือกบัญชีตัวแทนหรือพิมพ์รหัส</div>
+          <div id="loginPreviewRole" class="text-[11px] text-muted truncate">รูปโปรไฟล์จะดึงอัตโนมัติจากแท็บ Agents</div>
+        </div>
+      </div>
+
+      <!-- Quick Select Agent Avatars -->
+      <div id="loginAgentChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
       <form id="agentLoginForm" class="space-y-3 text-xs sm:text-sm">
         <div>
           <label class="block text-xs font-medium text-muted mb-1">Web App URL (Google Apps Script)</label>
@@ -1132,11 +1157,14 @@
         <div id="loginErrorBox" class="hidden p-2.5 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-medium"></div>
 
         <div id="loggedInSummaryBox" class="hidden p-3 rounded-2xl bg-emerald-500/15 text-emerald-700 text-xs flex items-center justify-between gap-2">
-          <div>
-            <div class="font-bold" id="loggedInAgentTitle">เชื่อมต่อแล้ว</div>
-            <div class="text-[11px] opacity-80">พร้อมดึงข้อมูลจริงและบันทึกยอดลงชีต “บันทึกรายรับ”</div>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="loggedInAvatarSlot" class="shrink-0"></div>
+            <div class="min-w-0">
+              <div class="font-bold truncate" id="loggedInAgentTitle">เชื่อมต่อแล้ว</div>
+              <div class="text-[11px] opacity-80">พร้อมดึงข้อมูลจริงและบันทึกยอดลงชีต “บันทึกรายรับ”</div>
+            </div>
           </div>
-          <button type="button" id="logoutAgentBtn" class="px-3 py-1.5 rounded-xl bg-white/80 text-rose-600 font-semibold text-xs hover:bg-white">
+          <button type="button" id="logoutAgentBtn" class="px-3 py-1.5 rounded-xl bg-white/80 text-rose-600 font-semibold text-xs hover:bg-white shrink-0">
             ออกจากระบบ
           </button>
         </div>
@@ -1280,7 +1308,7 @@
     // 1. GROUNDED DATA FROM "เครือ Memphis" (memphis_2027.xlsx)
     // =========================================================================
     // วาง Web App URL จาก Google Apps Script ตรงนี้ได้เลยหากต้องการให้เชื่อมอัตโนมัติทุกครั้งที่เปิดไฟล์
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbx8rd_VofZvM_dAwL6ZNSEhlDBd8FX0v2Z3K5mcm0-1GMI6TQQoNrdGSrraqCO-5dArWQ/exec';
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyIqsgs3CAhFfsr0odtAB-y_5Fur5qlbgNQLUd1ymN9OBnJEWufdGE_8T5L_8WbIJkvbQ/exec';
 
     const apiState = {
       url: DEFAULT_API_URL,
@@ -1314,11 +1342,11 @@
         { label: 'สัปดาห์ 5', gross: 583, net: 414, orders: 7 }
       ],
       agents: [
-        { id: 'AG01', name: 'เมล', role: 'ตัวแทนแมวดำ', net: 2599, orders: 45, target: 600, color: '#3B8B6C' },
-        { id: 'AG00', name: 'คิว', role: 'ADMINISTRATOR', net: 1582, orders: 10, target: 100, color: '#E6C27A' },
-        { id: 'AG02', name: 'จี้', role: 'ตัวแทนแอคบิน', net: 920, orders: 16, target: 600, color: '#E08E9B' },
-        { id: 'AG03', name: 'มิ้น', role: 'ตัวแทนจำหน่าย', net: 0, orders: 0, target: 600, color: '#88C9A1' },
-        { id: '-', name: 'อื่นๆ', role: 'ช่องทางทั่วไป', net: 1481, orders: 28, target: 1000, color: '#94A3B8' }
+        { id: 'AG01', name: 'เมล', role: 'ตัวแทนแมวดำ', net: 2599, orders: 45, target: 600, color: '#3B8B6C', avatarUrl: 'https://drive.google.com/file/d/1WUD1UAnvwjsir_nXW9XDvruNOMT_Cmh4/view?usp=drive_link' },
+        { id: 'AG00', name: 'คิว', role: 'ADMINISTRATOR', net: 1582, orders: 10, target: 100, color: '#E6C27A', avatarUrl: 'https://drive.google.com/file/d/1qwPGkxKn-CtI1joQT-Q-LAZpfkeKW22X/view?usp=sharing' },
+        { id: 'AG02', name: 'จี้', role: 'ตัวแทนแอคบิน', net: 920, orders: 16, target: 600, color: '#E08E9B', avatarUrl: 'https://drive.google.com/file/d/1u57VCrXbXCNhLybHA3qwtZq4ULQVag41/view?usp=drive_link' },
+        { id: 'AG03', name: 'มิ้น', role: 'ตัวแทนจำหน่าย', net: 0, orders: 0, target: 600, color: '#88C9A1', avatarUrl: 'https://drive.google.com/file/d/1IbQb1ke5fnuwz2i9Eo-EjzoKJZXLFdY_/view?usp=sharing' },
+        { id: '-', name: 'อื่นๆ', role: 'ช่องทางทั่วไป', net: 1481, orders: 28, target: 1000, color: '#94A3B8', avatarUrl: '' }
       ],
       topGroups: [
         { rank: 1, name: 'Game dog', orders: 15, net: 1128, badge: '⭐⭐⭐⭐⭐ ยอดฮิตอันดับ 1' },
@@ -1682,8 +1710,138 @@
       return '฿' + Number(n || 0).toLocaleString();
     }
 
+    function extractDriveFileId(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1) return m1[1];
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2) return m2[1];
+      return '';
+    }
+
+    function toDriveAvatarUrl(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      const id = extractDriveFileId(s);
+      if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w400`;
+      return s;
+    }
+
+    function getFallbackDriveUrl(url) {
+      const id = extractDriveFileId(url);
+      return id ? `https://lh3.googleusercontent.com/d/${id}=s400` : '';
+    }
+
+    window.handleAvatarError = function(img) {
+      const fb = img.dataset.fallback || '';
+      if (fb && img.dataset.triedFallback !== '1') {
+        img.dataset.triedFallback = '1';
+        img.src = fb;
+        return;
+      }
+      img.style.display = 'none';
+      const next = img.nextElementSibling;
+      if (next) next.classList.remove('hidden');
+    };
+
+    function renderAvatarHtml(agent, sizeClass = 'w-10 h-10', textClass = 'text-xs') {
+      const ag = agent || { name: '?', color: '#3B8B6C', avatarUrl: '' };
+      const label = String(ag.name || ag.nickname || '?').trim();
+      const initials = label.slice(0, 2);
+      const src = toDriveAvatarUrl(ag.avatarUrl || '');
+      const fb = getFallbackDriveUrl(ag.avatarUrl || '');
+      const bg = ag.color || themeState.accent || '#3B8B6C';
+      if (src) {
+        return `
+          <div class="relative ${sizeClass} rounded-full overflow-hidden ring-2 ring-white/70 shadow-sm shrink-0 bg-accent-soft flex items-center justify-center">
+            <img src="${src}" data-fallback="${fb}" alt="${label}" referrerpolicy="no-referrer"
+              onerror="window.handleAvatarError(this)"
+              class="w-full h-full object-cover" />
+            <span class="hidden w-full h-full flex items-center justify-center font-bold text-white ${textClass}" style="background:${bg}">${initials}</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="${sizeClass} rounded-full flex items-center justify-center font-bold text-white shadow-sm shrink-0 ${textClass}" style="background:${bg}">
+          ${initials}
+        </div>
+      `;
+    }
+
+    function getActiveAgentObj() {
+      const found = state.agents.find(a => a.id === state.activeAgentId) || state.agents[0];
+      if (apiState.connected && apiState.agent && found && found.id === apiState.agent.code) {
+        return {
+          ...found,
+          avatarUrl: apiState.agent.avatarUrl || found.avatarUrl || '',
+          role: apiState.agent.note || found.role
+        };
+      }
+      return found;
+    }
+
+    function renderProfileChrome() {
+      const ag = getActiveAgentObj();
+      if (!ag) return;
+      const sideAv = document.getElementById('sidebarAvatarSlot');
+      const sideName = document.getElementById('sidebarProfileName');
+      const sideRole = document.getElementById('sidebarProfileRole');
+      const topAv = document.getElementById('topbarAvatarSlot');
+      if (sideAv) sideAv.innerHTML = renderAvatarHtml(ag, 'w-9 h-9', 'text-xs');
+      if (sideName) sideName.textContent = `${ag.name} (${ag.id})`;
+      if (sideRole) sideRole.textContent = ag.role || 'ตัวแทนจำหน่าย';
+      if (topAv) topAv.innerHTML = renderAvatarHtml(ag, 'w-6 h-6', 'text-[10px]');
+    }
+
+    function updateLoginPreview(queryVal) {
+      const q = String(queryVal || '').trim().toLowerCase();
+      let matched = null;
+      if (q) {
+        matched = state.agents.find(a => a.id !== '-' && (a.id.toLowerCase() === q || a.name.toLowerCase() === q || a.name.toLowerCase().includes(q)));
+      }
+      if (!matched) matched = getActiveAgentObj();
+      const avEl = document.getElementById('loginPreviewAvatar');
+      const nameEl = document.getElementById('loginPreviewName');
+      const roleEl = document.getElementById('loginPreviewRole');
+      if (avEl) avEl.innerHTML = renderAvatarHtml(matched, 'w-14 h-14', 'text-base');
+      if (nameEl) nameEl.textContent = matched ? `${matched.name} (${matched.id})` : 'เลือกบัญชีตัวแทนหรือพิมพ์รหัส';
+      if (roleEl) roleEl.textContent = matched ? `${matched.role || 'ตัวแทนจำหน่าย'} • เป้าเดือนละ ${formatBaht(matched.target)}` : 'รูปโปรไฟล์จะดึงอัตโนมัติจากแท็บ Agents';
+
+      document.querySelectorAll('.login-agent-chip').forEach(btn => {
+        const isSel = matched && btn.dataset.agentCode === matched.id;
+        btn.classList.toggle('btn-accent', isSel);
+        btn.classList.toggle('btn-soft', !isSel);
+      });
+    }
+
+    function renderLoginAgentChips() {
+      const wrap = document.getElementById('loginAgentChips');
+      if (!wrap) return;
+      const realAgents = state.agents.filter(a => a.id !== '-');
+      wrap.innerHTML = realAgents.map(a => `
+        <button type="button" data-agent-code="${a.id}" class="login-agent-chip btn-soft pl-1.5 pr-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition">
+          ${renderAvatarHtml(a, 'w-6 h-6', 'text-[10px]')}
+          <span>${a.name}</span>
+        </button>
+      `).join('');
+      wrap.querySelectorAll('.login-agent-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.agentCode;
+          const idInput = document.getElementById('loginIdInput');
+          if (idInput) idInput.value = code;
+          updateLoginPreview(code);
+        });
+      });
+    }
+
     function renderHome() {
-      const ag = state.agents.find(a => a.id === state.activeAgentId) || state.agents[0];
+      const ag = getActiveAgentObj();
+      renderProfileChrome();
+      const heroAv = document.getElementById('heroAvatarSlot');
+      if (heroAv) heroAv.innerHTML = renderAvatarHtml(ag, 'w-14 h-14 sm:w-16 sm:h-16', 'text-lg');
+      const heroRole = document.getElementById('heroAgentRole');
+      if (heroRole) heroRole.textContent = ag.role || 'ตัวแทนจำหน่าย';
       document.getElementById('heroAgentName').textContent = `${ag.name} (${ag.id})`;
       document.getElementById('heroAgentNet').textContent = formatBaht(ag.net);
       document.getElementById('heroAgentOrders').textContent = ag.orders;
@@ -1706,7 +1864,8 @@
           <div class="space-y-1">
             <div class="flex items-center justify-between text-xs sm:text-sm">
               <div class="flex items-center gap-2 font-medium">
-                <span class="w-6 h-6 rounded-full bg-accent-soft text-accent text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                <span class="w-5 h-5 rounded-full bg-accent-soft text-accent text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                ${renderAvatarHtml(a, 'w-7 h-7', 'text-[10px]')}
                 <span>${a.name}</span>
                 <span class="text-[11px] text-muted hidden sm:inline">(${a.role})</span>
               </div>
@@ -1937,9 +2096,7 @@
           <div class="theme-card p-5 space-y-3 ${isMe ? 'ring-2 ring-emerald-500/40' : ''}">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl btn-accent flex items-center justify-center font-bold text-sm">
-                  ${a.name.slice(0, 2)}
-                </div>
+                ${renderAvatarHtml(a, 'w-12 h-12', 'text-sm')}
                 <div>
                   <div class="font-bold text-base">${a.name} <span class="text-xs font-normal text-muted">(${a.id})</span></div>
                   <div class="text-xs text-muted">${a.role}</div>
@@ -2326,15 +2483,21 @@
       // Map Agent Leaderboard
       const palette = ['#3B8B6C', '#E6C27A', '#E08E9B', '#88C9A1', '#94A3B8'];
       if (Array.isArray(payload.agentLeaderboard) && payload.agentLeaderboard.length) {
-        state.agents = payload.agentLeaderboard.map((a, idx) => ({
-          id: a.code || '-',
-          name: a.nickname,
-          role: a.code === 'AG00' ? 'ADMINISTRATOR' : (a.code === '-' ? 'ช่องทางทั่วไป' : 'ตัวแทนจำหน่าย'),
-          net: Number(a.netShopRevenue) || 0,
-          orders: Number(a.orderCount) || 0,
-          target: Number(a.target) || 600,
-          color: palette[idx % palette.length]
-        }));
+        const prevMap = {};
+        state.agents.forEach(old => { prevMap[old.id] = old; prevMap[old.name] = old; });
+        state.agents = payload.agentLeaderboard.map((a, idx) => {
+          const prev = prevMap[a.code] || prevMap[a.nickname] || {};
+          return {
+            id: a.code || '-',
+            name: a.nickname,
+            role: a.note || prev.role || (a.code === 'AG00' ? 'ADMINISTRATOR' : (a.code === '-' ? 'ช่องทางทั่วไป' : 'ตัวแทนจำหน่าย')),
+            net: Number(a.netShopRevenue) || 0,
+            orders: Number(a.orderCount) || 0,
+            target: Number(a.target) || prev.target || 600,
+            color: prev.color || palette[idx % palette.length],
+            avatarUrl: a.avatarUrl || prev.avatarUrl || ''
+          };
+        });
 
         // Update agent dropdowns
         const agSwitcher = document.getElementById('agentSwitcher');
@@ -2407,6 +2570,8 @@
         if (heroSub) heroSub.innerHTML = `เชื่อมต่อข้อมูลสดจากชีต <strong>เครือ Memphis</strong> • งวดเดือน <strong>${apiState.selectedMonth}</strong>`;
         if (loggedBox) loggedBox.classList.remove('hidden');
         if (loggedTitle) loggedTitle.textContent = `เข้าสู่ระบบแล้ว: ${apiState.agent.nickname} (${apiState.agent.code})`;
+        const loggedAv = document.getElementById('loggedInAvatarSlot');
+        if (loggedAv) loggedAv.innerHTML = renderAvatarHtml(getActiveAgentObj(), 'w-9 h-9', 'text-xs');
       } else {
         if (dbLabel) dbLabel.textContent = 'ฐานข้อมูล: โหมดทดลอง';
         if (dbBadge) dbBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> ตั้งค่า API';
@@ -2416,12 +2581,16 @@
         if (ordHint) ordHint.innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5 text-accent shrink-0"></i><span>โหมดทดลอง: บันทึกในหน้าจอนี้ชั่วคราว (ล็อกอินเชื่อม API เพื่อบันทึกลงชีตจริง)</span>`;
         if (loggedBox) loggedBox.classList.add('hidden');
       }
+      renderProfileChrome();
       if (window.lucide) lucide.createIcons();
     }
 
     function openLoginModal() {
       const errBox = document.getElementById('loginErrorBox');
       if (errBox) errBox.classList.add('hidden');
+      renderLoginAgentChips();
+      const idInput = document.getElementById('loginIdInput');
+      updateLoginPreview(idInput ? idInput.value : state.activeAgentId);
       updateConnectionUI();
       const modal = document.getElementById('loginModalOverlay');
       modal.classList.remove('hidden');
@@ -2495,9 +2664,16 @@
       // Agent switcher
       document.getElementById('agentSwitcher').addEventListener('change', e => {
         state.activeAgentId = e.target.value;
+        renderProfileChrome();
         renderActiveView();
         showToast('สลับมุมมองตัวแทนเรียบร้อย');
       });
+
+      // Live profile preview while typing Agent ID/Name in Login modal
+      const loginIdEl = document.getElementById('loginIdInput');
+      if (loginIdEl) {
+        loginIdEl.addEventListener('input', e => updateLoginPreview(e.target.value));
+      }
 
       // Theme Drawer open/close
       const openDrawer = () => document.getElementById('themeDrawerOverlay').classList.remove('hidden');
