@@ -1125,7 +1125,7 @@
 
         <!-- Selected Group / Product Preview Card -->
         <div class="p-3.5 rounded-2xl custom-input flex items-center gap-3.5">
-          <div id="chkCoverSlot" class="w-16 h-16 rounded-2xl overflow-hidden bg-accent-soft shrink-0 flex items-center justify-center"></div>
+          <div id="chkCoverSlot" class="w-20 h-20 rounded-2xl overflow-hidden bg-accent-soft shrink-0 flex items-center justify-center"></div>
           <div class="min-w-0 flex-1 space-y-1">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span id="chkItemCode" class="px-2 py-0.5 rounded-md bg-accent-soft text-accent text-[10px] font-bold">G-C001</span>
@@ -1483,6 +1483,26 @@
           <button id="submitBlBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">บันทึกลงแท็บ BL</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== COVER IMAGE LIGHTBOX MODAL ==================== -->
+  <div id="coverLightboxOverlay" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="relative max-w-2xl w-full flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between text-white px-1">
+        <div id="lightboxTitle" class="font-bold text-sm sm:text-base truncate pr-3">ดูรูปปกกลุ่ม</div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="lightboxDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> เปิดใน Drive
+          </a>
+          <button id="closeLightboxBtn" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center" aria-label="ปิด">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="w-full max-h-[82vh] rounded-2xl overflow-hidden bg-black/40 flex items-center justify-center p-2 border border-white/10">
+        <img id="lightboxImg" src="" alt="รูปปกกลุ่มขนาดเต็ม" class="max-w-full max-h-[78vh] object-contain rounded-xl" />
+      </div>
     </div>
   </div>
 
@@ -1991,24 +2011,30 @@
       return found;
     }
 
-    function toDriveThumbUrl(url) {
+    function toDriveThumbUrl(url, size = 'w1000') {
       const s = String(url || '').trim();
       if (!s) return '';
-      if (s.includes('drive.google.com/thumbnail')) return s;
+      if (s.includes('drive.google.com/thumbnail')) {
+        return s.replace(/sz=w\d+/i, 'sz=' + size);
+      }
       const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (m1) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w600`;
+      if (m1) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=${size}`;
       const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (m2) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w600`;
+      if (m2) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=${size}`;
       return s;
     }
 
-    function renderGroupCoverHtml(url, name, cls = 'w-full h-36') {
-      const thumb = toDriveThumbUrl(url);
+    function renderGroupCoverHtml(url, name, cls = 'w-full aspect-square', zoomable = false, rawDriveUrl = '') {
+      const thumb = toDriveThumbUrl(url, 'w1000');
       const safeName = String(name || 'Memphis').replace(/"/g, '&quot;');
       const initial = String(name || 'M').trim().slice(0, 2).toUpperCase();
+      const zoomAttrs = zoomable && thumb
+        ? `data-zoom-cover="${encodeURIComponent(toDriveThumbUrl(url, 'w1600'))}" data-zoom-title="${encodeURIComponent(name || '')}" data-zoom-raw="${encodeURIComponent(rawDriveUrl || url || '')}" title="คลิกเพื่อดูรูปปกเต็มขนาด"`
+        : '';
+      const cursorCls = zoomable && thumb ? 'zoom-cover-trigger cursor-zoom-in group' : '';
       if (thumb) {
-        return `<div class="${cls} relative overflow-hidden bg-accent-soft flex items-center justify-center shrink-0">
-          <img src="${thumb}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        return `<div class="${cls} ${cursorCls} relative overflow-hidden bg-black/5 dark:bg-white/5 flex items-center justify-center shrink-0" ${zoomAttrs}>
+          <img src="${thumb}" alt="${safeName}" loading="lazy" class="w-full h-full object-contain transition duration-300 ${zoomable ? 'group-hover:scale-[1.02]' : ''}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div style="display:none" class="w-full h-full items-center justify-center text-accent font-bold text-sm bg-accent-soft">${initial}</div>
         </div>`;
       }
@@ -2205,14 +2231,14 @@
         return `
           <div class="theme-card overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="relative">
-                ${renderGroupCoverHtml(coverSrc, item.name, 'w-full h-36 sm:h-40')}
-                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-                  <span class="px-2.5 py-0.5 rounded-lg bg-black/60 backdrop-blur-sm text-white text-[11px] font-bold shadow-sm">${item.code}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shadow-sm backdrop-blur-sm ${isDone ? 'bg-emerald-600/90 text-white' : 'bg-amber-500/90 text-white'}">${item.status}</span>
-                </div>
+              <div class="p-2.5 pb-0">
+                ${renderGroupCoverHtml(coverSrc, item.name, 'w-full aspect-square rounded-2xl', true, item.rawCoverUrl || coverSrc)}
               </div>
-              <div class="p-4 pb-2 space-y-2.5">
+              <div class="p-4 pt-3 pb-2 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-accent-soft text-accent text-[11px] font-bold">${item.code}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${statusCls}">${item.status}</span>
+                </div>
                 <div>
                   <h3 class="font-bold text-sm sm:text-base leading-snug">${item.name}</h3>
                   <div class="text-xs text-muted mt-0.5">${item.category} ${isGroups ? `• อัปแล้ว ${item.uploaded}/${item.total} งาน` : `• ขายแล้ว ${item.sold} ชิ้น`}</div>
@@ -2278,7 +2304,7 @@
           <div class="theme-card p-4 space-y-3">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                ${renderGroupCoverHtml(g.coverUrl, g.name, 'w-14 h-14 rounded-2xl border border-slate-400/20')}
+                ${renderGroupCoverHtml(g.coverUrl, g.name, 'w-20 h-20 rounded-2xl border border-slate-400/20', true, g.rawCoverUrl || g.coverUrl)}
                 <div class="min-w-0">
                   <div class="text-[11px] font-semibold text-accent">${g.code} • ${g.category}</div>
                   <h3 class="font-bold text-sm sm:text-base truncate">${g.name}</h3>
@@ -2675,7 +2701,7 @@
       checkoutState.item = item;
 
       const coverSlot = document.getElementById('chkCoverSlot');
-      if (coverSlot) coverSlot.innerHTML = renderGroupCoverHtml(item.coverUrl || item.previewUrl || '', item.name, 'w-16 h-16 rounded-2xl');
+      if (coverSlot) coverSlot.innerHTML = renderGroupCoverHtml(item.coverUrl || item.previewUrl || '', item.name, 'w-20 h-20 rounded-2xl', true, item.rawCoverUrl || item.coverUrl || '');
       const codeEl = document.getElementById('chkItemCode');
       const catEl = document.getElementById('chkItemCat');
       const nameEl = document.getElementById('chkItemName');
@@ -3767,6 +3793,39 @@
         closeEvModal();
         renderCalendarView();
         showToast(`เพิ่มกิจกรรม "${ev.title}" ลงปฏิทินแล้ว!`);
+      });
+      // Global Cover Lightbox (click any group cover to zoom full size)
+      const closeLightbox = () => {
+        const m = document.getElementById('coverLightboxOverlay');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      };
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('coverLightboxOverlay').addEventListener('click', e => {
+        if (e.target.id === 'coverLightboxOverlay') closeLightbox();
+      });
+      document.addEventListener('click', e => {
+        const trig = e.target.closest('.zoom-cover-trigger');
+        if (!trig) return;
+        const imgUrl = decodeURIComponent(trig.dataset.zoomCover || '');
+        const title = decodeURIComponent(trig.dataset.zoomTitle || 'รูปปกกลุ่ม');
+        const rawUrl = decodeURIComponent(trig.dataset.zoomRaw || '');
+        if (!imgUrl) return;
+        document.getElementById('lightboxImg').src = imgUrl;
+        document.getElementById('lightboxTitle').textContent = title;
+        const linkEl = document.getElementById('lightboxDriveLink');
+        if (linkEl) {
+          if (rawUrl && /^https?:\/\//i.test(rawUrl)) {
+            linkEl.href = rawUrl;
+            linkEl.classList.remove('hidden');
+            linkEl.classList.add('flex');
+          } else {
+            linkEl.classList.add('hidden');
+            linkEl.classList.remove('flex');
+          }
+        }
+        const m = document.getElementById('coverLightboxOverlay');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
       });
     }
 
