@@ -320,6 +320,10 @@
               <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
               <span>ปฏิทินโปรโมชั่น</span>
             </button>
+            <button data-view="blacklist" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">
+              <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 text-rose-500"></i>
+              <span>Blacklist (BL)</span>
+            </button>
           </nav>
         </div>
 
@@ -446,6 +450,9 @@
           <button data-view="calendar" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
             <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> ปฏิทินโปร
           </button>
+          <button data-view="blacklist" class="nav-item px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-500"></i> BL เตือนภัย
+          </button>
         </div>
       </div>
 
@@ -478,11 +485,11 @@
               <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
                 <div class="px-3.5 py-2.5 rounded-2xl bg-accent-soft text-center">
                   <div class="text-[11px] text-muted">ยอดส่งของฉัน</div>
-                  <div id="heroAgentNet" class="text-base sm:text-lg font-bold text-accent">฿2,599</div>
+                  <div id="heroAgentNet" class="text-base sm:text-lg font-bold text-accent">฿0</div>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-2xl bg-accent-soft text-center">
                   <div class="text-[11px] text-muted">ออเดอร์ของฉัน</div>
-                  <div id="heroAgentOrders" class="text-base sm:text-lg font-bold">45</div>
+                  <div id="heroAgentOrders" class="text-base sm:text-lg font-bold">0</div>
                 </div>
                 <div class="px-3.5 py-2.5 rounded-2xl bg-accent-soft text-center">
                   <div class="text-[11px] text-muted">กลุ่มทั้งหมด</div>
@@ -497,7 +504,7 @@
             <div class="theme-card p-4 flex items-center justify-between gap-3">
               <div>
                 <div class="text-xs text-muted">รายได้รวมหน้าร้าน (Gross)</div>
-                <div id="kpiGross" class="text-2xl font-bold mt-1">฿9,580</div>
+                <div id="kpiGross" class="text-2xl font-bold mt-1">฿0</div>
                 <div class="text-[11px] text-accent mt-1 font-medium"><i data-lucide="check-circle-2" class="w-3 h-3 inline mr-1"></i>รวมกลุ่ม + ปล่อยเอฟ</div>
               </div>
               <div class="w-11 h-11 rounded-2xl bg-accent-soft text-accent flex items-center justify-center text-lg shrink-0">
@@ -507,7 +514,7 @@
             <div class="theme-card p-4 flex items-center justify-between gap-3">
               <div>
                 <div class="text-xs text-muted">ยอดส่งร้านสุทธิ (Net Shop)</div>
-                <div id="kpiNet" class="text-2xl font-bold mt-1">฿6,582</div>
+                <div id="kpiNet" class="text-2xl font-bold mt-1">฿0</div>
                 <div class="text-[11px] text-emerald-600 mt-1 font-medium"><i data-lucide="trending-up" class="w-3 h-3 inline mr-1"></i>ทะลุเป้า ฿6,000 แล้ว</div>
               </div>
               <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center text-lg shrink-0">
@@ -517,7 +524,7 @@
             <div class="theme-card p-4 flex items-center justify-between gap-3">
               <div>
                 <div class="text-xs text-muted">ส่วนแบ่งตัวแทนรวม</div>
-                <div id="kpiAgentCut" class="text-2xl font-bold mt-1">฿3,028</div>
+                <div id="kpiAgentCut" class="text-2xl font-bold mt-1">฿0</div>
                 <div class="text-[11px] text-muted mt-1">เฉลี่ย ฿30.6 / ออเดอร์</div>
               </div>
               <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-lg shrink-0">
@@ -527,7 +534,7 @@
             <div class="theme-card p-4 flex items-center justify-between gap-3">
               <div>
                 <div class="text-xs text-muted">จำนวนออเดอร์สำเร็จ</div>
-                <div id="kpiOrders" class="text-2xl font-bold mt-1">99</div>
+                <div id="kpiOrders" class="text-2xl font-bold mt-1">0</div>
                 <div id="kpiOrderBreakdown" class="text-[11px] text-muted mt-1">กลุ่ม 94 • เอฟ 3 • ไอดี 2</div>
               </div>
               <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center text-lg shrink-0">
@@ -631,7 +638,7 @@
             </div>
             <div class="flex gap-2">
               <button id="tabGroupsBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">
-                <i data-lucide="layers" class="w-3.5 h-3.5 inline mr-1"></i> กลุ่มเข้าเรียน (14 ตัวอย่าง / 54)
+                <i data-lucide="layers" class="w-3.5 h-3.5 inline mr-1"></i> กลุ่ม (54)
               </button>
               <button id="tabFdropBtn" class="px-4 py-2 rounded-xl text-xs font-semibold btn-soft">
                 <i data-lucide="zap" class="w-3.5 h-3.5 inline mr-1"></i> ไฟล์ปล่อยเอฟ (5)
@@ -738,12 +745,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="theme-card p-4">
               <div class="text-xs text-muted">ยอดขายรวมหน้าร้าน (Total Revenue)</div>
-              <div id="salesKpiGross" class="text-2xl font-bold mt-1">฿9,580</div>
+              <div id="salesKpiGross" class="text-2xl font-bold mt-1">฿0</div>
               <div class="text-[11px] text-accent mt-1">ยอดเต็มก่อนหักเรทตัวแทน</div>
             </div>
             <div class="theme-card p-4">
               <div class="text-xs text-muted">จำนวนออเดอร์รวม (Total Orders)</div>
-              <div id="salesKpiOrders" class="text-2xl font-bold mt-1">99</div>
+              <div id="salesKpiOrders" class="text-2xl font-bold mt-1">0</div>
               <div class="text-[11px] text-muted mt-1">นับทุกรายการในงวดที่เลือก</div>
             </div>
             <div class="theme-card p-4">
@@ -777,7 +784,7 @@
                 <canvas id="salesCategoryDonutChart"></canvas>
                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                   <span class="text-[11px] text-muted">รวมสุทธิ</span>
-                  <span id="salesDonutCenter" class="text-lg font-bold text-accent">฿6,582</span>
+                  <span id="salesDonutCenter" class="text-lg font-bold text-accent">฿0</span>
                 </div>
               </div>
               <div id="salesCategoryLegend" class="flex flex-wrap justify-center gap-2 text-[11px] text-muted pt-1"></div>
@@ -790,7 +797,7 @@
           <div class="theme-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="text-lg sm:text-xl font-bold">ลูกค้า &amp; สะสมแต้ม (Customers &amp; Loyalty)</h1>
-              <p class="text-xs text-muted">ติดตามยอดซื้อสะสมและแต้มรางวัล (ครบ 9 แต้มแลกรางวัล) เชื่อมตรงกับแท็บ “ลูกค้าและแต้มสะสม”</p>
+              <p class="text-xs text-muted">ยึด <strong>อีเมลลูกค้า (Gmail)</strong> เป็นหลัก (แม้ลูกค้าเปลี่ยน Line ก็ยังสะสมต่อได้) • 50 บาท = 1 แต้ม • ครบ 9 แต้มแลกของ/ส่วนลดได้</p>
             </div>
             <button id="openCustomerModalBtn" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
               <i data-lucide="user-plus" class="w-4 h-4"></i> เพิ่มลูกค้า / บวกแต้ม
@@ -801,21 +808,21 @@
             <div class="theme-card p-4 flex items-center justify-between">
               <div>
                 <div class="text-xs text-muted">จำนวนลูกค้าทั้งหมด</div>
-                <div id="custKpiCount" class="text-2xl font-bold mt-1">3</div>
+                <div id="custKpiCount" class="text-2xl font-bold mt-1">0</div>
               </div>
               <div class="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
             </div>
             <div class="theme-card p-4 flex items-center justify-between">
               <div>
                 <div class="text-xs text-muted">ยอดซื้อสะสมรวม (LTV)</div>
-                <div id="custKpiLtv" class="text-2xl font-bold mt-1 text-accent">฿687</div>
+                <div id="custKpiLtv" class="text-2xl font-bold mt-1 text-accent">฿0</div>
               </div>
               <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center"><i data-lucide="wallet" class="w-5 h-5"></i></div>
             </div>
             <div class="theme-card p-4 flex items-center justify-between">
               <div>
                 <div class="text-xs text-muted">พร้อมแลกรางวัลแล้ว</div>
-                <div id="custKpiReady" class="text-2xl font-bold mt-1 text-amber-600">1</div>
+                <div id="custKpiReady" class="text-2xl font-bold mt-1 text-amber-600">0</div>
               </div>
               <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center"><i data-lucide="gift" class="w-5 h-5"></i></div>
             </div>
@@ -825,10 +832,10 @@
             <table class="w-full text-left text-xs sm:text-sm">
               <thead>
                 <tr class="text-muted border-b border-slate-400/20">
-                  <th class="py-2.5 pr-3 font-medium">ลูกค้า / อีเมล</th>
-                  <th class="py-2.5 px-2 font-medium">Line ID</th>
+                  <th class="py-2.5 pr-3 font-medium">อีเมลลูกค้า (หลัก)</th>
+                  <th class="py-2.5 px-2 font-medium">Line ID ล่าสุด</th>
                   <th class="py-2.5 px-2 font-medium text-right">ยอดซื้อสะสม</th>
-                  <th class="py-2.5 px-3 font-medium">ความคืบหน้าแต้ม (9 แต้ม/รางวัล)</th>
+                  <th class="py-2.5 px-3 font-medium">แต้มสะสม (50฿=1แต้ม • ครบ 9 แต้ม)</th>
                   <th class="py-2.5 px-2 font-medium">สถานะ</th>
                   <th class="py-2.5 pl-2 font-medium text-right">จัดการแต้ม</th>
                 </tr>
@@ -877,6 +884,48 @@
               <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
             </div>
           </div>
+        </section>
+
+
+        <!-- ==================== VIEW 9: BLACKLIST (BL) ==================== -->
+        <section id="view-blacklist" class="hidden space-y-4">
+          <div class="theme-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-l-4 border-rose-500">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 text-[11px] font-bold mb-1">
+                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> แจ้งเตือนภัยเครือ Memphis
+              </div>
+              <h1 class="text-lg sm:text-xl font-bold">รายชื่อ Blacklist เครือ (BL)</h1>
+              <p class="text-xs text-muted">ตรวจสอบชื่อ-นามสกุล, ชื่อเฟส หรือเลขบัญชีก่อนรับออเดอร์ • เชื่อมข้อมูลตรงกับแท็บ “BL” ในชีตเครือ Memphis</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-bold text-center">
+                <span id="blTotalCount">0</span> รายชื่อ
+              </div>
+              <button id="openBlModalBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white flex items-center gap-1.5 shadow-sm transition">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i> แจ้งรายชื่อ BL
+              </button>
+            </div>
+          </div>
+
+          <div class="theme-card p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="blSearchInput" type="text" placeholder="ค้นหาด้วย ชื่อ-นามสกุล, ชื่อเฟส, เลขบัญชี, เบอร์พร้อมเพย์/วอเลท หรือพฤติกรรม..." class="custom-input w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm" />
+            </div>
+            <select id="blBankFilter" class="custom-input px-3 py-2.5 rounded-xl text-xs sm:text-sm">
+              <option value="all">ทุกประเภทบัญชี</option>
+              <option value="กสิกรไทย">กสิกรไทย (KBANK)</option>
+              <option value="ไทยพาณิชย์">ไทยพาณิชย์ (SCB)</option>
+              <option value="กรุงไทย">กรุงไทย (KTB)</option>
+              <option value="กรุงเทพ">กรุงเทพ (BBL)</option>
+              <option value="กรุงศรี">กรุงศรี (BAY)</option>
+              <option value="ออมสิน">ออมสิน (GSB)</option>
+              <option value="พร้อมเพย์">พร้อมเพย์ (PromptPay)</option>
+              <option value="ทรูมันนี่ วอเลท">ทรูมันนี่ วอเลท (TrueMoney)</option>
+            </select>
+          </div>
+
+          <div id="blacklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
       </main>
@@ -1033,84 +1082,148 @@
     </div>
   </div>
 
-  <!-- ==================== ADD ORDER MODAL ==================== -->
-  <div id="orderModalOverlay" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="theme-card w-full max-w-md p-5 space-y-4 shadow-2xl">
+  <!-- ==================== SMART CHECKOUT MODAL (SLIPOK + AUTO-DRIVE) ==================== -->
+  <div id="orderModalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="theme-card w-full max-w-lg p-5 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-4 h-4 text-accent"></i> บันทึกรายรับ / ออเดอร์ใหม่
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-accent"></i> สั่งซื้อออเดอร์ให้ลูกค้า &amp; ตรวจสลิปอัตโนมัติ
         </h3>
         <button id="closeOrderModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
+      <!-- Locked Seller Badge (cannot pick wrong agent) -->
+      <div class="px-3.5 py-2.5 rounded-2xl bg-accent-soft flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="chkSellerAvatar" class="shrink-0"></div>
+          <div class="min-w-0">
+            <div class="text-[11px] text-muted">ตัวแทนผู้ทำรายการ (ล็อกตามบัญชีที่ล็อกอิน)</div>
+            <div id="chkSellerName" class="font-bold text-xs sm:text-sm truncate">-</div>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 text-[10px] font-bold shrink-0">🔒 ล็อกผู้ขายแล้ว</span>
+      </div>
+
+      <!-- FORM VIEW -->
       <form id="addOrderForm" class="space-y-3 text-xs sm:text-sm">
-        <div class="grid grid-cols-2 gap-2.5">
+        <!-- Optional Picker (only shown when opened from topbar without pre-selecting a card) -->
+        <div id="chkPickerRow" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div>
-            <label class="block text-xs text-muted mb-1">ประเภท</label>
-            <select id="ordType" class="custom-input w-full px-3 py-2 rounded-xl">
+            <label class="block text-[11px] text-muted mb-1">ประเภท</label>
+            <select id="ordType" class="custom-input w-full px-2.5 py-2 rounded-xl text-xs">
               <option value="กลุ่ม">กลุ่ม</option>
               <option value="ปล่อยเอฟ">ปล่อยเอฟ</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs text-muted mb-1">ตัวแทน / ผู้ขาย</label>
-            <select id="ordAgent" class="custom-input w-full px-3 py-2 rounded-xl">
-              <option value="เมล">เมล (AG01)</option>
-              <option value="จี้">จี้ (AG02)</option>
-              <option value="คิว">คิว (AG00)</option>
-              <option value="มิ้น">มิ้น (AG03)</option>
-              <option value="อื่นๆ">อื่นๆ</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="sm:col-span-2">
-            <label class="block text-xs text-muted mb-1">เลือกกลุ่ม / รายการไฟล์</label>
-            <select id="ordItem" class="custom-input w-full px-3 py-2 rounded-xl"></select>
-          </div>
-          <div>
-            <label class="block text-xs text-muted mb-1">วันที่ขาย</label>
-            <input id="ordDate" type="date" class="custom-input w-full px-2.5 py-2 rounded-xl" />
+            <label class="block text-[11px] text-muted mb-1">เลือกกลุ่ม / ไฟล์</label>
+            <select id="ordItem" class="custom-input w-full px-2.5 py-2 rounded-xl text-xs"></select>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-accent-soft text-center">
+        <!-- Selected Group / Product Preview Card -->
+        <div class="p-3.5 rounded-2xl custom-input flex items-center gap-3.5">
+          <div id="chkCoverSlot" class="w-16 h-16 rounded-2xl overflow-hidden bg-accent-soft shrink-0 flex items-center justify-center"></div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="chkItemCode" class="px-2 py-0.5 rounded-md bg-accent-soft text-accent text-[10px] font-bold">G-C001</span>
+              <span id="chkItemCat" class="text-[11px] text-muted">กลุ่มสอน</span>
+            </div>
+            <div id="chkItemName" class="font-bold text-sm sm:text-base leading-snug truncate">-</div>
+            <div class="flex items-center gap-3 text-[11px] text-muted">
+              <span>ราคาเข้ากลุ่ม: <strong id="chkFullPrice" class="text-current">฿0</strong></span>
+              <span>ตัวแทนเก็บ: <strong id="chkAgentCut" class="text-rose-500">฿0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlighted Admin Transfer Amount -->
+        <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
           <div>
-            <label for="ordPriceInput" class="block text-[11px] text-muted mb-1">ราคาขายเต็ม (฿)</label>
-            <input id="ordPriceInput" type="number" min="0" class="custom-input w-full px-2 py-1 rounded-lg text-center font-bold text-sm" value="129" />
-            <div id="ordPreviewGross" class="sr-only">฿129</div>
+            <div class="text-xs font-semibold text-emerald-700">ยอดที่ต้องโอนให้แอดมิน (ส่งร้านสุทธิ)</div>
+            <div class="text-[11px] text-muted">ระบบ SlipOK จะตรวจสอบยอดโอนจากสลิปให้ตรงกับยอดนี้</div>
+          </div>
+          <div id="chkAdminTransfer" class="text-xl sm:text-2xl font-bold text-emerald-600 shrink-0">฿0</div>
+        </div>
+
+        <!-- Customer Gmail & Line ID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="chkCustEmail" class="block text-xs font-medium text-muted mb-1">Gmail ลูกค้า (ดึงไดร์ฟ &amp; สะสมแต้ม) *</label>
+            <input id="chkCustEmail" type="email" required placeholder="customer@gmail.com" class="custom-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
           </div>
           <div>
-            <label for="ordCutInput" class="block text-[11px] text-muted mb-1">เรทตัวแทน (฿)</label>
-            <input id="ordCutInput" type="number" min="0" class="custom-input w-full px-2 py-1 rounded-lg text-center font-bold text-sm text-rose-500" value="39" />
-            <div id="ordPreviewCut" class="sr-only">฿39</div>
+            <label for="chkCustLine" class="block text-xs font-medium text-muted mb-1">Line ID ลูกค้า *</label>
+            <input id="chkCustLine" type="text" required placeholder="เช่น @line_customer" class="custom-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
           </div>
-          <div>
-            <div class="text-[11px] text-muted mb-1">ส่งร้านสุทธิ</div>
-            <div id="ordPreviewNet" class="font-bold text-base text-accent py-1">฿90</div>
+        </div>
+
+        <!-- Slip Upload for SlipOK -->
+        <div class="space-y-1.5">
+          <label for="chkSlipFile" class="block text-xs font-medium text-muted">แนบสลิปโอนเงิน (ตรวจสอบอัตโนมัติผ่าน SlipOK) *</label>
+          <div class="p-3 rounded-2xl custom-input border border-dashed border-slate-400/40 flex items-center gap-3">
+            <img id="chkSlipPreview" src="" alt="ตัวอย่างสลิป" class="hidden w-14 h-16 rounded-xl object-cover border border-slate-400/25 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <input id="chkSlipFile" type="file" accept="image/*" class="block w-full text-xs text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-600 file:text-white hover:file:brightness-95 cursor-pointer" />
+              <div id="chkSlipStatus" class="text-[11px] text-muted mt-1">รองรับไฟล์ภาพสลิป JPG/PNG (ระบบจะตรวจยอดและกันสลิปซ้ำอัตโนมัติ)</div>
+            </div>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs text-muted mb-1">หมายเหตุ (เช่น ชื่อลูกค้า / โปรคู่)</label>
-          <input id="ordNote" type="text" placeholder="เช่น ลูกค้าโอนแล้ว • สัปดาห์ที่ 1" class="custom-input w-full px-3 py-2 rounded-xl" />
+          <label for="ordNote" class="block text-xs text-muted mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+          <input id="ordNote" type="text" placeholder="เช่น โปรคู่ / ลูกค้าประจำ" class="custom-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
         </div>
 
-        <div id="ordSyncHint" class="text-[11px] text-muted px-2.5 py-1.5 rounded-xl bg-accent-soft flex items-center gap-1.5">
-          <i data-lucide="info" class="w-3.5 h-3.5 text-accent shrink-0"></i>
-          <span>โหมดทดลอง: บันทึกในหน้าจอนี้ชั่วคราว (ล็อกอินเชื่อม API เพื่อบันทึกลงชีตจริง)</span>
+        <div id="chkErrorBox" class="hidden p-3 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-medium"></div>
+
+        <div id="ordSyncHint" class="text-[11px] text-muted px-3 py-2 rounded-xl bg-accent-soft flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-accent shrink-0"></i>
+          <span>เมื่อกดยืนยัน: ตรวจสลิป SlipOK → ดึง Gmail เข้า Google Drive อัตโนมัติ → บันทึกยอด &amp; แต้มสะสม → รับลิ้งก์กลุ่ม Line</span>
         </div>
 
-        <div class="flex justify-end gap-2 pt-2">
+        <div class="flex justify-end gap-2 pt-1">
           <button type="button" id="cancelOrderBtn" class="px-4 py-2 rounded-xl text-xs font-semibold custom-input">ยกเลิก</button>
-          <button id="submitOrderBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold btn-accent">
-            <i data-lucide="check" class="w-3.5 h-3.5 inline mr-1"></i> บันทึกและอัปเดตยอด
+          <button id="submitOrderBtn" type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold btn-accent flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i> ยืนยันชำระเงิน &amp; ดึงไดร์ฟอัตโนมัติ
           </button>
         </div>
       </form>
+
+      <!-- PAYMENT SUCCESS PANEL -->
+      <div id="checkoutSuccessPanel" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-center space-y-2">
+          <div class="w-12 h-12 rounded-full bg-emerald-600 text-white mx-auto flex items-center justify-center shadow-md">
+            <i data-lucide="check" class="w-6 h-6"></i>
+          </div>
+          <h4 class="font-bold text-base text-emerald-700">ชำระเงินสำเร็จ &amp; ดึงเมลเรียบร้อย!</h4>
+          <p id="chkSuccessDesc" class="text-xs text-muted">ตรวจสอบสลิปผ่านและบันทึกยอดลงชีต “บันทึกรายรับ” แล้ว</p>
+          <div id="chkSuccessBadges" class="flex flex-wrap justify-center gap-1.5 pt-1"></div>
+        </div>
+
+        <div id="chkDriveWarnBox" class="hidden p-3 rounded-xl bg-amber-500/15 text-amber-700 text-xs"></div>
+
+        <div class="p-3.5 rounded-2xl bg-accent-soft space-y-2">
+          <div class="text-xs font-bold flex items-center gap-1.5 text-accent">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> ลิ้งก์กลุ่ม Line สำหรับส่งให้ลูกค้ากดจอย
+          </div>
+          <input id="chkResultLineUrl" type="text" readonly class="custom-input w-full px-3 py-2 rounded-xl text-xs font-mono" value="" />
+          <div class="flex gap-2">
+            <button type="button" id="copyResultLineBtn" class="flex-1 py-2.5 rounded-xl text-xs font-semibold btn-accent flex items-center justify-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอกลิ้งก์กลุ่ม Line ส่งให้ลูกค้า
+            </button>
+            <a id="openResultLineLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold btn-soft flex items-center justify-center">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" id="closeSuccessDoneBtn" class="px-5 py-2 rounded-xl text-xs font-semibold custom-input">ปิดหน้าต่าง</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1209,9 +1322,14 @@
         <button id="closeCaptionModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div class="space-y-3 text-xs sm:text-sm">
-        <div class="p-3 rounded-2xl bg-accent-soft space-y-1">
-          <div class="font-semibold text-accent">📌 กฎการขายสำหรับตัวแทน</div>
-          <p class="text-xs text-muted leading-relaxed">ห้ามนำไฟล์หรือข้อมูลกลุ่มไปแจกต่อหรือขายต่ำกว่าราคากลางร้านทุกกรณี แจ้งโอนและบันทึกยอดทุกครั้งหลังปิดการขาย</p>
+        <div class="p-3.5 rounded-2xl bg-accent-soft space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-semibold text-accent">📜 ลิ้งก์กฎกลุ่มจากชีต “เครือ Memphis”</div>
+          </div>
+          <p id="captionRulesNote" class="text-xs text-muted leading-relaxed">เปิดอ่านกฎกลุ่มฉบับเต็มของกลุ่มนี้โดยตรงจาก Google Drive</p>
+          <a id="captionRulesLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-2 px-3 rounded-xl btn-accent text-xs font-semibold items-center justify-center gap-1.5">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> เปิดดูกฎกลุ่มฉบับเต็ม (Google Drive)
+          </a>
         </div>
         <div>
           <div class="text-xs font-semibold text-muted mb-1">คำโปรยพร้อมโพสต์ (ดึงจากคอลัมน์ คำโปรย)</div>
@@ -1235,22 +1353,22 @@
       </div>
       <form id="addCustomerForm" class="space-y-3 text-xs sm:text-sm">
         <div>
-          <label class="block text-xs text-muted mb-1">ชื่อลูกค้า / อีเมล</label>
-          <input id="custNameInput" type="text" required placeholder="เช่น cream@gmail.com หรือ คุณครีม" class="custom-input w-full px-3 py-2 rounded-xl" />
+          <label class="block text-xs text-muted mb-1">อีเมลลูกค้า (Gmail — ยึดเป็นหลักในการนับแต้ม) *</label>
+          <input id="custNameInput" type="email" required placeholder="เช่น customer@gmail.com" class="custom-input w-full px-3 py-2 rounded-xl" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs text-muted mb-1">Line ID</label>
+            <label class="block text-xs text-muted mb-1">Line ID ล่าสุด</label>
             <input id="custLineInput" type="text" placeholder="เช่น @cream_design" class="custom-input w-full px-3 py-2 rounded-xl" />
           </div>
           <div>
-            <label class="block text-xs text-muted mb-1">ยอดซื้อสะสม (฿)</label>
-            <input id="custSpentInput" type="number" min="0" value="69" class="custom-input w-full px-3 py-2 rounded-xl" />
+            <label class="block text-xs text-muted mb-1">ยอดซื้อสะสม (฿) • 50฿ = 1 แต้ม</label>
+            <input id="custSpentInput" type="number" min="0" value="50" class="custom-input w-full px-3 py-2 rounded-xl" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs text-muted mb-1">แต้มสะสมปัจจุบัน</label>
+            <label class="block text-xs text-muted mb-1">แต้มสะสม (ครบ 9 แต้มแลกสิทธิ์)</label>
             <input id="custPointsInput" type="number" min="0" value="1" class="custom-input w-full px-3 py-2 rounded-xl" />
           </div>
           <div>
@@ -1315,6 +1433,59 @@
     </div>
   </div>
 
+  <!-- ==================== ADD BLACKLIST (BL) MODAL ==================== -->
+  <div id="blModalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="theme-card w-full max-w-md p-5 space-y-4 shadow-2xl my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2 text-rose-600">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i> แจ้งรายชื่อ Blacklist (BL) เตือนภัยเครือ
+        </h3>
+        <button id="closeBlModalBtn" class="w-8 h-8 rounded-xl btn-soft flex items-center justify-center" aria-label="ปิด"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="addBlForm" class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-muted mb-1">ชื่อ - นามสกุล</label>
+            <input id="blFullNameInput" type="text" placeholder="เช่น นายสมชาย ใจดี" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">ชื่อเฟส (Facebook)</label>
+            <input id="blFbInput" type="text" placeholder="เช่น Somchai Design" class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-muted mb-1">ประเภทบัญชี *</label>
+            <select id="blAccTypeInput" class="custom-input w-full px-3 py-2 rounded-xl">
+              <option value="กสิกรไทย (KBANK)">กสิกรไทย (KBANK)</option>
+              <option value="ไทยพาณิชย์ (SCB)">ไทยพาณิชย์ (SCB)</option>
+              <option value="กรุงไทย (KTB)">กรุงไทย (KTB)</option>
+              <option value="กรุงเทพ (BBL)">กรุงเทพ (BBL)</option>
+              <option value="กรุงศรี (BAY)">กรุงศรี (BAY)</option>
+              <option value="ออมสิน (GSB)">ออมสิน (GSB)</option>
+              <option value="ทหารไทยธนชาต (TTB)">ทหารไทยธนชาต (TTB)</option>
+              <option value="พร้อมเพย์ (PromptPay)">พร้อมเพย์ (PromptPay)</option>
+              <option value="ทรูมันนี่ วอเลท (TrueMoney)">ทรูมันนี่ วอเลท (TrueMoney)</option>
+              <option value="อื่นๆ">อื่นๆ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-muted mb-1">เลขบัญชี / เบอร์พร้อมเพย์ / วอเลท</label>
+            <input id="blAccNoInput" type="text" placeholder="เช่น 081-234-5678 หรือเลข บช." class="custom-input w-full px-3 py-2 rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-muted mb-1">ประสบการณ์ไม่ดีที่เจอ / รายละเอียดเตือนภัย *</label>
+          <textarea id="blIncidentInput" rows="3" required placeholder="ระบุเหตุการณ์ เช่น แอบนำไฟล์ในกลุ่มไปแจกต่อ / ส่งสลิปปลอม / บิดยอด..." class="custom-input w-full p-3 rounded-xl text-xs leading-relaxed"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="cancelBlBtn" class="px-4 py-2 rounded-xl text-xs font-semibold custom-input">ยกเลิก</button>
+          <button id="submitBlBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">บันทึกลงแท็บ BL</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 translate-y-6 opacity-0 pointer-events-none">
     <div class="theme-card px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2 text-xs sm:text-sm font-medium">
@@ -1328,7 +1499,7 @@
     // 1. GROUNDED DATA FROM "เครือ Memphis" (memphis_2027.xlsx)
     // =========================================================================
     // วาง Web App URL จาก Google Apps Script ตรงนี้ได้เลยหากต้องการให้เชื่อมอัตโนมัติทุกครั้งที่เปิดไฟล์
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyIqsgs3CAhFfsr0odtAB-y_5Fur5qlbgNQLUd1ymN9OBnJEWufdGE_8T5L_8WbIJkvbQ/exec';
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbw8lLu3YcEU9IcIAjxnFVdbWhI78TJba7buk7D7f_cNuvJqwZOZchgFQXm0v5iPfPvs6A/exec';
 
     const apiState = {
       url: DEFAULT_API_URL,
@@ -1338,7 +1509,7 @@
       agent: null,       // { code, nickname, target, status, note, avatarUrl }
       password: '',      // เก็บเฉพาะในหน่วยความจำหน้าเว็บเพื่อยืนยันตอนบันทึกยอดขาย
       selectedMonth: 'ทั้งหมด',
-      months: ['ทั้งหมด', '2026-01']
+      months: ['ทั้งหมด']
     };
 
     const SESSION_KEY = 'memphis_agent_session_v1';
@@ -1390,51 +1561,44 @@
       searchQuery: '',
       activeAgentId: 'AG01',
       totals: {
-        gross: 9580,
-        net: 6582,
-        agentCut: 3028,
-        orders: 99,
-        byType: { 'กลุ่ม': 94, 'ปล่อยเอฟ': 3, 'ขายไอดี': 2 }
+        gross: 0,
+        net: 0,
+        agentCut: 0,
+        orders: 0,
+        byType: { 'กลุ่ม': 0, 'ปล่อยเอฟ': 0, 'ขายไอดี': 0 }
       },
       weeklySales: [
-        { label: 'สัปดาห์ 1', gross: 505, net: 338, orders: 5 },
-        { label: 'สัปดาห์ 2', gross: 2498, net: 1615, orders: 29 },
-        { label: 'สัปดาห์ 3', gross: 3567, net: 2608, orders: 32 },
-        { label: 'สัปดาห์ 4', gross: 2427, net: 1607, orders: 26 },
-        { label: 'สัปดาห์ 5', gross: 583, net: 414, orders: 7 }
+        { label: 'สัปดาห์ 1', gross: 0, net: 0, orders: 0 },
+        { label: 'สัปดาห์ 2', gross: 0, net: 0, orders: 0 },
+        { label: 'สัปดาห์ 3', gross: 0, net: 0, orders: 0 },
+        { label: 'สัปดาห์ 4', gross: 0, net: 0, orders: 0 },
+        { label: 'สัปดาห์ 5', gross: 0, net: 0, orders: 0 }
       ],
       agents: [
-        { id: 'AG01', name: 'เมล', role: 'ตัวแทนแมวดำ', net: 2599, orders: 45, target: 600, color: '#3B8B6C', avatarUrl: 'https://drive.google.com/file/d/1WUD1UAnvwjsir_nXW9XDvruNOMT_Cmh4/view?usp=drive_link' },
-        { id: 'AG00', name: 'คิว', role: 'ADMINISTRATOR', net: 1582, orders: 10, target: 100, color: '#E6C27A', avatarUrl: 'https://drive.google.com/file/d/1qwPGkxKn-CtI1joQT-Q-LAZpfkeKW22X/view?usp=sharing' },
-        { id: 'AG02', name: 'จี้', role: 'ตัวแทนแอคบิน', net: 920, orders: 16, target: 600, color: '#E08E9B', avatarUrl: 'https://drive.google.com/file/d/1u57VCrXbXCNhLybHA3qwtZq4ULQVag41/view?usp=drive_link' },
-        { id: 'AG03', name: 'มิ้น', role: 'ตัวแทนจำหน่าย', net: 0, orders: 0, target: 600, color: '#88C9A1', avatarUrl: 'https://drive.google.com/file/d/1IbQb1ke5fnuwz2i9Eo-EjzoKJZXLFdY_/view?usp=sharing' },
-        { id: '-', name: 'อื่นๆ', role: 'ช่องทางทั่วไป', net: 1481, orders: 28, target: 1000, color: '#94A3B8', avatarUrl: '' }
+        { id: 'AG01', name: 'เมล', role: 'ตัวแทนแมวดำ', net: 0, orders: 0, target: 600, color: '#3B8B6C', avatarUrl: 'https://drive.google.com/file/d/1WUD1UAnvwjsir_nXW9XDvruNOMT_Cmh4/view?usp=drive_link' },
+        { id: 'AG00', name: 'คิว', role: 'ADMINISTRATOR', net: 0, orders: 0, target: 100, color: '#E6C27A', avatarUrl: 'https://drive.google.com/file/d/1qwPGkxKn-CtI1joQT-Q-LAZpfkeKW22X/view?usp=sharing' },
+        { id: 'AG02', name: 'จี้', role: 'ตัวแทนแอคบิน', net: 0, orders: 0, target: 600, color: '#E08E9B', avatarUrl: 'https://drive.google.com/file/d/1u57VCrXbXCNhLybHA3qwtZq4ULQVag41/view?usp=drive_link' },
+        { id: 'AG03', name: 'มิ้น', role: 'ตัวแทนจำหน่าย', net: 0, orders: 0, target: 600, color: '#88C9A1', avatarUrl: 'https://drive.google.com/file/d/1IbQb1ke5fnuwz2i9Eo-EjzoKJZXLFdY_/view?usp=sharing' }
       ],
-      topGroups: [
-        { rank: 1, name: 'Game dog', orders: 15, net: 1128, badge: '⭐⭐⭐⭐⭐ ยอดฮิตอันดับ 1' },
-        { rank: 2, name: 'Locker ตู้เก็บของ', orders: 14, net: 776, badge: '⭐⭐⭐⭐⭐ ยอดฮิตอันดับ 2' },
-        { rank: 3, name: 'のび太 โนบิตะ', orders: 11, net: 440, badge: '⭐⭐⭐⭐⭐ ยอดฮิต' },
-        { rank: 4, name: 'Baby heading', orders: 9, net: 540, badge: '⭐⭐⭐⭐ นิยมมาก' },
-        { rank: 5, name: 'Choux bloom', orders: 6, net: 399, badge: '⭐⭐⭐⭐ นิยมมาก' }
-      ],
+      topGroups: [],
       groups: [
-        { code: 'G-C001', name: 'Baby heading', category: 'กลุ่มสอน', price: 129, agentCut: 39, net: 90, total: 100, uploaded: 84, status: 'ยังไม่ครบ', caption: '✨ กลุ่มสอนทำเฮดดิ้งสไตล์น่ารัก Baby heading ครบ 100 คลิป/งาน คุ้มมาก เข้ากลุ่มถาวรเพียง 129.-' },
-        { code: 'G-D001', name: 'Locker ตู้เก็บของ', category: 'กลุ่มของตกแต่ง', price: 69, agentCut: 19, net: 50, total: 25, uploaded: 25, status: 'อัพครบ', caption: '🎀 กลุ่มของตกแต่ง Locker ตู้เก็บของ อัปครบ 25 เซ็ตพร้อมใช้ แต่งป้ายแต่งร้านน่ารักมาก เพียง 69.-' },
-        { code: 'G-B001', name: "Baker's secret", category: 'กลุ่มบล็อก', price: 29, agentCut: 9, net: 20, total: 30, uploaded: 0, status: 'ยังไม่ครบ', caption: '🥐 กลุ่มบล็อกโทนเบเกอรี่ Baker\'s secret น่ารักละมุน เปิดจองราคาเบาๆ เพียง 29.-' },
-        { code: 'G-B002', name: 'Little Mabel', category: 'กลุ่มบล็อก', price: 69, agentCut: 25, net: 44, total: 70, uploaded: 70, status: 'อัพครบ', caption: '🍓 กลุ่มบล็อก Little Mabel อัปครบจุกๆ 70 งาน ใช้งานง่าย เข้ากลุ่มถาวรเพียง 69.-' },
-        { code: 'G-C002', name: 'Muffin gimeow', category: 'กลุ่มสอน', price: 39, agentCut: 19, net: 20, total: 20, uploaded: 20, status: 'อัพครบ', caption: '🐱 กลุ่มสอน Muffin gimeow ครบ 20 บทเรียน มือใหม่ทำตามได้ทันที ค่าเข้าเพียง 39.-' },
-        { code: 'G-B003', name: 'Cracker blam night box', category: 'กลุ่มบล็อก', price: 59, agentCut: 19, net: 40, total: 15, uploaded: 5, status: 'ยังไม่ครบ', caption: '🌙 กลุ่มบล็อก Cracker blam night box โทนเก๋ไม่ซ้ำใคร ทยอยอัปครบ 15 งาน ค่าเข้า 59.-' },
-        { code: 'G-A001', name: 'Cream berry', category: 'กลุ่มรวม', price: 99, agentCut: 20, net: 79, total: 70, uploaded: 70, status: 'อัพครบ', caption: '🍰 กลุ่มรวม Cream berry ครบ 70 งานจัดเต็ม โทนครีมเบอรี่ละมุน ค่าเข้าเพียง 99.-' },
-        { code: 'G-D003', name: 'Filter cream', category: 'กลุ่มของตกแต่ง', price: 99, agentCut: 29, net: 70, total: 15, uploaded: 15, status: 'อัพครบ', caption: '☁️ กลุ่มของตกแต่ง Filter cream อัปครบ 15 เซ็ต คุมโทนร้านสวยละมุน ค่าเข้า 99.-' },
-        { code: 'G-A002', name: 'Salee gaming', category: 'กลุ่มรวม', price: 129, agentCut: 39, net: 90, total: 50, uploaded: 50, status: 'อัพครบ', caption: '🎮 กลุ่มรวมสายเกม Salee gaming อัปครบ 50 งาน ทำป้ายเกมขายได้ทันที ค่าเข้า 129.-' },
-        { code: 'G-B004', name: 'White rose Box', category: 'กลุ่มบล็อก', price: 129, agentCut: 39, net: 90, total: 100, uploaded: 100, status: 'อัพครบ', caption: '🤍 กลุ่มบล็อก White rose Box อัปครบ 100 งาน สไตล์มินิมอลลูกคุณ ค่าเข้า 129.-' },
-        { code: 'G-B005', name: 'Meow meow group', category: 'กลุ่มบล็อก', price: 69, agentCut: 19, net: 50, total: 15, uploaded: 8, status: 'ยังไม่ครบ', caption: '🐾 กลุ่มบล็อกลายน้องแมว Meow meow group น่ารักใจละลาย ค่าเข้า 69.-' },
-        { code: 'G-A003', name: 'Q Garden', category: 'กลุ่มรวม', price: 69, agentCut: 19, net: 50, total: 140, uploaded: 140, status: 'อัพครบ', caption: '🌿 กลุ่มรวม Q Garden อัปครบ 140 งาน คุ้มเกินราคา ค่าเข้าเพียง 69.-' },
-        { code: 'G-B007', name: 'Cozy build box', category: 'กลุ่มบล็อก', price: 19, agentCut: 0, net: 19, total: 20, uploaded: 10, status: 'ยังไม่ครบ', caption: '🏡 กลุ่มบล็อก Cozy build box ราคาประหยัดเพียง 19.-' },
-        { code: 'G-A005', name: 'Mochi cookie group', category: 'กลุ่มรวม', price: 199, agentCut: 59, net: 140, total: 100, uploaded: 71, status: 'ยังไม่ครบ', caption: '🍪 กลุ่มรวมพรีเมียม Mochi cookie group จุใจ 100 งาน อัปแล้ว 71 งาน ค่าเข้า 199.-' },
-        { code: 'G-D002', name: 'Creamy gaming', category: 'กลุ่มของตกแต่ง', price: 39, agentCut: 10, net: 29, total: 25, uploaded: 25, status: 'อัพครบ', caption: '🎮 กลุ่มของตกแต่ง Creamy gaming โทนครีมสายเกม อัปครบ 25 งานพร้อมใช้ ค่าเข้าเพียง 39.-' },
-        { code: 'G-C010', name: 'Puddy', category: 'กลุ่มสอน', price: 69, agentCut: 19, net: 50, total: 30, uploaded: 30, status: 'อัพครบ', caption: '🍮 กลุ่มสอน Puddy อัปเดตเนื้อหาใหม่ครบจุกๆ เข้ากลุ่มถาวรเพียง 69.-' },
-        { code: 'G-B020', name: 'Project cyber', category: 'กลุ่มบล็อก', price: 69, agentCut: 19, net: 50, total: 25, uploaded: 25, status: 'อัพครบ', caption: '⚡ กลุ่มบล็อก Project cyber รีโนเวทป้ายกลุ่มใหม่หมด เท่ล้ำไม่ซ้ำใคร ค่าเข้า 69.-' }
+        {"code": "G-C001", "name": "Baby heading", "category": "กลุ่มสอน", "price": 129, "agentCut": 39, "net": 90, "total": 100, "uploaded": 84, "status": "ยังไม่ครบ", "caption": "กลุ่มสอน BABY HEADING ✍🏻\nคลิปมีเสียงพากย์ให้ มีพิกัดให้ทุกคลิป มีคลิปสอนหลากหลายแนว สามารถชี้พิกัดให้แอดมินเอฟมาลงได้\n\nอัพแล้ว 75 คลิป มีแพลนอัพต่อเรื่อยๆ\nและยังมีฟอนต์อีก 7 ฟอนต์\n\n\nhttps://drive.google.com/drive/folders/15KyBKrndGn770bvpvRLSC-6HXGse4lNo", "coverUrl": "https://drive.google.com/file/d/1v29wXMhw-v7zHKH2ge5KFHHZ85ZKMj-Q/view?usp=sharing", "rulesUrl": "https://drive.google.com/drive/folders/1ne_r4T__sEW3G7tmtIgh6mKcK35rWHLr?usp=sharing", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-D001", "name": "Locker ตู้เก็บของ", "category": "กลุ่มของตกแต่ง", "price": 69, "agentCut": 19, "net": 50, "total": 25, "uploaded": 25, "status": "อัพครบ", "caption": "₊˚ Locker ตู้เก็บของ  ˚₊ \n\nกลุ่มของตกแต่งที่ไม่ได้มีแค่ของตกแต่ง!!\nเน้นลายเส้นคุณหอม การันตีความหวานน่าอีส 🍮\nในกลุ่มยังมีบล็อกและตูนอื่นๆอีกมากมาย\nเข้าตอนนี้เพียง 69 บาทเท่านั้น\n\nอัพครบแล้ว 25 เซท มีอัพเพิ่มเรื่อยๆ\nรีเควสธีม/นักวาด/ชี้พิกัดให้แอดมินเอฟมาลงได้!\nสนใจเข้ากลุ่ม ib ได้เลยค่ะ 📩\n\nEx. https://drive.google.com/drive/folders/1p6glllZ-mVtNFLdFlEyVS5R4aXw_D8cl?usp=sharing", "coverUrl": "https://drive.google.com/file/d/1yQAXJ5OsCRNeGnyp2ZTG03mLmx-NXNDf/view?usp=sharing", "rulesUrl": "https://drive.google.com/drive/folders/1EGJcGxmMpLlOJO4k_eGi42YYoW3gpEpJ?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-B001", "name": "Baker's secret", "category": "กลุ่มบล็อก", "price": 29, "agentCut": 9, "net": 20, "total": 30, "uploaded": 0, "status": "ยังไม่ครบ", "caption": "♡ ┈ ex. Baker's secret  𓈒 ೀ\n‿‿ กลุ่มบล็อกสุดน่ารัก 🐇\nค่าเข้า 29 thb 127 คนแรกเท่านั้น \nบล็อกเฉพาะทยอยอัพ 30 งาน❕\n\nhttps://drive.google.com/drive/folders/1mmo68fjY_XuSSmNbaap8HHLPavcX9X2w?usp=sharing", "coverUrl": "https://drive.google.com/file/d/1HmzdXwl5Yh_gEUrvrRzyYaVK3EJQQt1X/view?usp=sharing", "rulesUrl": "https://drive.google.com/drive/folders/1Pj736KFN8Q9McUD2ZzBH0KkJ8O6NqnA8?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-B002", "name": "Little Mabel", "category": "กลุ่มบล็อก", "price": 69, "agentCut": 25, "net": 44, "total": 70, "uploaded": 70, "status": "อัพครบ", "caption": "𝐋𝐢𝐭𝐭𝐥𝐞 𝐌𝐚𝐛𝐞𝐥\nกลุ่มบล็อกเฉพาะสุดคิ้ว♡\nทยอยอัพบล็อกเฉพาะถึง 70 บล็อก\nปัจจุบันอัพเบล็อกไม่เฉพาะแล้ว 100+\nแอดดึงเมลไว อัพดุขนาดนี้ ไม่เข้าพลาดแล้วน้า\n\n\n𝐄𝐗 : 𝐋𝐢𝐭𝐭𝐥𝐞 𝐌𝐚𝐛𝐞𝐥\nhttps://drive.google.com/drive/folders/1nselQfmYt8Kp6KWXEjl8EHEgSpLOJIXA", "coverUrl": "https://drive.google.com/file/d/1JqUDJuKX9wpOFwRXuWh2mz_6edgC-XmU/view?usp=sharing", "rulesUrl": "https://drive.google.com/drive/folders/1gSodlDv3jtgkymsDZuMNRpfccwN_STHP?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-C002", "name": "Muffin gimeow", "category": "กลุ่มสอน", "price": 39, "agentCut": 19, "net": 20, "total": 20, "uploaded": 20, "status": "อัพครบ", "caption": "◇●𝙈𝙪𝙛𝙛𝙞𝙣  𝙜𝙞𝙢𝙚𝙤𝙬●◇\nกลุ่มบล็อกเฉพาะและไม่เฉพาะสุดคุ้ม\nรวมทุกสิ่งอย่างที่เหมาะสำหรับทำป้ายไว้ในกลุ่มเดียว\nอัพครบแล้ว มีอัพแถม!\n\n𝐄𝐗 : 𝙈𝙪𝙛𝙛𝙞𝙣  𝙜𝙞𝙢𝙚𝙤𝙬\nhttps://drive.google.com/drive/folders/1PSzgDuAE5urwtd9FtK-A6f9S64xWAz-h", "coverUrl": "https://drive.google.com/file/d/19AaoTxAUD0saHS7Fc6zT7H-DhKM8afhI/view?usp=sharing", "rulesUrl": "https://drive.google.com/drive/folders/1LSl_uLyFZU1YDGAaxZYYga4ft0ErqRe7?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-B003", "name": "Cracker blam night box", "category": "กลุ่มบล็อก", "price": 59, "agentCut": 19, "net": 40, "total": 15, "uploaded": 5, "status": "ยังไม่ครบ", "caption": "🐳⌗ Cracker Blam Night box 𓂋𓈒◌\n🦭 𓏔 ค่าเข้า 59฿ จำกัด 50 คนแรก\n🦭 𓏔 อัพบล็อกเฉพาะ 15 บล็อก\n🪼รีบเข้าก่อนอัพราคา พลาดแล้วพลาดเลย!!!💪\n\nhttps://drive.google.com/drive/folders/1mzmGBfb6gXqKlaeYj2ZJ9515RziUilnf", "coverUrl": "https://drive.google.com/file/d/1-gygyQL28hhTgNBnphX0aieIrV_g9IQ0/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1VSgiJgSzbrYqdwpi7aLrAHvpMuRGGcpM?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-A001", "name": "Cream berry", "category": "กลุ่มรวม", "price": 99, "agentCut": 20, "net": 79, "total": 70, "uploaded": 70, "status": "อัพครบ", "caption": "𝐋𝐢𝐭𝐭𝐥𝐞 𝐌𝐚𝐛𝐞𝐥\nกลุ่มบล็อกเฉพาะสุดคิ้ว♡\nทยอยอัพบล็อกเฉพาะถึง 70 บล็อก\nปัจจุบันอัพเบล็อกไม่เฉพาะแล้ว 100+\nแอดดึงเมลไว อัพดุขนาดนี้ ไม่เข้าพลาดแล้วน้า\n\n\n𝐄𝐗 : 𝐋𝐢𝐭𝐭𝐥𝐞 𝐌𝐚𝐛𝐞𝐥\nhttps://drive.google.com/drive/folders/1nselQfmYt8Kp6KWXEjl8EHEgSpLOJIXA", "coverUrl": "https://drive.google.com/file/d/1ARca8pz3AYFzq9evdZhKFuS1vBg1cROl/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1Mu3AvcyD7TKOsK-iSlCS4Jzkn6jmv4k9?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-D003", "name": "Filter cream", "category": "กลุ่มของตกแต่ง", "price": 99, "agentCut": 29, "net": 70, "total": 15, "uploaded": 15, "status": "อัพครบ", "caption": "ตัวอย่างกลุ่ม Filter Cream🫧🧁\nอัพงานครบแล้ว 15เซ็ต แอดมินดึงเมลไวจ๊วด\n\nhttps://drive.google.com/drive/folders/1P0WsOd4NMDIIUCpI7Eh-7S7BT8tNEbIy?usp=sharing", "coverUrl": "https://drive.google.com/file/d/1SV2_UQpBR00o6MUjsNPEQfEQ65aGpcyU/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1bhUx_41s1su_LPPAbkdwmOPv5PwPJVlz?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-A002", "name": "Salee gaming", "category": "กลุ่มรวม", "price": 129, "agentCut": 39, "net": 90, "total": 50, "uploaded": 50, "status": "อัพครบ", "caption": "ꔛ⋆⁺ Ex.Salee Gaming.  ⌇ ⁺◦\n‎ 𓈃 กลุ่มที่รวบรวมของแต่งแนวเกมส์แน่นๆ สายADS ห้ามพลาด มีทั้งตูนเฉพาะและบล้อกเฉพาะกลุ่ม ตูนมากมาย แอดอัพงานแบบจุกๆ รีเควสได้ แอดใจดีสุดๆไม่มีเทแน่นอน รับประกันความคุ้ม💐🍃\n-อัพงานครบแล้ว มีอัพต่อเรื่อยๆ-\n\n🚏ตัวอย่างกลุ่มตรงนี้ ꔛ ⋆⁺ \nhttps://drive.google.com/drive/folders/1-E90fTGxxEnvAhkOH6_6JEKeRGzxj87z", "coverUrl": "https://drive.google.com/file/d/1PpzD3XMczs0Ng5472GsHxHyn682DuYjv/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1A9tv-So1sPWcGcoD9ZUzfgfkifUjPSwm?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-B004", "name": "White rose Box", "category": "กลุ่มบล็อก", "price": 129, "agentCut": 39, "net": 90, "total": 100, "uploaded": 100, "status": "อัพครบ", "caption": "˓𓄹 ࣪˖Ex. White Rose Box. 💌Ꮺ\n˚ ˑ ֗ ִ  ྀི 🍽️ กลุ่มบล็อกเฉพาะ🍚 ֺ⭑\n\n𓏔 แอดอัพงานมากกว่า 100 บล็อก💡*\n𓏔 เข้ามาคุ้มแน่นอนค้าบ\n𓏔มีทั้งบล็อกเฉพาะกลุ่ม ของแต่งลงสีเฉพาะกลุ่ม รีบมาเข้าก่อนอัพราคาน้า\n🪞⁺◟คุ้มขนาดนี้ไม่เข้าไม่ได้แล้วᯤﾟ･🥣\n✦⋆𓈒🍶รีบเข้าก่อนอัพราคาน้า 📨 ₊˚。\n-หยุดอัพงานแล้ว-\n\nhttps://drive.google.com/drive/folders/10JSXeOOexq_G-592MsiGn_GSZNXOr-WI", "coverUrl": "https://drive.google.com/file/d/1u1g2GA7AXkXEvZ2gWklHntr8ainRg0Xp/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1HBGB0Cuxv9L8EQPGpQ-ActP5SvZ7Exa0?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-B005", "name": "Meow meow group", "category": "กลุ่มบล็อก", "price": 69, "agentCut": 19, "net": 50, "total": 15, "uploaded": 8, "status": "ยังไม่ครบ", "caption": "Meow meow group \nกลุ่มบล็อกเฉพาะหวานๆ แพลนอัพ 15 บล็อก\nพร้อมของตกแต่งเฉพาะ เอฟเฟค ไอคอน\nเหมาะกับมือใหม่ที่หากลุ่มเริ่มต้นงบน้อย\n\nhttps://drive.google.com/drive/folders/11WcWvuo8R5iH15lSxGgN_Qn7COD5iOjo?usp=sharing", "coverUrl": "https://drive.google.com/file/d/1kBuhvVHmw7aYwzwsKHHRKLVumr3-ifzJ/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/19e53YmgU4fT_6f-btfEjuQD00pXNvvAs?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-A003", "name": "Q Garden", "category": "กลุ่มรวม", "price": 69, "agentCut": 19, "net": 50, "total": 140, "uploaded": 140, "status": "อัพครบ", "caption": "˚◡̈ กลุ่ม Q Garden •⁺ º·\nกลุ่มรวมราคาประหยัด อัพงานตามใจแอดมิน\n˚♡ อัพของตกแต่งแล้วมากกว่า 140 เซ็ต 🦌 ꒱ \n\n ෆ⃛ ค่าเข้า 69 บาทเท่านั้น ﹆ ˚ 🖖🏻\n‼️แอดมินดึงเมลไว .❅·\nhttps://drive.google.com/drive/folders/13YrVgPjOu5mr-1VMpei719dfixt3sW7_", "coverUrl": "https://drive.google.com/file/d/1w6_QQOmkYNyQZjndSPmxFDj7NiyFeNal/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1SL8eUm21-p1-JAYogZH4TTKlY8sTP9yt?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-B007", "name": "Cozy build box", "category": "กลุ่มบล็อก", "price": 19, "agentCut": 0, "net": 19, "total": 20, "uploaded": 10, "status": "ยังไม่ครบ", "caption": "- ,, 🐈‍⬛ จัดโปร กลุ่ม Cozy build box⌇·˚ ༘\n\n𖠗 🐇 ꞋꞌꞋพารา 19 บาท 50 ที่นั่ง♡🎀 𓄹 . ִ ֗\n\n𓏶 𓈒 𐬹 🐰 𓈒 ﾟ  รีบเข้าก่อนอัพราคาน้า𖦹ׁ ✿̵\nㅈ ㅈ\n\nhttps://drive.google.com/drive/folders/1-3QdDwd_yfm6VfZde69-8Azce0OaCZdV", "coverUrl": "https://drive.google.com/file/d/1Lt2bf7aLU11dRDAkIBqCEQqUfUDQSfMn/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1ZtZLJn5HeFmMhKHi5wSQjRYjBLzYQgeR?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-A005", "name": "Mochi cookie group", "category": "กลุ่มรวม", "price": 199, "agentCut": 59, "net": 140, "total": 100, "uploaded": 71, "status": "ยังไม่ครบ", "caption": "ตัวอย่างกลุ่ม | Mochi Cookie Group ☁❄\n‼️ค่าเข้า 199.-‼️\nเน้นคลิปสอนแต่งฟอนต์จุกๆ\n• กลุ่มรวมทุกอย่าง ที่เข้าแล้วคุ้มแน่นอน! ของในกลุ่มมีทั้งบล็อก,ตูน,ขตต,คลิปสอนของจำเป็นในการแต่งป้ายต่างๆ แอดอัพงานให้ใช้เรื่อยๆ เข้าปุ๊บได้ใช้ของเลย ไม่ต้องรอนานหลายชั่วโมง\n\nคลิปสอน 71/100\nบล็อกเฉพาะ 23\nบล็อกไม่เฉพาะ 78/100\n\nhttps://drive.google.com/drive/folders/1Yi9dnGt1rxD2zLNpZVWCT6lz69zGYekr?usp=drive_link", "coverUrl": "https://drive.google.com/file/d/1UETkk1LwDu2Fk7JWnSXQsQZu7v_3Xng1/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1ujJ-pIMdWoEVYsCYFfBCPwADXueVCHgL?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-D002", "name": "Creamy gaming", "category": "กลุ่มของตกแต่ง", "price": 39, "agentCut": 10, "net": 29, "total": 25, "uploaded": 25, "status": "อัพครบ", "caption": "🎮Ex.CREAMMY GAMING\nกลุ่มของตกแต่งแนวเกมส์ลงสีเฉพาะกลุ่ม \nงานสวยสีสด แอดดึงเมลไว อัพครบแล้ว มีอัพแถมต่อ!\n\nhttps://drive.google.com/drive/folders/1FkPrEj8oZy-oE3lIYUXsbgryrLMrKYAE?usp=sharing", "coverUrl": "https://drive.google.com/file/d/1K458oTqui3mOiFKUIdHS69cjSbPUE7u4/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1kulg1bkpxAW4dOhe6wqEdELQDrUvhlqB?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-C010", "name": "Puddy", "category": "กลุ่มสอน", "price": 69, "agentCut": 19, "net": 50, "total": 30, "uploaded": 30, "status": "อัพครบ", "caption": "กลุ่มคอสสอน Puddy🍮💕\n\nกลุ่มคอสสำหรับมือใหม่ เริ่มจากศูนย์ก็ยังทำได้\nง่ายๆ คลิปไม่เกิน 5-7 นาที เบสิค นุ่มๆ ไม่สับสน  \nอัพทั้งหมด 20 คอส💕\n\n\nhttps://drive.google.com/drive/folders/1mPqhm9D81LVJFL-BQO9dMmYhskk_5iaG", "coverUrl": "https://drive.google.com/file/d/1oBnTLPEV03wa7Xf0pByCWPcryZe9Mz__/view?usp=drive_link", "rulesUrl": "https://drive.google.com/drive/folders/1L6-nks2rgOIa2kniq-t1VIFA_SC6nxEU?usp=drive_link", "lineUrl": "", "fileUrl": "", "previewUrl": ""},
+        {"code": "G-B020", "name": "Project cyber", "category": "กลุ่มบล็อก", "price": 69, "agentCut": 19, "net": 50, "total": 25, "uploaded": 25, "status": "อัพครบ", "caption": "", "coverUrl": "", "rulesUrl": "", "lineUrl": "", "fileUrl": "", "previewUrl": ""}
       ],
       fdrops: [
         { code: 'F-001', name: 'เซ็ตป้ายเกม ROV พรีเมียม 01', category: 'ป้ายสำเร็จรูป', price: 120, agentCut: 30, net: 90, status: 'พร้อมส่ง', sold: 4, note: 'เซ็ตขายดี ยอดฮิต' },
@@ -1443,29 +1607,13 @@
         { code: 'F-004', name: 'งานเอฟเซ็ตตูนจิบิ คอลเลกชันแมวเหมียว', category: 'ตูนสำเร็จรูป', price: 99, agentCut: 25, net: 74, status: 'พร้อมส่ง', sold: 5, note: 'สิทธิ์ขาดเชิงพาณิชย์' },
         { code: 'F-005', name: 'เซ็ตกรอบเรทเกม & แอพพรีเมียม', category: 'กรอบเรท', price: 250, agentCut: 50, net: 200, status: 'รออัปเดต', sold: 1, note: 'แพลนเพิ่มลายใหม่' }
       ],
-      orders: [
-        { date: '2026-01-31', type: 'กลุ่ม', item: 'のび太 โนบิตะ', agent: 'อื่นๆ', gross: 59, agentCut: 19, net: 40, note: 'สัปดาห์ที่ 5' },
-        { date: '2026-01-31', type: 'กลุ่ม', item: 'Game dog', agent: 'เมล', gross: 129, agentCut: 29, net: 100, note: 'โปรคู่' },
-        { date: '2026-01-31', type: 'กลุ่ม', item: 'Locker ตู้เก็บของ', agent: 'อื่นๆ', gross: 69, agentCut: 19, net: 50, note: 'สัปดาห์ที่ 5' },
-        { date: '2026-01-30', type: 'กลุ่ม', item: 'Little Mabel', agent: 'เมล', gross: 69, agentCut: 25, net: 44, note: 'สัปดาห์ที่ 5' },
-        { date: '2026-01-30', type: 'กลุ่ม', item: 'Salee gaming', agent: 'อื่นๆ', gross: 129, agentCut: 39, net: 90, note: 'สัปดาห์ที่ 5' },
-        { date: '2026-01-30', type: 'กลุ่ม', item: 'のび太 โนบิตะ', agent: 'จี้', gross: 59, agentCut: 19, net: 40, note: 'สัปดาห์ที่ 5' },
-        { date: '2026-01-29', type: 'กลุ่ม', item: 'Locker ตู้เก็บของ', agent: 'เมล', gross: 69, agentCut: 19, net: 50, note: 'สัปดาห์ที่ 5' },
-        { date: '2026-01-28', type: 'ปล่อยเอฟ', item: 'เซ็ตบล็อกมินิมอล Bakery & Cafe', agent: 'เมล', gross: 150, agentCut: 0, net: 180, note: 'เอฟเซ็ตใหญ่' }
-      ],
+      orders: [],
       salesPeriod: 'week',
-      calYear: 2026,
-      calMonth: 11, // 0-indexed (11 = ธันวาคม 2026)
-      customers: [
-        { name: 'hlopaxcg@gmail.com', lineId: 'killykung', totalSpent: 50, points: 1, pointsGoal: 9, lastPurchase: '2026-12-28', note: 'ลูกค้ากลุ่มบล็อก' },
-        { name: 'คุณแพรว (ตัวอย่าง)', lineId: 'praew_shop', totalSpent: 387, points: 9, pointsGoal: 9, lastPurchase: '2026-12-29', note: 'ครบ 9 แต้มพร้อมแลก' },
-        { name: 'คุณมินนี่ (ตัวอย่าง)', lineId: 'minnie_art', totalSpent: 250, points: 5, pointsGoal: 9, lastPurchase: '2026-12-30', note: 'สะสมต่อเนื่อง' }
-      ],
-      events: [
-        { title: 'โปรส่งท้ายปี 2026 เข้า 2 กลุ่มลด 20฿', type: 'โปรโมชั่น', startDate: '2026-12-28', endDate: '2026-12-31', groupName: 'ทุกกลุ่ม', detail: 'ใช้ได้เฉพาะลูกค้าใหม่และตัวแทน' },
-        { title: 'เปิดตัวป้ายใหม่ Project cyber', type: 'เปิดกลุ่มใหม่', startDate: '2026-12-30', endDate: '2027-01-05', groupName: 'Project cyber', detail: 'รีโนเวทป้ายกลุ่มใหม่ทั้งหมด' },
-        { title: 'โปรต้อนรับปี 2027 แจกแต้ม x2', type: 'กิจกรรมร้าน', startDate: '2027-01-01', endDate: '2027-01-07', groupName: 'ทุกกลุ่ม', detail: 'ซื้อ 1 กลุ่มรับ 2 แต้มสะสม' }
-      ]
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      customers: [],
+      events: [],
+      blacklist: []
     };
 
     // =========================================================================
@@ -1843,6 +1991,19 @@
       return found;
     }
 
+    function renderGroupCoverHtml(url, name, cls = 'w-full h-36') {
+      const thumb = toDriveThumbUrl(url);
+      const safeName = String(name || 'Memphis').replace(/"/g, '&quot;');
+      const initial = String(name || 'M').trim().slice(0, 2).toUpperCase();
+      if (thumb) {
+        return `<div class="${cls} relative overflow-hidden bg-accent-soft flex items-center justify-center shrink-0">
+          <img src="${thumb}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none" class="w-full h-full items-center justify-center text-accent font-bold text-sm bg-accent-soft">${initial}</div>
+        </div>`;
+      }
+      return `<div class="${cls} relative overflow-hidden bg-accent-soft flex items-center justify-center text-accent font-bold text-sm shrink-0">${initial}</div>`;
+    }
+
     function renderProfileChrome() {
       const ag = getActiveAgentObj();
       if (!ag) return;
@@ -1943,22 +2104,28 @@
         `;
       }).join('');
 
-      // Top Groups
-      document.getElementById('homeTopGroupsList').innerHTML = state.topGroups.map(g => `
-        <div class="flex items-center justify-between p-2.5 rounded-2xl bg-accent-soft">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-7 h-7 rounded-xl btn-accent text-xs font-bold flex items-center justify-center shrink-0">#${g.rank}</span>
-            <div class="min-w-0">
-              <div class="text-xs sm:text-sm font-semibold truncate">${g.name}</div>
-              <div class="text-[11px] text-muted">${g.badge}</div>
-            </div>
-          </div>
-          <div class="text-right shrink-0 pl-2">
-            <div class="text-xs sm:text-sm font-bold text-accent">${formatBaht(g.net)}</div>
-            <div class="text-[11px] text-muted">${g.orders} คนเข้า</div>
-          </div>
-        </div>
-      `).join('');
+      // Top Groups (with group cover thumbnail)
+      document.getElementById('homeTopGroupsList').innerHTML = state.topGroups.length
+        ? state.topGroups.map(g => {
+            const matchedGrp = state.groups.find(x => x.name === g.name || x.code === g.code);
+            const cover = g.coverUrl || (matchedGrp && matchedGrp.coverUrl) || '';
+            return `
+            <div class="flex items-center justify-between p-2.5 rounded-2xl bg-accent-soft">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-lg btn-accent text-[11px] font-bold flex items-center justify-center shrink-0">#${g.rank}</span>
+                ${renderGroupCoverHtml(cover, g.name, 'w-9 h-9 rounded-xl')}
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-semibold truncate">${g.name}</div>
+                  <div class="text-[11px] text-muted">${g.badge}</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0 pl-2">
+                <div class="text-xs sm:text-sm font-bold text-accent">${formatBaht(g.net)}</div>
+                <div class="text-[11px] text-muted">${g.orders} คนเข้า</div>
+              </div>
+            </div>`;
+          }).join('')
+        : `<div class="p-5 rounded-2xl bg-accent-soft text-center text-xs text-muted">ยังไม่มีออเดอร์ในงวดนี้ — ระบบรีเซ็ตพร้อมรับยอดจริงแล้ว ✨</div>`;
 
       // Recent orders
       const q = state.searchQuery.trim().toLowerCase();
@@ -1966,7 +2133,7 @@
         !q || o.item.toLowerCase().includes(q) || o.agent.toLowerCase().includes(q) || o.type.toLowerCase().includes(q)
       ).slice(0, 6);
 
-      document.getElementById('homeRecentOrdersBody').innerHTML = filteredOrders.map(o => `
+      document.getElementById('homeRecentOrdersBody').innerHTML = filteredOrders.length ? filteredOrders.map(o => `
         <tr class="hover:bg-slate-400/5">
           <td class="py-2.5 pr-3 text-muted whitespace-nowrap">${o.date}</td>
           <td class="py-2.5 px-2">
@@ -1977,7 +2144,7 @@
           <td class="py-2.5 px-2 text-right">${formatBaht(o.gross)}</td>
           <td class="py-2.5 pl-2 text-right font-bold text-accent">${formatBaht(o.net)}</td>
         </tr>
-      `).join('');
+      `).join('') : `<tr><td colspan="6" class="py-6 text-center text-xs text-muted">ยังไม่มีรายการขาย — พร้อมเริ่มบันทึกยอดจริง</td></tr>`;
     }
 
     function renderStore() {
@@ -1986,7 +2153,7 @@
       const fBtn = document.getElementById('tabFdropBtn');
       gBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold ${isGroups ? 'btn-accent' : 'btn-soft'}`;
       fBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold ${!isGroups ? 'btn-accent' : 'btn-soft'}`;
-      gBtn.innerHTML = `<i data-lucide="layers" class="w-3.5 h-3.5 inline mr-1"></i> กลุ่มเข้าเรียน (${state.groups.length})`;
+      gBtn.innerHTML = `<i data-lucide="layers" class="w-3.5 h-3.5 inline mr-1"></i> กลุ่ม (${state.groups.length})`;
       fBtn.innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5 inline mr-1"></i> ไฟล์ปล่อยเอฟ (${state.fdrops.length})`;
 
       const items = isGroups ? state.groups : state.fdrops;
@@ -2017,51 +2184,57 @@
           ? `✨ ${item.name} (${item.category}) • อัปแล้ว ${item.uploaded}/${item.total} งาน ค่าเข้ากลุ่มถาวรเพียง ${item.price}.-`
           : `🔥 ไฟล์ปล่อยเอฟ ${item.name} (${item.category}) • ${item.note || 'ไฟล์พร้อมส่ง'} ราคาเพียง ${item.price}.-`;
         const caption = (item.caption && item.caption.trim()) ? item.caption.trim() : fallbackCaption;
+        const coverSrc = item.coverUrl || item.previewUrl || '';
         const quickLinks = [];
-        if (item.coverUrl) quickLinks.push(`<a href="${item.coverUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">🖼️ ปก</a>`);
+        if (item.rulesUrl) quickLinks.push(`<a href="${item.rulesUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">📜 กฎกลุ่ม</a>`);
         if (item.lineUrl) quickLinks.push(`<a href="${item.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">💬 กลุ่ม</a>`);
         if (item.fileUrl || item.deliveryUrl) quickLinks.push(`<a href="${item.fileUrl || item.deliveryUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">📁 ไฟล์</a>`);
         if (item.previewUrl) quickLinks.push(`<a href="${item.previewUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-accent-soft text-[11px] text-accent hover:underline">👀 ตัวอย่าง</a>`);
 
         return `
-          <div class="theme-card p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-2.5">
-              <div class="flex items-start justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-accent-soft text-accent text-[11px] font-bold">${item.code}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${statusCls}">${item.status}</span>
-              </div>
-              <div>
-                <h3 class="font-bold text-sm sm:text-base leading-snug">${item.name}</h3>
-                <div class="text-xs text-muted mt-0.5">${item.category} ${isGroups ? `• อัปแล้ว ${item.uploaded}/${item.total} งาน` : `• ขายแล้ว ${item.sold} ชิ้น`}</div>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5 text-center p-2.5 rounded-2xl bg-accent-soft">
-                <div>
-                  <div class="text-[10px] text-muted">ขายเต็ม</div>
-                  <div class="text-xs sm:text-sm font-bold">${formatBaht(item.price)}</div>
-                </div>
-                <div>
-                  <div class="text-[10px] text-muted">ตัวแทนเก็บ</div>
-                  <div class="text-xs sm:text-sm font-bold text-rose-500">${formatBaht(item.agentCut)}</div>
-                </div>
-                <div>
-                  <div class="text-[10px] text-muted">ส่งร้าน</div>
-                  <div class="text-xs sm:text-sm font-bold text-accent">${formatBaht(item.net)}</div>
+          <div class="theme-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative">
+                ${renderGroupCoverHtml(coverSrc, item.name, 'w-full h-36 sm:h-40')}
+                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-black/60 backdrop-blur-sm text-white text-[11px] font-bold shadow-sm">${item.code}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shadow-sm backdrop-blur-sm ${isDone ? 'bg-emerald-600/90 text-white' : 'bg-amber-500/90 text-white'}">${item.status}</span>
                 </div>
               </div>
-              <div class="p-2.5 rounded-xl custom-input text-[11px] text-muted leading-relaxed line-clamp-2" title="${caption.replace(/"/g, '&quot;')}">
-                ${caption}
+              <div class="p-4 pb-2 space-y-2.5">
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base leading-snug">${item.name}</h3>
+                  <div class="text-xs text-muted mt-0.5">${item.category} ${isGroups ? `• อัปแล้ว ${item.uploaded}/${item.total} งาน` : `• ขายแล้ว ${item.sold} ชิ้น`}</div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center p-2.5 rounded-2xl bg-accent-soft">
+                  <div>
+                    <div class="text-[10px] text-muted">ขายเต็ม</div>
+                    <div class="text-xs sm:text-sm font-bold">${formatBaht(item.price)}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-muted">ตัวแทนเก็บ</div>
+                    <div class="text-xs sm:text-sm font-bold text-rose-500">${formatBaht(item.agentCut)}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] text-muted">ส่งร้าน</div>
+                    <div class="text-xs sm:text-sm font-bold text-accent">${formatBaht(item.net)}</div>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded-xl custom-input text-[11px] text-muted leading-relaxed line-clamp-2" title="${caption.replace(/"/g, '&quot;')}">
+                  ${caption}
+                </div>
+                ${quickLinks.length ? `<div class="flex flex-wrap gap-1.5">${quickLinks.join('')}</div>` : ''}
               </div>
-              ${quickLinks.length ? `<div class="flex flex-wrap gap-1.5">${quickLinks.join('')}</div>` : ''}
             </div>
 
-            <div class="flex gap-1.5 pt-1">
-              <button data-view-caption="${encodeURIComponent(caption)}" data-view-title="${encodeURIComponent(item.name)}" class="view-cap-btn px-2.5 py-2 rounded-xl text-xs font-semibold custom-input" title="ดูกฎและคำโปรยเต็ม">
+            <div class="flex gap-1.5 p-4 pt-2">
+              <button data-view-caption="${encodeURIComponent(caption)}" data-view-title="${encodeURIComponent(item.name)}" data-view-rules="${encodeURIComponent(item.rulesUrl || '')}" class="view-cap-btn px-2.5 py-2 rounded-xl text-xs font-semibold custom-input" title="ดูกฎกลุ่มและคำโปรย">
                 <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
               </button>
               <button data-copy-caption="${encodeURIComponent(caption)}" class="copy-cap-btn flex-1 py-2 rounded-xl text-xs font-semibold btn-soft">
                 <i data-lucide="copy" class="w-3.5 h-3.5 inline mr-1"></i> คัดลอกคำโปรย
               </button>
-              <button data-quick-order="${item.code}" data-quick-type="${isGroups ? 'กลุ่ม' : 'ปล่อยเอฟ'}" class="quick-ord-btn px-3 py-2 rounded-xl text-xs font-semibold btn-accent" title="สั่งซื้อ / บันทึกออเดอร์">
+              <button data-quick-order="${item.code}" data-quick-type="${isGroups ? 'กลุ่ม' : 'ปล่อยเอฟ'}" class="quick-ord-btn px-3 py-2 rounded-xl text-xs font-semibold btn-accent" title="สั่งซื้อออเดอร์ให้ลูกค้า">
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
               </button>
             </div>
@@ -2092,12 +2265,15 @@
         const done = rem === 0;
         return `
           <div class="theme-card p-4 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="text-[11px] font-semibold text-accent">${g.code} • ${g.category}</div>
-                <h3 class="font-bold text-sm sm:text-base">${g.name}</h3>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${renderGroupCoverHtml(g.coverUrl, g.name, 'w-14 h-14 rounded-2xl border border-slate-400/20')}
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-accent">${g.code} • ${g.category}</div>
+                  <h3 class="font-bold text-sm sm:text-base truncate">${g.name}</h3>
+                </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${done ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${done ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
                 ${done ? 'อัพครบแล้ว' : `เหลืออีก ${rem} งาน`}
               </span>
             </div>
@@ -2369,9 +2545,69 @@
       document.getElementById('calendarDaysGrid').innerHTML = cells.join('');
     }
 
+    function renderBlacklistView() {
+      const qEl = document.getElementById('blSearchInput');
+      const bankEl = document.getElementById('blBankFilter');
+      const q = ((qEl ? qEl.value : '') || state.searchQuery || '').trim().toLowerCase();
+      const bankF = bankEl ? bankEl.value : 'all';
+
+      const list = (state.blacklist || []).filter(item => {
+        const matchBank = bankF === 'all' || (item.accountType || '').toLowerCase().includes(bankF.toLowerCase());
+        const hay = [item.fullName, item.facebookName, item.accountType, item.accountNumber, item.incident, item.reportedBy].join(' ').toLowerCase();
+        return matchBank && (!q || hay.includes(q));
+      });
+
+      const cnt = document.getElementById('blTotalCount');
+      if (cnt) cnt.textContent = (state.blacklist || []).length;
+
+      const grid = document.getElementById('blacklistGrid');
+      if (!grid) return;
+      if (!list.length) {
+        grid.innerHTML = `<div class="theme-card p-8 col-span-full text-center space-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 mx-auto flex items-center justify-center"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+          <div class="font-bold text-sm">${(state.blacklist || []).length ? 'ไม่พบรายชื่อที่ตรงกับคำค้นหา' : 'ยังไม่มีรายชื่อ Blacklist ในระบบ'}</div>
+          <p class="text-xs text-muted">หากพบพฤติกรรมไม่เหมาะสมหรือสลิปปลอม กดปุ่ม “แจ้งรายชื่อ BL” เพื่อเตือนภัยให้ตัวแทนทุกคนในเครือทันที</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <div class="theme-card p-4 space-y-3 border-l-4 border-rose-500">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-sm sm:text-base text-rose-600 truncate">${item.fullName || 'ไม่ระบุชื่อ-นามสกุล'}</div>
+              <div class="text-xs text-muted flex items-center gap-1 mt-0.5">
+                <i data-lucide="user-x" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">FB: ${item.facebookName || '-'}</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600 text-[11px] font-bold shrink-0">${item.accountType || 'ไม่ระบุบัญชี'}</span>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-accent-soft flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] text-muted">เลขบัญชี / พร้อมเพย์ / วอเลท</div>
+              <div class="font-mono font-bold text-xs sm:text-sm truncate">${item.accountNumber || '-'}</div>
+            </div>
+            ${item.accountNumber ? `<button data-copy-bl="${encodeURIComponent(item.accountNumber)}" class="copy-bl-btn px-2.5 py-1 rounded-lg btn-soft text-[11px] font-semibold shrink-0">คัดลอก</button>` : ''}
+          </div>
+
+          <div class="p-3 rounded-xl bg-rose-500/10 text-xs leading-relaxed">
+            <div class="font-semibold text-rose-600 mb-0.5">⚠️ ประสบการณ์ไม่ดี / สาเหตุเตือนภัย:</div>
+            <div>${item.incident || '-'}</div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-muted pt-1 border-t border-slate-400/15">
+            <span>แจ้งโดย: <strong>${item.reportedBy || '-'}</strong></span>
+            <span>วันที่บันทึก: ${item.recordedDate || '-'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function switchView(viewName) {
       state.currentView = viewName;
-      ['home', 'store', 'projects', 'orders', 'agents', 'sales', 'customers', 'calendar'].forEach(v => {
+      ['home', 'store', 'projects', 'orders', 'agents', 'sales', 'customers', 'calendar', 'blacklist'].forEach(v => {
         const el = document.getElementById('view-' + v);
         if (el) el.classList.toggle('hidden', v !== viewName);
       });
@@ -2390,12 +2626,21 @@
       else if (state.currentView === 'sales') renderSalesView();
       else if (state.currentView === 'customers') renderCustomersView();
       else if (state.currentView === 'calendar') renderCalendarView();
+      else if (state.currentView === 'blacklist') renderBlacklistView();
       if (window.lucide) lucide.createIcons();
     }
 
     // =========================================================================
-    // 5. ORDER MODAL & HELPERS
+    // 5. SMART CHECKOUT MODAL & HELPERS (SLIPOK + AUTO-DRIVE + LINE LINK)
     // =========================================================================
+    const checkoutState = {
+      type: 'กลุ่ม',
+      code: '',
+      item: null,
+      slipBase64: '',
+      slipMimeType: ''
+    };
+
     function populateOrderItems(preselectCode) {
       const type = document.getElementById('ordType').value;
       const select = document.getElementById('ordItem');
@@ -2407,39 +2652,68 @@
       updateOrderPreview();
     }
 
-    function recalcOrderNet() {
-      const gross = Math.max(0, Number(document.getElementById('ordPriceInput').value) || 0);
-      const cut = Math.max(0, Number(document.getElementById('ordCutInput').value) || 0);
-      const net = Math.max(0, gross - cut);
-      document.getElementById('ordPreviewGross').textContent = formatBaht(gross);
-      document.getElementById('ordPreviewCut').textContent = formatBaht(cut);
-      document.getElementById('ordPreviewNet').textContent = formatBaht(net);
-    }
-
     function updateOrderPreview() {
       const type = document.getElementById('ordType').value;
       const code = document.getElementById('ordItem').value;
       const list = type === 'กลุ่ม' ? state.groups : state.fdrops;
       const item = list.find(i => i.code === code) || list[0];
       if (!item) return;
-      document.getElementById('ordPriceInput').value = item.price;
-      document.getElementById('ordCutInput').value = item.agentCut;
-      recalcOrderNet();
+
+      checkoutState.type = type;
+      checkoutState.code = item.code;
+      checkoutState.item = item;
+
+      const coverSlot = document.getElementById('chkCoverSlot');
+      if (coverSlot) coverSlot.innerHTML = renderGroupCoverHtml(item.coverUrl || item.previewUrl || '', item.name, 'w-16 h-16 rounded-2xl');
+      const codeEl = document.getElementById('chkItemCode');
+      const catEl = document.getElementById('chkItemCat');
+      const nameEl = document.getElementById('chkItemName');
+      const fullEl = document.getElementById('chkFullPrice');
+      const cutEl = document.getElementById('chkAgentCut');
+      const netEl = document.getElementById('chkAdminTransfer');
+      if (codeEl) codeEl.textContent = item.code;
+      if (catEl) catEl.textContent = item.category || type;
+      if (nameEl) nameEl.textContent = item.name;
+      if (fullEl) fullEl.textContent = formatBaht(item.price);
+      if (cutEl) cutEl.textContent = formatBaht(item.agentCut);
+      if (netEl) netEl.textContent = formatBaht(item.net);
     }
 
     function openOrderModal(type, code) {
-      if (type) document.getElementById('ordType').value = type;
-      const today = new Date().toISOString().slice(0, 10);
-      const dateEl = document.getElementById('ordDate');
-      if (dateEl && !dateEl.value) dateEl.value = today;
-      if (apiState.connected && apiState.agent) {
-        const agSel = document.getElementById('ordAgent');
-        if (Array.from(agSel.options).some(o => o.value === apiState.agent.nickname)) {
-          agSel.value = apiState.agent.nickname;
-        }
+      // บังคับต้องล็อกอินบัญชีตัวแทนจริงก่อนกดซื้อ (ป้องกันกดยอดผิดคน / แอบอ้าง)
+      if (!apiState.connected || !apiState.agent) {
+        showToast('กรุณาเข้าสู่ระบบด้วยบัญชีตัวแทนก่อนทำรายการสั่งซื้อให้ลูกค้า');
+        openLoginModal();
+        return;
       }
+
+      // Reset form & success view
+      document.getElementById('addOrderForm').classList.remove('hidden');
+      document.getElementById('checkoutSuccessPanel').classList.add('hidden');
+      document.getElementById('chkErrorBox').classList.add('hidden');
+      document.getElementById('chkSlipFile').value = '';
+      document.getElementById('chkSlipPreview').classList.add('hidden');
+      document.getElementById('chkSlipStatus').textContent = 'รองรับไฟล์ภาพสลิป JPG/PNG (ระบบจะตรวจยอดและกันสลิปซ้ำอัตโนมัติ)';
+      checkoutState.slipBase64 = '';
+      checkoutState.slipMimeType = '';
+
+      // Show locked seller info
+      const ag = getActiveAgentObj();
+      const avSlot = document.getElementById('chkSellerAvatar');
+      if (avSlot) avSlot.innerHTML = renderAvatarHtml(ag, 'w-9 h-9', 'text-xs');
+      const nameSlot = document.getElementById('chkSellerName');
+      if (nameSlot) nameSlot.textContent = `${apiState.agent.nickname} (${apiState.agent.code})`;
+
+      // If opened from a specific Store card -> hide group/type dropdown (locked to that card!)
+      const pickerRow = document.getElementById('chkPickerRow');
+      if (type && code) {
+        document.getElementById('ordType').value = type;
+        if (pickerRow) pickerRow.classList.add('hidden');
+      } else {
+        if (pickerRow) pickerRow.classList.remove('hidden');
+      }
+
       populateOrderItems(code);
-      updateConnectionUI();
       const modal = document.getElementById('orderModalOverlay');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -2509,7 +2783,9 @@
           uploaded: Number(g.uploadedWorks) || 0,
           status: g.uploadStatus || 'ยังไม่ครบ',
           caption: g.caption || '',
-          coverUrl: g.coverUrl || '',
+          coverUrl: g.coverThumbUrl || g.coverUrl || '',
+          rawCoverUrl: g.coverUrl || '',
+          rulesUrl: g.rulesUrl || '',
           lineUrl: g.lineUrl || '',
           fileUrl: g.fileUrl || '',
           previewUrl: g.previewUrl || ''
@@ -2541,6 +2817,9 @@
       if (Array.isArray(payload.events)) {
         state.events = payload.events;
       }
+      if (Array.isArray(payload.blacklist)) {
+        state.blacklist = payload.blacklist;
+      }
 
       // Map Agent Leaderboard
       const palette = ['#3B8B6C', '#E6C27A', '#E08E9B', '#88C9A1', '#94A3B8'];
@@ -2563,14 +2842,10 @@
 
         // Update agent dropdowns
         const agSwitcher = document.getElementById('agentSwitcher');
-        const ordAgent = document.getElementById('ordAgent');
         const ordFilter = document.getElementById('orderAgentFilter');
         const realAgents = state.agents.filter(a => a.id !== '-');
         if (agSwitcher && realAgents.length) {
           agSwitcher.innerHTML = realAgents.map(a => `<option value="${a.id}">${a.name} (${a.id})</option>`).join('');
-        }
-        if (ordAgent && state.agents.length) {
-          ordAgent.innerHTML = state.agents.map(a => `<option value="${a.name}">${a.name}${a.id !== '-' ? ' (' + a.id + ')' : ''}</option>`).join('');
         }
         if (ordFilter && state.agents.length) {
           ordFilter.innerHTML = '<option value="all">ตัวแทนทุกคน</option>' + state.agents.map(a => `<option value="${a.name}">${a.name}</option>`).join('');
@@ -2598,7 +2873,38 @@
 
       if (payload.shopSummary) {
         const byType = { 'กลุ่ม': 0, 'ปล่อยเอฟ': 0, 'ขายไอดี': 0 };
-        state.orders.forEach(o => { byType[o.type] = (byType[o.type] || 0) + 1; });
+        const grpAgg = {};
+        const weekBuckets = [
+          { label: 'สัปดาห์ 1', gross: 0, net: 0, orders: 0 },
+          { label: 'สัปดาห์ 2', gross: 0, net: 0, orders: 0 },
+          { label: 'สัปดาห์ 3', gross: 0, net: 0, orders: 0 },
+          { label: 'สัปดาห์ 4', gross: 0, net: 0, orders: 0 },
+          { label: 'สัปดาห์ 5', gross: 0, net: 0, orders: 0 }
+        ];
+        state.orders.forEach(o => {
+          byType[o.type] = (byType[o.type] || 0) + 1;
+          const dayNum = parseInt(String(o.date || '').slice(8, 10), 10);
+          const wIdx = !isNaN(dayNum) ? Math.min(4, Math.floor((dayNum - 1) / 7)) : 0;
+          weekBuckets[wIdx].gross += o.gross;
+          weekBuckets[wIdx].net += o.net;
+          weekBuckets[wIdx].orders += 1;
+          if (o.type === 'กลุ่ม' && o.item) {
+            if (!grpAgg[o.item]) grpAgg[o.item] = { name: o.item, orders: 0, net: 0 };
+            grpAgg[o.item].orders += 1;
+            grpAgg[o.item].net += o.net;
+          }
+        });
+        state.weeklySales = weekBuckets;
+        state.topGroups = Object.values(grpAgg)
+          .sort((a, b) => b.orders - a.orders || b.net - a.net)
+          .slice(0, 5)
+          .map((g, i) => ({
+            rank: i + 1,
+            name: g.name,
+            orders: g.orders,
+            net: g.net,
+            badge: i === 0 ? '⭐⭐⭐⭐⭐ ยอดฮิตอันดับ 1' : (i < 3 ? '⭐⭐⭐⭐⭐ ยอดฮิต' : '⭐⭐⭐⭐ นิยมมาก')
+          }));
         state.totals = {
           gross: Number(payload.shopSummary.grossSales) || 0,
           net: Number(payload.shopSummary.netShopRevenue) || 0,
@@ -2927,8 +3233,25 @@
         if (viewCapBtn) {
           document.getElementById('captionModalTitle').textContent = 'กฎและคำโปรย • ' + decodeURIComponent(viewCapBtn.dataset.viewTitle);
           document.getElementById('captionModalText').value = decodeURIComponent(viewCapBtn.dataset.viewCaption);
+          const rulesUrl = decodeURIComponent(viewCapBtn.dataset.viewRules || '');
+          const rBtn = document.getElementById('captionRulesLinkBtn');
+          const rNote = document.getElementById('captionRulesNote');
+          if (rBtn && rNote) {
+            if (rulesUrl) {
+              rBtn.href = rulesUrl;
+              rBtn.classList.remove('hidden');
+              rBtn.classList.add('flex');
+              rNote.textContent = 'เชื่อมต่อตรงกับคอลัมน์ “ลิ้งก์กฎกลุ่ม” ในชีต เครือ Memphis';
+            } else {
+              rBtn.href = '#';
+              rBtn.classList.add('hidden');
+              rBtn.classList.remove('flex');
+              rNote.textContent = 'กลุ่มนี้ยังไม่ได้ใส่ลิ้งก์กฎกลุ่มในชีต (ห้ามนำไฟล์ไปแจกต่อหรือขายต่ำกว่าราคากลาง)';
+            }
+          }
           const m = document.getElementById('captionModalOverlay');
           m.classList.remove('hidden'); m.classList.add('flex');
+          if (window.lucide) lucide.createIcons();
         } else if (copyBtn) {
           copyTextSafe(decodeURIComponent(copyBtn.dataset.copyCaption));
         } else if (ordBtn) {
@@ -2968,15 +3291,45 @@
         showToast('สลับมุมมองตัวแทนเรียบร้อย');
       });
 
-      // Add Order Modal
+      // Smart Checkout Modal
       document.getElementById('openOrderModalBtn').addEventListener('click', () => openOrderModal());
       document.getElementById('ordersViewAddBtn').addEventListener('click', () => openOrderModal());
       document.getElementById('closeOrderModalBtn').addEventListener('click', closeOrderModal);
       document.getElementById('cancelOrderBtn').addEventListener('click', closeOrderModal);
+      document.getElementById('closeSuccessDoneBtn').addEventListener('click', closeOrderModal);
       document.getElementById('ordType').addEventListener('change', () => populateOrderItems());
       document.getElementById('ordItem').addEventListener('change', updateOrderPreview);
-      document.getElementById('ordPriceInput').addEventListener('input', recalcOrderNet);
-      document.getElementById('ordCutInput').addEventListener('input', recalcOrderNet);
+      document.getElementById('copyResultLineBtn').addEventListener('click', () => {
+        const val = document.getElementById('chkResultLineUrl').value;
+        if (val) copyTextSafe(val);
+        else showToast('รายการนี้ยังไม่มีลิ้งก์กลุ่ม Line ในชีต');
+      });
+      document.getElementById('chkSlipFile').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        const preview = document.getElementById('chkSlipPreview');
+        const statusEl = document.getElementById('chkSlipStatus');
+        if (!file) {
+          checkoutState.slipBase64 = '';
+          checkoutState.slipMimeType = '';
+          preview.classList.add('hidden');
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('ไฟล์สลิปใหญ่เกิน 5MB กรุณาใช้ภาพขนาดเล็กลง');
+          e.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const dataUrl = String(ev.target.result || '');
+          checkoutState.slipBase64 = dataUrl;
+          checkoutState.slipMimeType = file.type || 'image/jpeg';
+          preview.src = dataUrl;
+          preview.classList.remove('hidden');
+          statusEl.textContent = `แนบสลิปแล้ว: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+        };
+        reader.readAsDataURL(file);
+      });
 
       // Login & API Modal Events
       document.getElementById('openLoginModalBtn').addEventListener('click', openLoginModal);
@@ -3107,84 +3460,101 @@
 
       document.getElementById('addOrderForm').addEventListener('submit', async e => {
         e.preventDefault();
-        const type = document.getElementById('ordType').value;
-        const agentName = document.getElementById('ordAgent').value;
-        const code = document.getElementById('ordItem').value;
-        const dateVal = document.getElementById('ordDate').value || new Date().toISOString().slice(0, 10);
-        const gross = Math.max(0, Number(document.getElementById('ordPriceInput').value) || 0);
-        const agentCut = Math.max(0, Number(document.getElementById('ordCutInput').value) || 0);
-        const net = Math.max(0, gross - agentCut);
-        const note = document.getElementById('ordNote').value.trim() || 'บันทึกจากเว็บ';
-        const list = type === 'กลุ่ม' ? state.groups : state.fdrops;
-        const item = list.find(i => i.code === code);
-        if (!item) return;
+        const errBox = document.getElementById('chkErrorBox');
+        errBox.classList.add('hidden');
 
-        const submitBtn = document.getElementById('submitOrderBtn');
-
-        // ถ้าเชื่อมต่อชีตจริงแล้ว ให้ยิง POST addIncome ลงแท็บ บันทึกรายรับ
-        if (apiState.connected && apiState.agent) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'กำลังบันทึกลงชีต...';
-          try {
-            await callAppsScriptPost({
-              action: 'addIncome',
-              agentCode: apiState.agent.code,
-              password: apiState.password,
-              record: {
-                date: dateVal,
-                type,
-                itemName: item.name,
-                agent: agentName,
-                price: gross,
-                agentRate: agentCut,
-                netShopRevenue: net,
-                note
-              }
-            });
-            document.getElementById('ordNote').value = '';
-            closeOrderModal();
-            await refreshLiveData(apiState.selectedMonth);
-            showToast(`บันทึกลงชีต “บันทึกรายรับ” สำเร็จ! (+฿${net} ส่งร้าน)`);
-          } catch (err) {
-            showToast('บันทึกลงชีตไม่สำเร็จ: ' + (err.message || 'กรุณาลองใหม่'));
-          } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 inline mr-1"></i> บันทึกและอัปเดตยอด';
-            if (window.lucide) lucide.createIcons();
-          }
+        if (!apiState.connected || !apiState.agent) {
+          showToast('กรุณาเข้าสู่ระบบด้วยบัญชีตัวแทนก่อนทำรายการ');
+          closeOrderModal();
+          openLoginModal();
           return;
         }
 
-        // โหมดทดลอง (อัปเดตทันทีในหน้าเว็บ)
-        state.orders.unshift({
-          date: dateVal,
-          type,
-          item: item.name,
-          agent: agentName,
-          gross,
-          agentCut,
-          net,
-          note
-        });
+        const item = checkoutState.item;
+        if (!item) return;
+        const customerEmail = document.getElementById('chkCustEmail').value.trim().toLowerCase();
+        const customerLineId = document.getElementById('chkCustLine').value.trim();
+        const note = document.getElementById('ordNote').value.trim();
 
-        state.totals.gross += gross;
-        state.totals.agentCut += agentCut;
-        state.totals.net += net;
-        state.totals.orders += 1;
-        state.totals.byType[type] = (state.totals.byType[type] || 0) + 1;
-        state.weeklySales[state.weeklySales.length - 1].gross += gross;
-        state.weeklySales[state.weeklySales.length - 1].net += net;
-
-        const ag = state.agents.find(a => a.name === agentName);
-        if (ag) {
-          ag.net += net;
-          ag.orders += 1;
+        if (!customerEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+          errBox.textContent = 'กรุณากรอก Gmail ของลูกค้าให้ถูกต้อง';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!customerLineId) {
+          errBox.textContent = 'กรุณากรอก Line ID ของลูกค้า';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!checkoutState.slipBase64) {
+          errBox.textContent = 'กรุณาแนบรูปสลิปโอนเงินให้แอดมินก่อนกดยืนยัน';
+          errBox.classList.remove('hidden');
+          return;
         }
 
-        document.getElementById('ordNote').value = '';
-        closeOrderModal();
-        renderActiveView();
-        showToast(`บันทึกออเดอร์ "${item.name}" สำเร็จ (+฿${net} ส่งร้าน • โหมดทดลอง)`);
+        const submitBtn = document.getElementById('submitOrderBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> กำลังตรวจสลิป SlipOK &amp; ดึงไดร์ฟ...';
+        if (window.lucide) lucide.createIcons();
+
+        try {
+          const res = await callAppsScriptPost({
+            action: 'checkoutOrder',
+            agentCode: apiState.agent.code,
+            password: apiState.password,
+            itemType: checkoutState.type,
+            itemCode: item.code,
+            customerEmail,
+            customerLineId,
+            slipBase64: checkoutState.slipBase64,
+            slipMimeType: checkoutState.slipMimeType,
+            note
+          });
+
+          // Show Payment Success Panel + Line Group Copy Link
+          document.getElementById('addOrderForm').classList.add('hidden');
+          document.getElementById('checkoutSuccessPanel').classList.remove('hidden');
+          document.getElementById('chkSuccessDesc').textContent = `รายการ “${item.name}” สำหรับ ${customerEmail} ดำเนินการเรียบร้อยแล้ว`;
+
+          const badges = [];
+          badges.push(`<span class="px-2.5 py-1 rounded-full bg-emerald-600/15 text-emerald-700 text-[11px] font-semibold">✓ สลิปผ่าน (${res.slipRef || 'SlipOK'})</span>`);
+          if (res.driveShared) {
+            badges.push(`<span class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 text-[11px] font-semibold">✓ ดึงเมลเข้าไดร์ฟแล้ว</span>`);
+          }
+          if (res.pointsEarned !== undefined) {
+            badges.push(`<span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700 text-[11px] font-semibold">★ +${res.pointsEarned} แต้ม (รวม ${res.customerTotalPoints || 0}/9)</span>`);
+          }
+          document.getElementById('chkSuccessBadges').innerHTML = badges.join('');
+
+          const warnBox = document.getElementById('chkDriveWarnBox');
+          if (res.driveWarning) {
+            warnBox.textContent = '⚠️ ' + res.driveWarning;
+            warnBox.classList.remove('hidden');
+          } else {
+            warnBox.classList.add('hidden');
+          }
+
+          const lineLink = res.lineUrl || item.lineUrl || '';
+          document.getElementById('chkResultLineUrl').value = lineLink || 'ยังไม่ได้ใส่ลิ้งก์กลุ่ม Line ในชีต';
+          const openLineA = document.getElementById('openResultLineLink');
+          if (openLineA) {
+            if (lineLink) { openLineA.href = lineLink; openLineA.classList.remove('hidden'); }
+            else { openLineA.href = '#'; openLineA.classList.add('hidden'); }
+          }
+
+          document.getElementById('chkCustEmail').value = '';
+          document.getElementById('chkCustLine').value = '';
+          document.getElementById('ordNote').value = '';
+          await refreshLiveData(apiState.selectedMonth);
+          showToast('ชำระเงินสำเร็จ! คัดลอกลิ้งก์กลุ่ม Line ส่งลูกค้าได้เลย');
+        } catch (err) {
+          errBox.textContent = err.message || 'ไม่สามารถตรวจสอบสลิปหรือบันทึกออเดอร์ได้';
+          errBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> ยืนยันชำระเงิน &amp; ดึงไดร์ฟอัตโนมัติ';
+          if (window.lucide) lucide.createIcons();
+        }
       });
 
       // Rules & Caption Modal
@@ -3247,6 +3617,76 @@
         closeCustModal();
         renderCustomersView();
         showToast(`บันทึกข้อมูลลูกค้า "${cust.name}" เรียบร้อย!`);
+      });
+
+      // Auto-calc customer points (50 THB = 1 pt)
+      document.getElementById('custSpentInput').addEventListener('input', e => {
+        const spent = Math.max(0, Number(e.target.value) || 0);
+        document.getElementById('custPointsInput').value = Math.floor(spent / 50);
+      });
+
+      // Blacklist (BL) Search, Copy & Add Modal
+      document.getElementById('blSearchInput').addEventListener('input', renderBlacklistView);
+      document.getElementById('blBankFilter').addEventListener('change', renderBlacklistView);
+      document.getElementById('blacklistGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.copy-bl-btn');
+        if (!btn) return;
+        copyTextSafe(decodeURIComponent(btn.dataset.copyBl));
+      });
+      const openBlModal = () => {
+        const m = document.getElementById('blModalOverlay');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
+      };
+      const closeBlModal = () => {
+        const m = document.getElementById('blModalOverlay');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      };
+      document.getElementById('openBlModalBtn').addEventListener('click', openBlModal);
+      document.getElementById('closeBlModalBtn').addEventListener('click', closeBlModal);
+      document.getElementById('cancelBlBtn').addEventListener('click', closeBlModal);
+
+      document.getElementById('addBlForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const entry = {
+          fullName: document.getElementById('blFullNameInput').value.trim(),
+          facebookName: document.getElementById('blFbInput').value.trim(),
+          accountType: document.getElementById('blAccTypeInput').value,
+          accountNumber: document.getElementById('blAccNoInput').value.trim(),
+          incident: document.getElementById('blIncidentInput').value.trim(),
+          recordedDate: new Date().toISOString().slice(0, 10),
+          reportedBy: apiState.agent ? `${apiState.agent.nickname} (${apiState.agent.code})` : 'โหมดทดลอง'
+        };
+        if (!entry.fullName && !entry.facebookName && !entry.accountNumber) {
+          showToast('กรุณากรอกอย่างน้อย ชื่อ-นามสกุล, ชื่อเฟส หรือเลขบัญชี');
+          return;
+        }
+        const btn = document.getElementById('submitBlBtn');
+        if (apiState.connected && apiState.agent) {
+          btn.disabled = true;
+          btn.textContent = 'กำลังบันทึกลงชีต BL...';
+          try {
+            await callAppsScriptPost({
+              action: 'addBlacklist',
+              agentCode: apiState.agent.code,
+              password: apiState.password,
+              entry
+            });
+          } catch (err) {
+            showToast('บันทึก BL ไม่สำเร็จ: ' + (err.message || 'กรุณาลองใหม่'));
+            btn.disabled = false;
+            btn.textContent = 'บันทึกลงแท็บ BL';
+            return;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'บันทึกลงแท็บ BL';
+          }
+        }
+        state.blacklist.unshift(entry);
+        document.getElementById('addBlForm').reset();
+        closeBlModal();
+        renderBlacklistView();
+        showToast('บันทึกรายชื่อเตือนภัยลงแท็บ BL เรียบร้อย!');
       });
 
       document.getElementById('customersTableBody').addEventListener('click', async e => {
