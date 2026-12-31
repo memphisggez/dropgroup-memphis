@@ -1084,7 +1084,7 @@
 
   <!-- ==================== SMART CHECKOUT MODAL (SLIPOK + AUTO-DRIVE) ==================== -->
   <div id="orderModalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="theme-card w-full max-w-lg p-5 space-y-4 shadow-2xl my-auto">
+    <div class="theme-card w-full max-w-xl p-5 space-y-4 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base flex items-center gap-2">
           <i data-lucide="shopping-bag" class="w-4 h-4 text-accent"></i> สั่งซื้อออเดอร์ให้ลูกค้า &amp; ตรวจสลิปอัตโนมัติ
@@ -1146,6 +1146,59 @@
             <div class="text-[11px] text-muted">ระบบ SlipOK จะตรวจสอบยอดโอนจากสลิปให้ตรงกับยอดนี้</div>
           </div>
           <div id="chkAdminTransfer" class="text-xl sm:text-2xl font-bold text-emerald-600 shrink-0">฿0</div>
+        </div>
+
+        <!-- Admin Bank Account & QR Code Card -->
+        <div class="p-3.5 rounded-2xl custom-input space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="qr-code" class="w-4 h-4 text-accent"></i> ช่องทางโอนเงินให้แอดมิน
+            </div>
+            <span class="text-[11px] text-muted">ชื่อบัญชี: <strong class="text-current">กนกวรรณ ภูษิตมกุฏ</strong></span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center sm:items-stretch gap-3">
+            <!-- QR Image from GitHub (บัญชี.png) -->
+            <button type="button" class="zoom-cover-trigger group relative w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-white p-1.5 border border-slate-400/25 shrink-0 flex items-center justify-center cursor-zoom-in" data-zoom-cover="./%E0%B8%9A%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B5.png" data-zoom-title="QR%20%E0%B9%82%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%20%E2%80%A2%20%E0%B8%81%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%20%E0%B8%A0%E0%B8%B9%E0%B8%A9%E0%B8%B4%E0%B8%95%E0%B8%A1%E0%B8%81%E0%B8%B8%E0%B8%8F" data-zoom-raw="" title="คลิกเพื่อขยายคิวอาร์โค้ด">
+              <img id="chkQrImg" alt="คิวอาร์โค้ดบัญชี กนกวรรณ ภูษิตมกุฏ" class="w-full h-full object-contain rounded-xl transition-transform duration-200 group-hover:scale-105" />
+              <div class="hidden flex-col items-center justify-center text-center text-[10px] text-slate-500 p-2 leading-tight">
+                <span class="font-bold text-slate-700">บัญชี.png</span>
+                <span>แสดงเมื่อเปิดบน GitHub Pages</span>
+              </div>
+              <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-slate-900/75 text-white text-[9px] font-semibold">🔍 ขยาย</span>
+            </button>
+
+            <!-- Bank Account List with 1-Click Copy -->
+            <div class="flex-1 w-full flex flex-col justify-between gap-1.5">
+              <div class="px-3 py-2 rounded-xl bg-accent-soft flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded-md bg-purple-600 text-white text-[10px] font-bold shrink-0">SCB</span>
+                  <span class="font-mono font-bold text-xs sm:text-sm tracking-wide truncate">5792782594</span>
+                </div>
+                <button type="button" class="copy-bank-btn px-2.5 py-1 rounded-lg btn-soft text-[11px] font-semibold shrink-0 flex items-center gap-1" data-copy-bank="5792782594" data-bank-label="SCB">
+                  <i data-lucide="copy" class="w-3 h-3"></i> คัดลอก
+                </button>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-accent-soft flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold shrink-0">K+</span>
+                  <span class="font-mono font-bold text-xs sm:text-sm tracking-wide truncate">21380371377</span>
+                </div>
+                <button type="button" class="copy-bank-btn px-2.5 py-1 rounded-lg btn-soft text-[11px] font-semibold shrink-0 flex items-center gap-1" data-copy-bank="21380371377" data-bank-label="K+">
+                  <i data-lucide="copy" class="w-3 h-3"></i> คัดลอก
+                </button>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-accent-soft flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded-md bg-orange-500 text-white text-[10px] font-bold shrink-0">TW</span>
+                  <span class="font-mono font-bold text-xs sm:text-sm tracking-wide truncate">0988863400</span>
+                </div>
+                <button type="button" class="copy-bank-btn px-2.5 py-1 rounded-lg btn-soft text-[11px] font-semibold shrink-0 flex items-center gap-1" data-copy-bank="0988863400" data-bank-label="TrueMoney Wallet">
+                  <i data-lucide="copy" class="w-3 h-3"></i> คัดลอก
+                </button>
+              </div>
+              <div class="text-[10px] text-muted px-1">ชื่อบัญชี: กนกวรรณ ภูษิตมกุฏ • แตะรูปคิวอาร์เพื่อขยายเต็มจอได้</div>
+            </div>
+          </div>
         </div>
 
         <!-- Customer Gmail & Line ID -->
@@ -1487,7 +1540,7 @@
   </div>
 
   <!-- ==================== COVER IMAGE LIGHTBOX MODAL ==================== -->
-  <div id="coverLightboxOverlay" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div id="coverLightboxOverlay" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
     <div class="relative max-w-2xl w-full flex flex-col items-center gap-3">
       <div class="w-full flex items-center justify-between text-white px-1">
         <div id="lightboxTitle" class="font-bold text-sm sm:text-base truncate pr-3">ดูรูปปกกลุ่ม</div>
@@ -3804,6 +3857,27 @@
         if (e.target.id === 'coverLightboxOverlay') closeLightbox();
       });
       document.addEventListener('click', e => {
+        const bankBtn = e.target.closest('.copy-bank-btn');
+        if (!bankBtn) return;
+        const num = bankBtn.dataset.copyBank || '';
+        const label = bankBtn.dataset.bankLabel || 'บัญชี';
+        if (!num) return;
+        const done = () => showToast(`คัดลอกเลขบัญชี ${label} (${num}) เรียบร้อย!`);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(num).then(done).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = num; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (err) {}
+            document.body.removeChild(ta);
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = num; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+      });
+      document.addEventListener('click', e => {
         const trig = e.target.closest('.zoom-cover-trigger');
         if (!trig) return;
         const imgUrl = decodeURIComponent(trig.dataset.zoomCover || '');
@@ -3830,7 +3904,27 @@
     }
 
     // Boot: Require Login on new devices (auto-login if Remember Me session is saved)
+    function initAdminQrImage() {
+      const qrImg = document.getElementById('chkQrImg');
+      if (!qrImg) return;
+      const qrFile = 'บัญชี.png';
+      qrImg.onerror = function() {
+        if (!this.dataset.fb) {
+          this.dataset.fb = '1';
+          this.src = 'บัญชี.jpg';
+        } else {
+          this.classList.add('hidden');
+          if (this.nextElementSibling) {
+            this.nextElementSibling.classList.remove('hidden');
+            this.nextElementSibling.classList.add('flex');
+          }
+        }
+      };
+      qrImg.src = qrFile;
+    }
+
     async function bootPortal() {
+      initAdminQrImage();
       loadSavedThemes();
       loadSavedApiConfig();
       renderPresets();
