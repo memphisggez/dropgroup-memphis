@@ -1259,13 +1259,13 @@
         <div id="chkDriveWarnBox" class="hidden p-3 rounded-xl bg-amber-500/15 text-amber-700 text-xs"></div>
 
         <div class="p-3.5 rounded-2xl bg-accent-soft space-y-2">
-          <div class="text-xs font-bold flex items-center gap-1.5 text-accent">
+          <div id="chkResultLinkLabel" class="text-xs font-bold flex items-center gap-1.5 text-accent">
             <i data-lucide="message-circle" class="w-4 h-4"></i> ลิ้งก์กลุ่ม Line สำหรับส่งให้ลูกค้ากดจอย
           </div>
           <input id="chkResultLineUrl" type="text" readonly class="custom-input w-full px-3 py-2 rounded-xl text-xs font-mono" value="" />
           <div class="flex gap-2">
             <button type="button" id="copyResultLineBtn" class="flex-1 py-2.5 rounded-xl text-xs font-semibold btn-accent flex items-center justify-center gap-1.5">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอกลิ้งก์กลุ่ม Line ส่งให้ลูกค้า
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span id="copyResultLineBtnLabel">คัดลอกลิ้งก์กลุ่ม Line ส่งให้ลูกค้า</span>
             </button>
             <a id="openResultLineLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold btn-soft flex items-center justify-center">
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -1572,7 +1572,7 @@
     // 1. GROUNDED DATA FROM "เครือ Memphis" (memphis_2027.xlsx)
     // =========================================================================
     // วาง Web App URL จาก Google Apps Script ตรงนี้ได้เลยหากต้องการให้เชื่อมอัตโนมัติทุกครั้งที่เปิดไฟล์
-    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbw08ILsxjAY2wIPX7nizdw8fi58BVLYq1iR-AT-phqsCwSsoYYjFsbcemUAK4531I5l9w/exec';
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyve_kF7x2MKw0BUFyzI3jjJPj7fQJPbSsC92uTD6VAx3kgX6zZ6bxnEeNNCWH2uZL42A/exec';
 
     const apiState = {
       url: DEFAULT_API_URL,
@@ -3391,8 +3391,15 @@
       document.getElementById('ordItem').addEventListener('change', updateOrderPreview);
       document.getElementById('copyResultLineBtn').addEventListener('click', () => {
         const val = document.getElementById('chkResultLineUrl').value;
-        if (val) copyTextSafe(val);
-        else showToast('รายการนี้ยังไม่มีลิ้งก์กลุ่ม Line ในชีต');
+        if (val && /^https?:\/\//i.test(val)) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(() => showToast('คัดลอกลิ้งก์เรียบร้อย!')).catch(() => copyTextSafe(val));
+          } else {
+            copyTextSafe(val);
+          }
+        } else {
+          showToast('รายการนี้ยังไม่มีลิ้งก์ในชีต');
+        }
       });
       document.getElementById('chkSlipFile').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
@@ -3624,11 +3631,26 @@
             warnBox.classList.add('hidden');
           }
 
-          const lineLink = res.lineUrl || item.lineUrl || '';
-          document.getElementById('chkResultLineUrl').value = lineLink || 'ยังไม่ได้ใส่ลิ้งก์กลุ่ม Line ในชีต';
+          const isFdropOrder = (res.itemType || type) === 'ปล่อยเอฟ';
+          const shareLink = isFdropOrder
+            ? (res.fileUrl || item.fileUrl || item.deliveryUrl || '')
+            : (res.lineUrl || item.lineUrl || '');
+          const linkLabelEl = document.getElementById('chkResultLinkLabel');
+          const copyBtnLabelEl = document.getElementById('copyResultLineBtnLabel');
+          if (linkLabelEl) {
+            linkLabelEl.innerHTML = isFdropOrder
+              ? '<i data-lucide="folder-open" class="w-4 h-4"></i> ลิ้งก์โฟลเดอร์ไฟล์งาน Drive สำหรับส่งให้ลูกค้า'
+              : '<i data-lucide="message-circle" class="w-4 h-4"></i> ลิ้งก์กลุ่ม Line สำหรับส่งให้ลูกค้ากดจอย';
+          }
+          if (copyBtnLabelEl) {
+            copyBtnLabelEl.textContent = isFdropOrder
+              ? 'คัดลอกลิ้งก์โฟลเดอร์งานส่งให้ลูกค้า'
+              : 'คัดลอกลิ้งก์กลุ่ม Line ส่งให้ลูกค้า';
+          }
+          document.getElementById('chkResultLineUrl').value = shareLink || (isFdropOrder ? 'ยังไม่ได้ใส่ลิ้งก์ส่งงาน Drive ในชีต' : 'ยังไม่ได้ใส่ลิ้งก์กลุ่ม Line ในชีต');
           const openLineA = document.getElementById('openResultLineLink');
           if (openLineA) {
-            if (lineLink) { openLineA.href = lineLink; openLineA.classList.remove('hidden'); }
+            if (shareLink) { openLineA.href = shareLink; openLineA.classList.remove('hidden'); }
             else { openLineA.href = '#'; openLineA.classList.add('hidden'); }
           }
 
@@ -3636,7 +3658,7 @@
           document.getElementById('chkCustLine').value = '';
           document.getElementById('ordNote').value = '';
           await refreshLiveData(apiState.selectedMonth);
-          showToast('ชำระเงินสำเร็จ! คัดลอกลิ้งก์กลุ่ม Line ส่งลูกค้าได้เลย');
+          showToast(isFdropOrder ? 'ชำระเงินสำเร็จ! คัดลอกลิ้งก์โฟลเดอร์งานส่งลูกค้าได้เลย' : 'ชำระเงินสำเร็จ! คัดลอกลิ้งก์กลุ่ม Line ส่งลูกค้าได้เลย');
         } catch (err) {
           errBox.textContent = err.message || 'ไม่สามารถตรวจสอบสลิปหรือบันทึกออเดอร์ได้';
           errBox.classList.remove('hidden');
